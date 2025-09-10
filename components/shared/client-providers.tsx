@@ -1,7 +1,7 @@
 "use client"
 
-import { MobileNav } from "@/components/navigation/MobileNav";
-import { MobileHeader } from "@/components/navigation/MobileHeader";
+import { MobileNav } from "@/components/shared/navigation/MobileNav";
+import { MobileHeader } from "@/components/shared/navigation/MobileHeader";
 import { useUserType } from "@/hooks/useUserType";
 
 interface ClientProvidersProps {

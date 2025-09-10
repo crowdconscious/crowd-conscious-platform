@@ -3,8 +3,8 @@
 import React from 'react'
 import { createClient } from '@/lib/supabase/client';
 import { useSettings } from '@/contexts/SettingsContext';
-import Sidebar from '@/components/Sidebar'
-import Header from '@/components/Header'
+import Sidebar from '@/components/shared/Sidebar'
+import Header from '@/components/shared/Header'
 
 type CommunityNeed = {
   id: string

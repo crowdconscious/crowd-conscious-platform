@@ -1,8 +1,8 @@
 import Link from 'next/link';
-import Sidebar from '@/components/Sidebar';
-import Header from '@/components/Header';
-import FeatureCard from '@/components/FeatureCard';
-import Logo from '@/components/Logo';
+import Sidebar from '@/components/shared/Sidebar';
+import Header from '@/components/shared/Header';
+import FeatureCard from '@/components/shared/FeatureCard';
+import Logo from '@/components/shared/Logo';
 import { 
   UsersIcon, 
   MapIcon, 

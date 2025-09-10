@@ -3,7 +3,7 @@
 import { useState, useEffect } from 'react';
 import { ArrowLeft, Heart, Users, MapPin, Calendar, DollarSign, Loader2 } from 'lucide-react';
 import Link from 'next/link';
-import SponsorshipPayment from '@/components/sponsorship-payment';
+import SponsorshipPayment from '@/components/shared/sponsorship-payment';
 import { Badge } from '@/components/ui/badge';
 import { createClient } from '@/lib/supabase/client';
 

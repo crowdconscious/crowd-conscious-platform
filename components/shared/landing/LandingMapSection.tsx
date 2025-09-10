@@ -1,7 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
-import GoogleMapView from '@/components/GoogleMapView';
+import GoogleMapView from '@/components/shared/GoogleMapView';
 import { useIsMobile } from '@/hooks/use-mobile';
 
 const LandingMapSection = () => {

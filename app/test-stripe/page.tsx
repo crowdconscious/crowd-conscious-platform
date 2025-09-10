@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import SponsorshipPayment from '@/components/sponsorship-payment';
+import SponsorshipPayment from '@/components/shared/sponsorship-payment';
 
 export default function TestStripePage() {
   const [showPayment, setShowPayment] = useState(false);

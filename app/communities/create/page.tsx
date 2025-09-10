@@ -1,8 +1,8 @@
 import { createClient } from '@/lib/supabase/server'
 import { redirect } from 'next/navigation'
 import CreateCommunityForm from '@/components/communities/CreateCommunityForm'
-import Sidebar from '@/components/Sidebar'
-import Header from '@/components/Header'
+import Sidebar from '@/components/shared/Sidebar'
+import Header from '@/components/shared/Header'
 
 export default async function CreateCommunityPage() {
   const supabase = await createClient()

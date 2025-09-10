@@ -20,14 +20,15 @@ import {
   ClockIcon,
   CurrencyDollarIcon
 } from '@heroicons/react/24/outline';
-import Sidebar from '@/components/Sidebar';
-import Header from '@/components/Header';
+import Sidebar from '@/components/shared/Sidebar';
+import Header from '@/components/shared/Header';
 import AdminStatsOverview from './AdminStatsOverview';
 import AdminUserManagementNew from './AdminUserManagementNew';
 import AdminCommunityManagement from './AdminCommunityManagement';
 import AdminBrandManagement from './AdminBrandManagement';
 import AdminContentModeration from './AdminContentModeration';
 import AdminPlatformAnalytics from './AdminPlatformAnalytics';
+import AdminReports from './AdminReports';
 import AdminSystemSettings from './AdminSystemSettings';
 
 const AdminDashboardPage = () => {
@@ -101,9 +102,9 @@ const AdminDashboardPage = () => {
               <ArrowTrendingUpIcon className="h-4 w-4" />
               Analytics
             </TabsTrigger>
-            <TabsTrigger value="settings" className="flex items-center gap-2">
-              <CogIcon className="h-4 w-4" />
-              Settings
+            <TabsTrigger value="reports" className="flex items-center gap-2">
+              <DocumentTextIcon className="h-4 w-4" />
+              Reports
             </TabsTrigger>
           </TabsList>
 
@@ -220,8 +221,17 @@ const AdminDashboardPage = () => {
           </TabsContent>
 
           {/* Settings Tab */}
-          <TabsContent value="settings">
-            <AdminSystemSettings />
+          <TabsContent value="reports">
+            <AdminReports reportsData={{
+              userGrowth: [],
+              communityGrowth: [],
+              needsData: [],
+              activeCommunities: [],
+              membershipData: [],
+              communitiesBySize: [],
+              flaggedContent: [],
+              error: "Reports are integrated with live dashboard. Visit /admin/reports for full analytics."
+            }} />
           </TabsContent>
         </Tabs>
       </div>

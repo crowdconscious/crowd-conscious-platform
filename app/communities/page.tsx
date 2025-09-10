@@ -1,7 +1,7 @@
 "use client";
 import Link from 'next/link';
-import Sidebar from '@/components/Sidebar';
-import Header from '@/components/Header';
+import Sidebar from '@/components/shared/Sidebar';
+import Header from '@/components/shared/Header';
 import { createClient } from '@/lib/supabase/client';
 import { useEffect, useState } from 'react';
 // import { useTranslation } from '@/contexts/ThemeContext'; // Removed - using inline translations

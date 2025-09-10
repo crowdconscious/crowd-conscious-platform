@@ -1,7 +1,7 @@
 import { createClient } from '@/lib/supabase/server'
 import { redirect } from 'next/navigation'
 import SponsorshipsClient from '@/components/sponsorships/SponsorshipsClient'
-import NavigationHeader from '@/components/NavigationHeader'
+import NavigationHeader from '@/components/shared/NavigationHeader'
 
 export default async function SponsorshipsPage() {
   const supabase = await createClient()

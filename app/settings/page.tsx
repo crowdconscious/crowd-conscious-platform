@@ -1,7 +1,7 @@
 'use client';
 
-import Sidebar from '@/components/Sidebar';
-import Header from '@/components/Header';
+import Sidebar from '@/components/shared/Sidebar';
+import Header from '@/components/shared/Header';
 import { useSettings } from '@/contexts/SettingsContext';
 import { useTheme } from 'next-themes';
 import {

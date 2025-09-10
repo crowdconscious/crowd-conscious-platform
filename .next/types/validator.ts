@@ -77,6 +77,12 @@ type RouteHandlerConfig<Route extends AppRouteHandlerRoutes = AppRouteHandlerRou
   handler satisfies AppPageConfig<"/admin">
 }
 
+// Validate ../../app/admin/reports/page.tsx
+{
+  const handler = {} as typeof import("../../app/admin/reports/page.js")
+  handler satisfies AppPageConfig<"/admin/reports">
+}
+
 // Validate ../../app/auth/error/page.tsx
 {
   const handler = {} as typeof import("../../app/auth/error/page.js")

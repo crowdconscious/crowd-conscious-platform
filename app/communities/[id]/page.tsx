@@ -1,6 +1,6 @@
 import { createClient } from '@/lib/supabase/server'
-import Sidebar from '@/components/Sidebar'
-import Header from '@/components/Header'
+import Sidebar from '@/components/shared/Sidebar'
+import Header from '@/components/shared/Header'
 import Link from 'next/link'
 import JoinCommunityButton from '@/components/communities/JoinCommunityButton'
 import CommunityTabs from '@/components/community/CommunityTabs'

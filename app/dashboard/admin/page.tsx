@@ -1,8 +1,8 @@
 import { createClient } from '@/lib/supabase/server';
 import { redirect } from 'next/navigation';
 import Link from 'next/link';
-import Sidebar from '@/components/Sidebar';
-import Header from '@/components/Header';
+import Sidebar from '@/components/shared/Sidebar';
+import Header from '@/components/shared/Header';
 import {
   UsersIcon,
   BuildingOffice2Icon,

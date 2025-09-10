@@ -1,7 +1,7 @@
 import { createClient } from '@/lib/supabase/server'
 import { redirect } from 'next/navigation'
-import SafeCommunityMapClient from '@/components/map/SafeCommunityMapClient'
-import BackButton from '@/components/navigation/BackButton'
+import SafeCommunityMapClient from '@/components/shared/map/SafeCommunityMapClient'
+import BackButton from '@/components/shared/navigation/BackButton'
 
 export const metadata = {
   title: 'Community Impact Map | Crowd Conscious',

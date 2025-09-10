@@ -16,8 +16,8 @@ import {
   ClockIcon,
   CurrencyDollarIcon
 } from '@heroicons/react/24/outline';
-import Sidebar from '@/components/Sidebar';
-import Header from '@/components/Header';
+import Sidebar from '@/components/shared/Sidebar';
+import Header from '@/components/shared/Header';
 import AdminUserManagementNew from './AdminUserManagementNew';
 import AdminCommunityManagement from './AdminCommunityManagement';
 import AdminBrandManagement from './AdminBrandManagement';

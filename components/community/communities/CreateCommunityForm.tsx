@@ -7,7 +7,7 @@ import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group'
 import { Checkbox } from '@/components/ui/checkbox'
 import { ArrowLeft, Loader2 } from 'lucide-react'
 import { useToast } from '@/hooks/use-toast'
-import LocationAutocomplete from '@/components/map/LocationAutocomplete'
+import LocationAutocomplete from '@/components/shared/map/LocationAutocomplete'
 
 interface CreateCommunityFormProps {
   userProfile: {
