@@ -1,7 +1,7 @@
 
 import React from 'react';
 import { useDashboard } from '@/hooks/useDashboard';
-import { useTierSystem } from '@/hooks/useTierSystem';
+// Tier system removed - all features available to everyone
 import DashboardHeader from './DashboardHeader';
 import ImpactStatsGrid from './ImpactStatsGrid';
 import InsightsPanel from './InsightsPanel';
@@ -21,12 +21,8 @@ const EnhancedPersonalizedDashboard: React.FC<EnhancedPersonalizedDashboardProps
   onQuickAction
 }) => {
   const { dashboardStats, isPro } = useDashboard();
-  const { currentTier, getTierLimits, getCurrentUsage, loading } = useTierSystem();
-
-  // Debug logging
-  console.log('Dashboard - currentTier:', currentTier, 'isPro:', isPro, 'loading:', loading);
-
-  const tierLimits = getTierLimits();
+  // Tier system removed - all features available to everyone
+  console.log('Dashboard - isPro:', isPro);
   const impactScore = getImpactScore(dashboardStats, isPro);
   const engagement = getEngagementLevel(impactScore);
   const quickActions = generateQuickActions(isPro);
@@ -52,7 +48,7 @@ const EnhancedPersonalizedDashboard: React.FC<EnhancedPersonalizedDashboardProps
     <div className="space-y-6">
       <DashboardHeader 
         engagement={engagement}
-        currentTier={currentTier}
+        currentTier="premium" // All users have premium features now
       />
 
       <ImpactStatsGrid statsCards={statsCards} />

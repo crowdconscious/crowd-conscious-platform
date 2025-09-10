@@ -1,6 +1,5 @@
 import React, { useState } from 'react';
 import { useDashboard } from '@/hooks/useDashboard';
-import { useTierSystem } from '@/hooks/useTierSystem';
 import { useAuth } from '@/contexts/AuthContext';
 import { useIsMobile } from '@/hooks/use-mobile';
 import { 
@@ -26,24 +25,24 @@ const ModernDashboard: React.FC<ModernDashboardProps> = ({
 }) => {
   const { user } = useAuth();
   const { dashboardStats, isPro, isLoading } = useDashboard();
-  const { currentTier, getTierLimits, getCurrentUsage, loading } = useTierSystem();
+  // Tier system removed - all features available to everyone
   const isMobile = useIsMobile();
 
-  const tierLimits = getTierLimits();
   const impactScore = getImpactScore(dashboardStats, isPro);
   const engagement = getEngagementLevel(impactScore);
   const quickActions = generateQuickActions(isPro);
   
+  // Generate unlimited stats (tier system removed)
   const statsCards = generateStatsCards(
     dashboardStats,
     isPro,
     impactScore,
     engagement,
-    tierLimits,
-    getCurrentUsage
+    null, // No tier limits
+    () => ({}) // No usage tracking
   );
 
-  if (isLoading || loading) {
+  if (isLoading) {
     return (
       <ResponsiveContainer>
         <div className="flex justify-center items-center h-64">

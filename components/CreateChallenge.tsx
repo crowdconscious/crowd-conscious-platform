@@ -8,7 +8,6 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { useAvailableCertifications } from '@/hooks/certification/useAvailableCertifications';
 import { useChallenges } from '@/hooks/useChallenges';
 import { useAuth } from '@/contexts/AuthContext';
-import { useTierSystem } from '@/hooks/useTierSystem';
 import FlyerUpload from './FlyerUpload';
 import ExternalLinkInput from './ExternalLinkInput';
 
@@ -20,7 +19,6 @@ const CreateChallenge: React.FC<CreateChallengeProps> = ({ onClose }) => {
   const { user } = useAuth();
   const { createChallenge, isCreating } = useChallenges();
   const { data: certifications = [] } = useAvailableCertifications();
-  const { currentTier } = useTierSystem();
   const [title, setTitle] = useState('');
   const [description, setDescription] = useState('');
   const [startDate, setStartDate] = useState('');
@@ -30,8 +28,7 @@ const CreateChallenge: React.FC<CreateChallengeProps> = ({ onClose }) => {
   const [flyerImageUrl, setFlyerImageUrl] = useState<string | null>(null);
   const [externalLink, setExternalLink] = useState('');
 
-  // Check if user has pro/premium access
-  const isPremiumUser = currentTier === 'pro' || currentTier === 'premium';
+  // All features are now available to everyone (tier system removed)
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -106,7 +103,6 @@ const CreateChallenge: React.FC<CreateChallengeProps> = ({ onClose }) => {
           onChange={setExternalLink}
           label="External Challenge Details"
           placeholder="https://forms.google.com/challenge-submission"
-          isPremiumUser={isPremiumUser}
         />
 
         <div>

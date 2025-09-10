@@ -6,13 +6,13 @@ import { Alert, AlertDescription } from '@/components/ui/alert';
 import { useAuth } from '@/contexts/AuthContext';
 import { usePolls } from '@/hooks/usePolls';
 import PollCard from '../PollCard';
-import CreatePollWithTierCheck from '../CreatePollWithTierCheck';
+import CreatePoll from '../CreatePoll';
 
 interface PollsSectionProps {
-  isPremiumUser: boolean;
+  // isPremiumUser removed - all users have access to all features now
 }
 
-const PollsSection: React.FC<PollsSectionProps> = ({ isPremiumUser }) => {
+const PollsSection: React.FC<PollsSectionProps> = () => {
   const { user } = useAuth();
   const { polls, isLoading, error } = usePolls();
   const [showCreatePoll, setShowCreatePoll] = useState(false);
@@ -54,7 +54,7 @@ const PollsSection: React.FC<PollsSectionProps> = ({ isPremiumUser }) => {
           </div>
           
           {showCreatePoll && (
-            <CreatePollWithTierCheck />
+            <CreatePoll onClose={() => setShowCreatePoll(false)} />
           )}
         </div>
       )}

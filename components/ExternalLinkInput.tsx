@@ -12,7 +12,6 @@ interface ExternalLinkInputProps {
   label?: string;
   placeholder?: string;
   disabled?: boolean;
-  isPremiumUser?: boolean;
 }
 
 const ExternalLinkInput: React.FC<ExternalLinkInputProps> = ({
@@ -20,8 +19,7 @@ const ExternalLinkInput: React.FC<ExternalLinkInputProps> = ({
   onChange,
   label = 'External Link',
   placeholder = 'https://example.com',
-  disabled = false,
-  isPremiumUser = false
+  disabled = false
 }) => {
   const [isValid, setIsValid] = useState(true);
   const [showValidation, setShowValidation] = useState(false);
@@ -51,23 +49,7 @@ const ExternalLinkInput: React.FC<ExternalLinkInputProps> = ({
     }
   };
 
-  if (!isPremiumUser) {
-    return (
-      <div className="space-y-2">
-        <Label className="text-sm font-medium text-gray-700">
-          {label} <Badge variant="secondary" className="ml-2">Pro Feature</Badge>
-        </Label>
-        <Input
-          disabled
-          placeholder="Upgrade to Pro to add external links"
-          className="bg-gray-100"
-        />
-        <p className="text-xs text-gray-500">
-          External links are available for Pro and Premium users only.
-        </p>
-      </div>
-    );
-  }
+  // External links are now available to everyone (tier system removed)
 
   return (
     <div className="space-y-2">
