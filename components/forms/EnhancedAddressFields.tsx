@@ -70,7 +70,7 @@ const EnhancedAddressFields: React.FC<EnhancedAddressFieldsProps> = ({
 
       <div className="bg-green-50 border border-green-200 rounded-lg p-3">
         <p className="text-sm text-green-700">
-          <strong>📍 Automatic Coordinates:</strong> The system will automatically find the latitude and longitude for your business based on the address you provide.
+          <strong>📍 Automatic Coordinates:</strong> The system will automatically find the latitude and longitude for your brand based on the address you provide.
         </p>
       </div>
     </div>

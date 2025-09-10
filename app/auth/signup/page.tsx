@@ -89,7 +89,7 @@ export default function SignupPage() {
                 <RadioGroupItem value="brand" id="brand" />
                 <Label htmlFor="brand" className="flex items-center space-x-2 text-muted-foreground cursor-pointer">
                   <Building className="h-4 w-4" />
-                  <span>Brand/Business</span>
+                  <span>Brand/Brand</span>
                 </Label>
               </div>
             </RadioGroup>

@@ -57,10 +57,10 @@ const BrandDashboard: React.FC = () => {
     },
     {
       id: '2', 
-      name: 'Carbon Neutral Business',
+      name: 'Carbon Neutral Brand',
       memberCount: 892,
       focus: 'Net-zero carbon emissions',
-      demographics: '80% business owners, 20% sustainability managers',
+      demographics: '80% brand owners, 20% sustainability managers',
       validationPrice: 0,
       premiumPrice: 499,
       requirements: ['Carbon assessment', 'Reduction plan', 'Offset verification'],
@@ -73,7 +73,7 @@ const BrandDashboard: React.FC = () => {
       name: 'Fair Trade Plus',
       memberCount: 1456,
       focus: 'Ethical sourcing and fair labor',
-      demographics: '70% conscious consumers, 30% business professionals', 
+      demographics: '70% conscious consumers, 30% brand professionals', 
       validationPrice: 0,
       premiumPrice: 399,
       requirements: ['Supply chain audit', 'Fair labor certification', 'Impact reporting'],
@@ -93,7 +93,7 @@ const BrandDashboard: React.FC = () => {
     },
     {
       id: '2',
-      communityName: 'Carbon Neutral Business', 
+      communityName: 'Carbon Neutral Brand', 
       status: 'pending',
       submittedAt: '2024-01-18',
       estimatedResponse: '2024-01-25'

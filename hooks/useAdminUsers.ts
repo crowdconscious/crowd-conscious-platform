@@ -28,24 +28,24 @@ export const useAdminUsers = () => {
 
       const userIds = profiles.map(p => p.id);
 
-      // Step 2: Fetch all relevant business memberships
-      const { data: businessMembers, error: businessMembersError } = await supabase
-        .from('business_members')
+      // Step 2: Fetch all relevant brand memberships
+      const { data: brandMembers, error: brandMembersError } = await supabase
+        .from('brand_members')
         .select(`
           *,
-          business_locations(id, name)
+          brand_locations(id, name)
         `)
         .in('user_id', userIds);
       
-      if (businessMembersError) {
-        console.error('Error fetching business members:', businessMembersError);
+      if (brandMembersError) {
+        console.error('Error fetching brand members:', brandMembersError);
         // Continue even if this fails, so we can display users
       }
       
       // Step 3: Combine profiles with their memberships
       const usersWithMemberships = profiles.map(profile => ({
         ...profile,
-        business_members: businessMembers?.filter(m => m.user_id === profile.id) || [],
+        brand_members: brandMembers?.filter(m => m.user_id === profile.id) || [],
       }));
 
       console.log('Users fetched:', usersWithMemberships.length || 0);

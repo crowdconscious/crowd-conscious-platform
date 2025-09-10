@@ -25,7 +25,7 @@ const AdminNotifications = () => {
         p_message: `Your certification application for ${application.certificationName} has been reviewed.`,
         p_data: {
           applicationId: application.applicationId,
-          businessName: application.businessName,
+          brandName: application.brandName,
           certificationName: application.certificationName
         }
       });

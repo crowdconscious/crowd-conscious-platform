@@ -13,7 +13,7 @@ import { useToast } from '@/hooks/use-toast'
 interface ConsciousBrand {
   id: string
   name: string
-  business_type: string
+  brand_type: string
   description: string
   location: {
     address: string
@@ -58,7 +58,7 @@ export default function MapClient({ brands, user }: MapClientProps) {
 
   const filteredBrands = brands.filter(brand => {
     const matchesSearch = brand.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
-                         brand.business_type.toLowerCase().includes(searchTerm.toLowerCase()) ||
+                         brand.brand_type.toLowerCase().includes(searchTerm.toLowerCase()) ||
                          brand.location.address.toLowerCase().includes(searchTerm.toLowerCase())
     
     const matchesFilter = !filterBy || 
@@ -171,7 +171,7 @@ export default function MapClient({ brands, user }: MapClientProps) {
           content: `
             <div style="color: #000; padding: 10px; max-width: 250px;">
               <h3 style="margin: 0 0 8px 0; font-size: 16px; font-weight: bold;">${brand.name}</h3>
-              <p style="margin: 0 0 8px 0; font-size: 14px; color: #666;">${brand.business_type}</p>
+              <p style="margin: 0 0 8px 0; font-size: 14px; color: #666;">${brand.brand_type}</p>
               <p style="margin: 0 0 8px 0; font-size: 12px;">${brand.location.address}</p>
               <div style="display: flex; align-items: center; gap: 4px; margin-bottom: 8px;">
                 <span style="font-size: 12px; color: #666;">Certification:</span>

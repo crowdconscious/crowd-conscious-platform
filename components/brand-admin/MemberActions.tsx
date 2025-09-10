@@ -3,7 +3,7 @@ import React from 'react';
 import { Button } from '@/components/ui/button';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger, DropdownMenuSeparator } from '@/components/ui/dropdown-menu';
 import { MoreHorizontal, CheckCircle, XCircle, Trash2, UserPlus, UserCog, SlidersHorizontal } from 'lucide-react';
-import { useBusinessMemberActions } from '@/hooks/useBusinessMemberActions';
+import { useBrandMemberActions } from '@/hooks/useBrandMemberActions';
 import MemberPermissionsDialog from './MemberPermissionsDialog';
 
 interface Member {
@@ -24,7 +24,7 @@ interface MemberActionsProps {
 }
 
 const MemberActions: React.FC<MemberActionsProps> = ({ member, currentUserId }) => {
-  const { updateMemberMutation, removeMemberMutation } = useBusinessMemberActions();
+  const { updateMemberMutation, removeMemberMutation } = useBrandMemberActions();
   const isLoading = updateMemberMutation.isPending || removeMemberMutation.isPending;
   const [isPermissionsDialogOpen, setPermissionsDialogOpen] = React.useState(false);
 

@@ -112,7 +112,7 @@ export default function SponsorshipsClient({
             <h3 className="text-lg font-semibold text-white">Certifications</h3>
           </div>
           <p className="text-3xl font-bold text-purple-400">{impact.certificationCount}</p>
-          <p className="text-sm text-gray-400">Conscious business certifications</p>
+          <p className="text-sm text-gray-400">Conscious brand certifications</p>
         </div>
       </div>
 
@@ -205,7 +205,7 @@ export default function SponsorshipsClient({
                 </div>
                 <h3 className="text-lg font-medium text-white mb-2">No sponsorships yet</h3>
                 <p className="text-gray-400 mb-6">
-                  Start sponsoring community actions to build your conscious business profile and make positive impact.
+                  Start sponsoring community actions to build your conscious brand profile and make positive impact.
                 </p>
                 <Button 
                   onClick={() => setActiveTab('opportunities')}

@@ -36,7 +36,7 @@ export const useLocationGeocoding = () => {
       } else {
         toast({
           title: "Address Location",
-          description: "Could not find exact coordinates. The business will be added but may need manual location adjustment.",
+          description: "Could not find exact coordinates. The brand will be added but may need manual location adjustment.",
           variant: "destructive"
         });
         return null;

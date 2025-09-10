@@ -24,7 +24,7 @@ type Application = {
     certificate_url: string | null;
     score: number | null;
     certifications: { name: string; description: string | null } | null;
-    business_locations: { name: string; address: string } | null;
+    brand_locations: { name: string; address: string } | null;
     applicant_profiles: { full_name: string; email: string } | null;
     certification_challenges: {
         status: string;

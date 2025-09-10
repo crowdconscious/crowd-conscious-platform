@@ -10,7 +10,7 @@ const Footer: React.FC = () => {
           <div>
             <h3 className="font-semibold text-foreground mb-3">Crowd Conscious</h3>
             <p className="text-muted-foreground text-sm">
-              Building sustainable communities through collective action and conscious business partnerships.
+              Building sustainable communities through collective action and conscious brand partnerships.
             </p>
           </div>
 

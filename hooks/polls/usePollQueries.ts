@@ -58,21 +58,21 @@ export const usePollQueries = () => {
 };
 
 // Hook for organization-specific polls
-export const useOrganizationPolls = (businessId?: string) => {
+export const useOrganizationPolls = (brandId?: string) => {
   const { user } = useAuth();
 
   const { data: organizationPolls = [], isLoading, error } = useQuery({
-    queryKey: ['organization-polls', businessId],
+    queryKey: ['organization-polls', brandId],
     queryFn: async () => {
-      if (!businessId) {
-        console.log('📝 No businessId provided for organization polls');
+      if (!brandId) {
+        console.log('📝 No brandId provided for organization polls');
         return [];
       }
 
-      console.log('🔄 Fetching organization polls for business:', businessId);
+      console.log('🔄 Fetching organization polls for brand:', brandId);
 
       try {
-        // Get organization polls for specific business
+        // Get organization polls for specific brand
         const { data: pollsData, error: pollsError } = await supabase
           .from('community_polls')
           .select(`
@@ -81,7 +81,7 @@ export const useOrganizationPolls = (businessId?: string) => {
           `)
           .eq('is_active', true)
           .eq('is_organization_poll', true)
-          .eq('business_id', businessId)
+          .eq('brand_id', brandId)
           .order('created_at', { ascending: false });
 
         if (pollsError) {
@@ -101,7 +101,7 @@ export const useOrganizationPolls = (businessId?: string) => {
         throw error;
       }
     },
-    enabled: !!user && !!businessId,
+    enabled: !!user && !!brandId,
     staleTime: 30000,
     retry: 3,
     retryDelay: attemptIndex => Math.min(1000 * 2 ** attemptIndex, 30000),
@@ -250,7 +250,7 @@ async function transformPollsData(pollsData: any[], user: any): Promise<Poll[]> 
           poll_type: (poll.poll_type as 'multiple_choice' | 'text_response') || 'multiple_choice',
           is_organization_poll: poll.is_organization_poll,
           organization_members_only: poll.organization_members_only,
-          business_id: poll.business_id,
+          brand_id: poll.brand_id,
           options: optionsWithCounts,
           total_votes: totalVotes,
           user_vote: userVote,
@@ -274,7 +274,7 @@ async function transformPollsData(pollsData: any[], user: any): Promise<Poll[]> 
           poll_type: (poll.poll_type as 'multiple_choice' | 'text_response') || 'multiple_choice',
           is_organization_poll: poll.is_organization_poll || false,
           organization_members_only: poll.organization_members_only || false,
-          business_id: poll.business_id,
+          brand_id: poll.brand_id,
           options: [],
           total_votes: 0,
           user_vote: undefined,

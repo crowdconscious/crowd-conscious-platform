@@ -1,12 +1,12 @@
 
 import React from 'react';
-import { BusinessLocation } from '@/types/business';
+import { BrandLocation } from '@/types/brand';
 
-interface BusinessCertificationsProps {
-  certifications: BusinessLocation['business_certifications'];
+interface BrandCertificationsProps {
+  certifications: BrandLocation['brand_certifications'];
 }
 
-const BusinessCertifications: React.FC<BusinessCertificationsProps> = ({ certifications }) => {
+const BrandCertifications: React.FC<BrandCertificationsProps> = ({ certifications }) => {
   if (!certifications || certifications.length === 0) return null;
 
   return (
@@ -23,4 +23,4 @@ const BusinessCertifications: React.FC<BusinessCertificationsProps> = ({ certifi
   );
 };
 
-export default BusinessCertifications;
+export default BrandCertifications;

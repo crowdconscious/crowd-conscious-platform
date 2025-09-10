@@ -2,15 +2,15 @@
 import { useQuery } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 
-export const useBusinessSearch = (searchTerm: string) => {
+export const useBrandSearch = (searchTerm: string) => {
   return useQuery({
-    queryKey: ['business-search', searchTerm],
+    queryKey: ['brand-search', searchTerm],
     queryFn: async () => {
       if (!searchTerm || searchTerm.length < 3) {
         return [];
       }
       const { data, error } = await supabase
-        .from('business_locations')
+        .from('brand_locations')
         .select('id, name')
         .ilike('name', `%${searchTerm}%`)
         .eq('status', 'approved')

@@ -2,7 +2,7 @@
 import React, { useState } from 'react';
 import { useAuth } from '@/contexts/AuthContext';
 import { supabase } from '@/integrations/supabase/client';
-import { useBusinessMembers } from '@/hooks/useBusinessMembers';
+import { useBrandMembers } from '@/hooks/useBrandMembers';
 import PollsSection from './community/PollsSection';
 import ActivityFeed from './community/ActivityFeed';
 import OrganizationPolls from './organization/OrganizationPolls';
@@ -13,7 +13,7 @@ import { useIsMobile } from '@/hooks/use-mobile';
 const Community = () => {
   const { user } = useAuth();
   const [userProfile, setUserProfile] = useState<any>(null);
-  const { data: businessData } = useBusinessMembers();
+  const { data: brandData } = useBrandMembers();
   const isMobile = useIsMobile();
   
   React.useEffect(() => {
@@ -32,8 +32,8 @@ const Community = () => {
 
   const isPremiumUser = userProfile?.user_type === 'pro';
   
-  // Check if user is associated with the business
-  const isBusinessMember = businessData?.business && businessData?.membership;
+  // Check if user is associated with the brand
+  const isBrandMember = brandData?.brand && brandData?.membership;
 
   return (
     <div className={`space-y-6 ${isMobile ? 'px-2' : ''}`}>
@@ -50,7 +50,7 @@ const Community = () => {
               <TabsTrigger value="polls" className={isMobile ? 'text-xs py-2' : ''}>Polls</TabsTrigger>
               <TabsTrigger 
                 value="orgs" 
-                disabled={!isBusinessMember}
+                disabled={!isBrandMember}
                 className={isMobile ? 'text-xs py-2' : ''}
               >
                 {isMobile ? 'Orgs' : 'Organizations'}
@@ -66,11 +66,11 @@ const Community = () => {
             </TabsContent>
 
             <TabsContent value="orgs" className="space-y-6">
-              {businessData?.business && isBusinessMember && (
+              {brandData?.brand && isBrandMember && (
                 <OrganizationPolls
-                  businessId={businessData.business.id}
-                  businessName={businessData.business.name}
-                  canCreatePolls={businessData.membership.role === 'admin' || businessData.membership.role === 'owner'}
+                  brandId={brandData.brand.id}
+                  brandName={brandData.brand.name}
+                  canCreatePolls={brandData.membership.role === 'admin' || brandData.membership.role === 'owner'}
                 />
               )}
             </TabsContent>

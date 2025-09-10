@@ -1,23 +1,23 @@
 
 import { useEffect, useRef } from 'react';
-import { BusinessLocation } from '@/types/business';
-import { createBusinessMarker, fitMapToBounds } from '@/utils/googleMapMarkers';
-import { useValidBusinesses } from './useValidBusinesses';
+import { BrandLocation } from '@/types/brand';
+import { createBrandMarker, fitMapToBounds } from '@/utils/googleMapMarkers';
+import { useValidBrandes } from './useValidBrandes';
 
 export const useGoogleMapMarkers = (
   map: google.maps.Map | null,
-  businesses: BusinessLocation[],
-  onMarkerClick: (business: BusinessLocation) => void
+  brandes: BrandLocation[],
+  onMarkerClick: (brand: BrandLocation) => void
 ) => {
   const markersRef = useRef<google.maps.Marker[]>([]);
-  const validBusinesses = useValidBusinesses(businesses);
+  const validBrandes = useValidBrandes(brandes);
 
   useEffect(() => {
     console.log('🗺️ useGoogleMapMarkers effect triggered', {
       mapExists: !!map,
-      totalBusinesses: businesses.length,
-      validBusinessesCount: validBusinesses.length,
-      validBusinesses: validBusinesses.map(b => ({ 
+      totalBrandes: brandes.length,
+      validBrandesCount: validBrandes.length,
+      validBrandes: validBrandes.map(b => ({ 
         name: b.name, 
         lat: b.latitude, 
         lng: b.longitude 
@@ -29,8 +29,8 @@ export const useGoogleMapMarkers = (
       return;
     }
 
-    if (!validBusinesses.length) {
-      console.log('❌ No valid businesses to show markers for');
+    if (!validBrandes.length) {
+      console.log('❌ No valid brandes to show markers for');
       return;
     }
 
@@ -46,24 +46,24 @@ export const useGoogleMapMarkers = (
     markersRef.current = [];
 
     const addMarkersToMap = async () => {
-      console.log('🎯 Starting to add markers for', validBusinesses.length, 'businesses');
+      console.log('🎯 Starting to add markers for', validBrandes.length, 'brandes');
       
-      // Add markers for each business
-      for (const business of validBusinesses) {
+      // Add markers for each brand
+      for (const brand of validBrandes) {
         try {
-          console.log(`🎯 Creating marker for: ${business.name} at [${business.longitude}, ${business.latitude}]`);
+          console.log(`🎯 Creating marker for: ${brand.name} at [${brand.longitude}, ${brand.latitude}]`);
           
-          const marker = await createBusinessMarker(business, map, onMarkerClick);
+          const marker = await createBrandMarker(brand, map, onMarkerClick);
           
           if (marker) {
             markersRef.current.push(marker);
-            console.log(`✅ Successfully added marker for: ${business.name}. Total markers: ${markersRef.current.length}`);
+            console.log(`✅ Successfully added marker for: ${brand.name}. Total markers: ${markersRef.current.length}`);
           } else {
-            console.error(`❌ Failed to create marker for: ${business.name}`);
+            console.error(`❌ Failed to create marker for: ${brand.name}`);
           }
 
         } catch (error) {
-          console.error('❌ Error adding marker for', business.name, ':', error);
+          console.error('❌ Error adding marker for', brand.name, ':', error);
         }
       }
 
@@ -71,20 +71,20 @@ export const useGoogleMapMarkers = (
       
       // Handle map centering after all markers are added
       if (markersRef.current.length === 1) {
-        const business = validBusinesses[0];
-        console.log('🎯 Single business detected, centering map on:', business.name);
+        const brand = validBrandes[0];
+        console.log('🎯 Single brand detected, centering map on:', brand.name);
         
         setTimeout(() => {
           if (map) {
-            map.panTo({ lat: Number(business.latitude), lng: Number(business.longitude) });
+            map.panTo({ lat: Number(brand.latitude), lng: Number(brand.longitude) });
             map.setZoom(15);
           }
         }, 500);
       } else if (markersRef.current.length > 1) {
-        console.log('🗺️ Multiple businesses detected, fitting bounds');
+        console.log('🗺️ Multiple brandes detected, fitting bounds');
         setTimeout(() => {
           if (map) {
-            fitMapToBounds(map, validBusinesses, {
+            fitMapToBounds(map, validBrandes, {
               padding: 50,
               maxZoom: 15
             });
@@ -109,7 +109,7 @@ export const useGoogleMapMarkers = (
       });
       markersRef.current = [];
     };
-  }, [map, validBusinesses, onMarkerClick]);
+  }, [map, validBrandes, onMarkerClick]);
 
   return markersRef.current;
 };

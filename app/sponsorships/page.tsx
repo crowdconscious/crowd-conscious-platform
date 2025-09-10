@@ -130,7 +130,7 @@ export default async function SponsorshipsPage() {
             Brand Sponsorships
           </h1>
           <p className="text-gray-400 text-lg max-w-3xl">
-            Sponsor community actions to build brand trust, demonstrate values, and become a certified conscious business. 
+            Sponsor community actions to build brand trust, demonstrate values, and become a certified conscious brand. 
             All sponsorships include transparent impact reporting and community validation.
           </p>
         </div>

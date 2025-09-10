@@ -17,7 +17,7 @@ export const useUserApplications = () => {
         .select(`
           *,
           certifications(name, description),
-          business_locations(name)
+          brand_locations(name)
         `)
         .eq('applicant_id', user.id)
         .order('applied_at', { ascending: false });

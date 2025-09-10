@@ -24,8 +24,8 @@ export const ListSkeleton = ({ count = 5 }: { count?: number }) => (
   </div>
 );
 
-// Business card loading skeleton
-export const BusinessCardSkeleton = ({ count = 6 }: { count?: number }) => (
+// Brand card loading skeleton
+export const BrandCardSkeleton = ({ count = 6 }: { count?: number }) => (
   <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
     {[...Array(count)].map((_, i) => (
       <Card key={i} className="overflow-hidden">

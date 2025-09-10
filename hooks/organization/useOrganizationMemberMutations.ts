@@ -17,10 +17,10 @@ export const useOrganizationMemberMutations = (userOrganization: any) => {
 
       // Create a pending invitation instead of directly adding to members
       const { data, error } = await supabase
-        .from('business_invitations')
+        .from('brand_invitations')
         .insert([
           {
-            business_id: userOrganization.id,
+            brand_id: userOrganization.id,
             inviter_id: user.id,
             email,
             role,
@@ -66,7 +66,7 @@ export const useOrganizationMemberMutations = (userOrganization: any) => {
       console.log('Attempting to update member with data:', updateData);
 
       const { data: updateResult, error: updateError } = await supabase
-        .from('business_members')
+        .from('brand_members')
         .update(updateData)
         .eq('id', memberId)
         .select('*, user_id')
@@ -130,7 +130,7 @@ export const useOrganizationMemberMutations = (userOrganization: any) => {
         throw new Error('Member ID is required');
       }
 
-      const { error } = await supabase.from('business_members').delete().eq('id', memberId);
+      const { error } = await supabase.from('brand_members').delete().eq('id', memberId);
 
       if (error) {
         console.error('Error removing member:', error);

@@ -1,19 +1,19 @@
 
 import { useMemo } from 'react';
-import { BusinessLocation } from '@/types/business';
+import { BrandLocation } from '@/types/brand';
 
-export const useValidBusinesses = (businesses: BusinessLocation[]) => {
+export const useValidBrandes = (brandes: BrandLocation[]) => {
   return useMemo(() => {
-    const filtered = businesses.filter(business => 
-      business.latitude && 
-      business.longitude && 
-      !isNaN(Number(business.latitude)) && 
-      !isNaN(Number(business.longitude))
+    const filtered = brandes.filter(brand => 
+      brand.latitude && 
+      brand.longitude && 
+      !isNaN(Number(brand.latitude)) && 
+      !isNaN(Number(brand.longitude))
     );
     
-    console.log('Valid businesses for markers:', filtered.length);
+    console.log('Valid brandes for markers:', filtered.length);
     if (filtered.length > 0) {
-      console.log('Sample business coordinates:', {
+      console.log('Sample brand coordinates:', {
         name: filtered[0].name,
         lat: filtered[0].latitude,
         lng: filtered[0].longitude
@@ -21,5 +21,5 @@ export const useValidBusinesses = (businesses: BusinessLocation[]) => {
     }
     
     return filtered;
-  }, [businesses]);
+  }, [brandes]);
 };

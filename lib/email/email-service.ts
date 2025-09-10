@@ -161,16 +161,16 @@ export class EmailService {
       `
     });
 
-    // Business Approval Template
-    this.templates.set('business-approval', {
-      subject: 'Business Application Update - Crowd Conscious',
+    // Brand Approval Template
+    this.templates.set('brand-approval', {
+      subject: 'Brand Application Update - Crowd Conscious',
       html: `
         <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;">
-          <h2>Business Application Update</h2>
-          <p>Hello {{business_name}},</p>
-          <p>Your business application status has been updated to: <strong>{{status}}</strong></p>
+          <h2>Brand Application Update</h2>
+          <p>Hello {{brand_name}},</p>
+          <p>Your brand application status has been updated to: <strong>{{status}}</strong></p>
           {{#if status_approved}}
-          <p>🎉 Congratulations! Your business has been verified and is now live on our platform.</p>
+          <p>🎉 Congratulations! Your brand has been verified and is now live on our platform.</p>
           <p>You can now access all premium features and start connecting with conscious consumers.</p>
           {{/if}}
           {{#if status_rejected}}
@@ -272,9 +272,9 @@ export class EmailService {
     });
   }
 
-  async notifyBusinessApproval(businessEmail: string, businessName: string, status: string, reason?: string) {
-    return this.sendEmail('business-approval', businessEmail, {
-      business_name: businessName,
+  async notifyBrandApproval(brandEmail: string, brandName: string, status: string, reason?: string) {
+    return this.sendEmail('brand-approval', brandEmail, {
+      brand_name: brandName,
       status: status,
       status_approved: status === 'verified',
       status_rejected: status === 'rejected',

@@ -26,7 +26,7 @@ export default function SponsorshipModal({
   const [currency, setCurrency] = React.useState(need?.currency || 'USD')
   const [sponsorName, setSponsorName] = React.useState('')
   const [sponsorEmail, setSponsorEmail] = React.useState('')
-  const [sponsorType, setSponsorType] = React.useState('business')
+  const [sponsorType, setSponsorType] = React.useState('brand')
   const [message, setMessage] = React.useState('')
   const [submitting, setSubmitting] = React.useState(false)
 
@@ -43,7 +43,7 @@ export default function SponsorshipModal({
     setCurrency(need?.currency || 'USD')
     setSponsorName('')
     setSponsorEmail('')
-    setSponsorType('business')
+    setSponsorType('brand')
     setMessage('')
   }
 
@@ -160,7 +160,7 @@ export default function SponsorshipModal({
               value={sponsorType} 
               onChange={(e) => setSponsorType(e.target.value)}
             >
-              <option value="business">Business</option>
+              <option value="brand">Brand</option>
               <option value="organization">Non-profit Organization</option>
               <option value="individual">Individual Donor</option>
             </select>

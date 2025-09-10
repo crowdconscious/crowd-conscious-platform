@@ -10,7 +10,7 @@ export interface AdminNotification {
   message: string;
   data: {
     applicationId: string;
-    businessName: string;
+    brandName: string;
     certificationName: string;
     applicantName: string;
   };
@@ -41,7 +41,7 @@ export const useAdminNotifications = () => {
         .select(`
           *,
           certifications(name),
-          business_locations(name),
+          brand_locations(name),
           applicant_profiles:profiles!certification_applications_applicant_id_fkey(full_name)
         `)
         .eq('status', 'pending')
@@ -54,10 +54,10 @@ export const useAdminNotifications = () => {
         id: app.id,
         type: 'certification_application' as const,
         title: 'New Certification Application',
-        message: `${app.applicant_profiles?.full_name || 'A user'} has applied for ${app.certifications?.name || 'a certification'} for ${app.business_locations?.name || 'their business'}`,
+        message: `${app.applicant_profiles?.full_name || 'A user'} has applied for ${app.certifications?.name || 'a certification'} for ${app.brand_locations?.name || 'their brand'}`,
         data: {
           applicationId: app.id,
-          businessName: app.business_locations?.name || 'Unknown Business',
+          brandName: app.brand_locations?.name || 'Unknown Brand',
           certificationName: app.certifications?.name || 'Unknown Certification',
           applicantName: app.applicant_profiles?.full_name || 'Unknown User',
         },

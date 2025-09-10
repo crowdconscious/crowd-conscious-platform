@@ -7,17 +7,17 @@ export interface SecurityValidationResult {
   severity: 'low' | 'medium' | 'high' | 'critical';
 }
 
-export const validateBusinessData = (data: any, userId?: string): SecurityValidationResult => {
+export const validateBrandData = (data: any, userId?: string): SecurityValidationResult => {
   const errors: string[] = [];
   const warnings: string[] = [];
   let severity: 'low' | 'medium' | 'high' | 'critical' = 'low';
 
   // Required field validation
   if (!data.name?.trim()) {
-    errors.push('Business name is required');
+    errors.push('Brand name is required');
     severity = 'high';
   } else if (data.name.length > 100) {
-    errors.push('Business name must be less than 100 characters');
+    errors.push('Brand name must be less than 100 characters');
     severity = 'medium';
   }
 
@@ -42,7 +42,7 @@ export const validateBusinessData = (data: any, userId?: string): SecurityValida
             logAdminAction({
               user_id: userId,
               action: AUDIT_ACTIONS.SECURITY_VIOLATION,
-              resource_type: 'business_validation',
+              resource_type: 'brand_validation',
               details: {
                 field,
                 pattern: pattern.toString(),
@@ -77,7 +77,7 @@ export const validateBusinessData = (data: any, userId?: string): SecurityValida
             logAdminAction({
               user_id: userId,
               action: AUDIT_ACTIONS.SECURITY_VIOLATION,
-              resource_type: 'business_validation',
+              resource_type: 'brand_validation',
               details: {
                 field,
                 violation_type: 'xss',

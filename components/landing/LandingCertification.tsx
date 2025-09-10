@@ -8,8 +8,8 @@ const LandingCertification = () => {
   const certificationBenefits = [
     'Increase customer trust and loyalty', 
     'Stand out from competitors', 
-    'Join a network of conscious businesses', 
-    'Access exclusive business resources', 
+    'Join a network of conscious brandes', 
+    'Access exclusive brand resources', 
     'Display verified badges on your profile'
   ];
 
@@ -24,11 +24,11 @@ const LandingCertification = () => {
             <h2 className="text-5xl font-light text-white mb-6 tracking-wide">
               Get Certified as a 
               <span className="block bg-gradient-to-r from-teal-400 to-cyan-400 bg-clip-text text-transparent">
-                Conscious Business
+                Conscious Brand
               </span>
             </h2>
             <p className="text-xl text-gray-400 mb-8 font-light leading-relaxed">
-              Showcase your commitment to ethical practices and join a community of verified conscious businesses.
+              Showcase your commitment to ethical practices and join a community of verified conscious brandes.
             </p>
             <Link to="/register/pro">
               <Button className="bg-gradient-to-r from-teal-500 to-cyan-500 hover:from-teal-600 hover:to-cyan-600 text-white px-8 py-4 text-lg font-medium shadow-lg">

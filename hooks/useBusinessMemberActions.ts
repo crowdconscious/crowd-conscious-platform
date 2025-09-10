@@ -3,7 +3,7 @@ import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 import { useToast } from '@/hooks/use-toast';
 
-export const useBusinessMemberActions = () => {
+export const useBrandMemberActions = () => {
   const queryClient = useQueryClient();
   const { toast } = useToast();
 
@@ -50,8 +50,8 @@ export const useBusinessMemberActions = () => {
       
       // Get member data first
       const { data: member, error: fetchError } = await supabase
-        .from('business_members')
-        .select('user_id, business_id')
+        .from('brand_members')
+        .select('user_id, brand_id')
         .eq('id', memberId)
         .single();
       
@@ -63,7 +63,7 @@ export const useBusinessMemberActions = () => {
       
       // Remove .single() to avoid errors when no rows are returned
       const { data: updateResult, error } = await supabase
-        .from('business_members')
+        .from('brand_members')
         .update(updateData)
         .eq('id', memberId)
         .select('*');
@@ -93,7 +93,7 @@ export const useBusinessMemberActions = () => {
         }
       }
       
-      return { updateResult: updateResult[0], businessId: member.business_id };
+      return { updateResult: updateResult[0], brandId: member.brand_id };
     },
     onSuccess: (data) => {
       console.log('Member update mutation completed successfully');
@@ -103,14 +103,14 @@ export const useBusinessMemberActions = () => {
       });
       
       // Invalidate all relevant queries immediately
-      queryClient.invalidateQueries({ queryKey: ['business-admin-data'] });
+      queryClient.invalidateQueries({ queryKey: ['brand-admin-data'] });
       queryClient.invalidateQueries({ queryKey: ['organization-stats'] });
       queryClient.invalidateQueries({ queryKey: ['pending-requests'] });
       
-      // Also invalidate queries with business ID if available
-      if (data.businessId) {
-        queryClient.invalidateQueries({ queryKey: ['organization-stats', data.businessId] });
-        queryClient.invalidateQueries({ queryKey: ['pending-requests', data.businessId] });
+      // Also invalidate queries with brand ID if available
+      if (data.brandId) {
+        queryClient.invalidateQueries({ queryKey: ['organization-stats', data.brandId] });
+        queryClient.invalidateQueries({ queryKey: ['pending-requests', data.brandId] });
       }
     },
     onError: (error: any) => {
@@ -129,8 +129,8 @@ export const useBusinessMemberActions = () => {
       
       // Get member data first for cleanup
       const { data: member, error: fetchError } = await supabase
-        .from('business_members')
-        .select('user_id, business_id')
+        .from('brand_members')
+        .select('user_id, brand_id')
         .eq('id', memberId)
         .single();
       
@@ -139,7 +139,7 @@ export const useBusinessMemberActions = () => {
       }
       
       const { error } = await supabase
-        .from('business_members')
+        .from('brand_members')
         .delete()
         .eq('id', memberId);
       
@@ -149,7 +149,7 @@ export const useBusinessMemberActions = () => {
       }
       
       console.log('Member removed successfully');
-      return { businessId: member?.business_id };
+      return { brandId: member?.brand_id };
     },
     onSuccess: (data) => {
       console.log('Member removal mutation completed successfully');
@@ -159,13 +159,13 @@ export const useBusinessMemberActions = () => {
       });
       
       // Invalidate all relevant queries
-      queryClient.invalidateQueries({ queryKey: ['business-admin-data'] });
+      queryClient.invalidateQueries({ queryKey: ['brand-admin-data'] });
       queryClient.invalidateQueries({ queryKey: ['organization-stats'] });
       queryClient.invalidateQueries({ queryKey: ['pending-requests'] });
       
-      if (data.businessId) {
-        queryClient.invalidateQueries({ queryKey: ['organization-stats', data.businessId] });
-        queryClient.invalidateQueries({ queryKey: ['pending-requests', data.businessId] });
+      if (data.brandId) {
+        queryClient.invalidateQueries({ queryKey: ['organization-stats', data.brandId] });
+        queryClient.invalidateQueries({ queryKey: ['pending-requests', data.brandId] });
       }
     },
     onError: (error: any) => {

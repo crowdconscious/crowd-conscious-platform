@@ -99,12 +99,12 @@ const CertificationApplicationsList: React.FC = () => {
                       {application.profile_based ? (
                         <>
                           <User className="w-3 h-3" />
-                          <span>Business Profile</span>
+                          <span>Brand Profile</span>
                         </>
                       ) : (
                         <>
                           <Building className="w-3 h-3" />
-                          <span>Location: {application.business_locations?.name}</span>
+                          <span>Location: {application.brand_locations?.name}</span>
                         </>
                       )}
                     </div>

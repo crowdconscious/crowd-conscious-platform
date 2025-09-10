@@ -129,7 +129,7 @@ const JoinApplicationForm: React.FC<JoinApplicationFormProps> = ({
               <Label htmlFor="experience">Relevant experience or background</Label>
               <Textarea
                 id="experience"
-                placeholder="Tell us about your experience in sustainability, business validation, or related fields..."
+                placeholder="Tell us about your experience in sustainability, brand validation, or related fields..."
                 value={formData.experience}
                 onChange={(e) => handleInputChange('experience', e.target.value)}
                 rows={3}
@@ -187,7 +187,7 @@ const JoinApplicationForm: React.FC<JoinApplicationFormProps> = ({
               <ul className="text-sm text-muted-foreground space-y-1">
                 <li>• Your application will be reviewed by community moderators</li>
                 <li>• You may be contacted for additional information</li>
-                <li>• Review typically takes 3-5 business days</li>
+                <li>• Review typically takes 3-5 brand days</li>
                 <li>• You'll be notified via email of the decision</li>
               </ul>
             </div>

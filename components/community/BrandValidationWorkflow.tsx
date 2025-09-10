@@ -36,7 +36,7 @@ const BrandValidationWorkflow: React.FC<BrandValidationWorkflowProps> = ({
     brandName: '',
     brandDescription: '',
     websiteUrl: '',
-    businessId: ''
+    brandId: ''
   });
   const [submitting, setSubmitting] = useState(false);
   const { user } = useAuth();
@@ -56,7 +56,7 @@ const BrandValidationWorkflow: React.FC<BrandValidationWorkflowProps> = ({
       {
         id: '2', 
         brand_name: 'Green Energy Co',
-        brand_description: 'Renewable energy solutions for small businesses',
+        brand_description: 'Renewable energy solutions for small brandes',
         website_url: 'https://greenenergy.co',
         status: 'voting',
         created_at: new Date(Date.now() - 86400000).toISOString(),
@@ -83,7 +83,7 @@ const BrandValidationWorkflow: React.FC<BrandValidationWorkflowProps> = ({
       brandName: '',
       brandDescription: '',
       websiteUrl: '',
-      businessId: ''
+      brandId: ''
     });
     setShowForm(false);
     setSubmitting(false);

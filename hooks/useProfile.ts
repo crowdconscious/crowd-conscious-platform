@@ -11,9 +11,9 @@ export interface ProfileData {
   phone_number: string;
   user_type: 'free' | 'pro';
   avatar_url: string;
-  business_name: string;
-  business_type: string;
-  business_description: string;
+  brand_name: string;
+  brand_type: string;
+  brand_description: string;
   address: string;
   city: string;
   postal_code: string;
@@ -26,9 +26,9 @@ const initialProfileData: ProfileData = {
     phone_number: '',
     user_type: 'free',
     avatar_url: '',
-    business_name: '',
-    business_type: '',
-    business_description: '',
+    brand_name: '',
+    brand_type: '',
+    brand_description: '',
     address: '',
     city: '',
     postal_code: '',
@@ -69,9 +69,9 @@ export const useProfile = () => {
                 phone_number: fetchedProfile.phone_number || '',
                 user_type: fetchedProfile.user_type === 'pro' ? 'pro' : 'free',
                 avatar_url: fetchedProfile.avatar_url || '',
-                business_name: fetchedProfile.business_name || '',
-                business_type: fetchedProfile.business_type || '',
-                business_description: fetchedProfile.business_description || '',
+                brand_name: fetchedProfile.brand_name || '',
+                brand_type: fetchedProfile.brand_type || '',
+                brand_description: fetchedProfile.brand_description || '',
                 address: fetchedProfile.address || '',
                 city: fetchedProfile.city || '',
                 postal_code: fetchedProfile.postal_code || '',

@@ -24,7 +24,7 @@ export default function BrandDashboard({ user }: BrandDashboardProps) {
     { icon: Heart, label: 'Sponsor Actions', action: () => router.push('/sponsorships'), color: 'text-red-400' },
     { icon: Award, label: 'Certifications', action: () => router.push('/sponsorships'), color: 'text-purple-400' },
     { icon: BarChart3, label: 'Impact Analytics', action: () => router.push('/sponsorships'), color: 'text-blue-400' },
-    { icon: Building, label: 'Business Profile', action: () => router.push('/sponsorships'), color: 'text-green-400' },
+    { icon: Building, label: 'Brand Profile', action: () => router.push('/sponsorships'), color: 'text-green-400' },
   ]
 
   return (
@@ -134,7 +134,7 @@ export default function BrandDashboard({ user }: BrandDashboardProps) {
               <div className="flex items-center space-x-3">
                 <Award className="h-5 w-5 text-purple-400" />
                 <div>
-                  <p className="text-white">Conscious Business certification approved</p>
+                  <p className="text-white">Conscious Brand certification approved</p>
                   <p className="text-sm text-gray-400">3 hours ago</p>
                 </div>
               </div>
@@ -162,7 +162,7 @@ export default function BrandDashboard({ user }: BrandDashboardProps) {
             <Heart className="h-12 w-12 text-red-400 mx-auto mb-4" />
             <h3 className="text-2xl font-bold text-white mb-2">Ready to Make More Impact?</h3>
             <p className="text-gray-400 mb-6 max-w-2xl mx-auto">
-              Discover new community actions to sponsor, build stronger brand trust, and become a certified conscious business.
+              Discover new community actions to sponsor, build stronger brand trust, and become a certified conscious brand.
             </p>
             <Button 
               onClick={() => router.push('/sponsorships')}

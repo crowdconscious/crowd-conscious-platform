@@ -3,7 +3,7 @@ import React from 'react';
 import { Calendar, User } from 'lucide-react';
 import { format } from 'date-fns';
 
-interface BusinessEvent {
+interface BrandEvent {
   id: string;
   title: string;
   description?: string;
@@ -13,12 +13,12 @@ interface BusinessEvent {
   organizer_avatar?: string;
 }
 
-interface BusinessEventsProps {
-  events: BusinessEvent[];
+interface BrandEventsProps {
+  events: BrandEvent[];
   isLoading: boolean;
 }
 
-const BusinessEvents: React.FC<BusinessEventsProps> = ({ events, isLoading }) => {
+const BrandEvents: React.FC<BrandEventsProps> = ({ events, isLoading }) => {
   return (
     <div className="space-y-3">
       <div className="flex items-center space-x-2">
@@ -67,4 +67,4 @@ const BusinessEvents: React.FC<BusinessEventsProps> = ({ events, isLoading }) =>
   );
 };
 
-export default BusinessEvents;
+export default BrandEvents;

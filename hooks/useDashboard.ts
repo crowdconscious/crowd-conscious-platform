@@ -9,7 +9,7 @@ export interface DashboardStats {
   feedbackSubmitted: number;
   challengesJoined: number;
   // General dashboard stats
-  totalBusinesses: number;
+  totalBrandes: number;
   totalUsers: number;
   totalCertifications: number;
   totalEvents: number;
@@ -18,7 +18,7 @@ export interface DashboardStats {
   pollsCreated?: number;
   totalEventSubscriptions?: number;
   totalPollVotes?: number;
-  businessCertifications?: number;
+  brandCertifications?: number;
   averageRating?: number;
   topPollOption?: string;
 }
@@ -53,18 +53,18 @@ export const useDashboard = () => {
         pollsAnswered: 0,
         feedbackSubmitted: 0,
         challengesJoined: 0,
-        totalBusinesses: 0,
+        totalBrandes: 0,
         totalUsers: 0,
         totalCertifications: 0,
         totalEvents: 0,
       };
 
       // Get general dashboard stats
-      const { data: businesses } = await supabase
-        .from('business_locations')
+      const { data: brandes } = await supabase
+        .from('brand_locations')
         .select('id')
         .eq('status', 'approved');
-      stats.totalBusinesses = businesses?.length || 0;
+      stats.totalBrandes = brandes?.length || 0;
 
       const { data: users } = await supabase
         .from('profiles')
@@ -72,7 +72,7 @@ export const useDashboard = () => {
       stats.totalUsers = users?.length || 0;
 
       const { data: certifications } = await supabase
-        .from('business_certifications')
+        .from('brand_certifications')
         .select('id');
       stats.totalCertifications = certifications?.length || 0;
 
@@ -148,25 +148,25 @@ export const useDashboard = () => {
         
         stats.totalPollVotes = pollVotes?.length || 0;
 
-        // Business certifications - now counts approved certification applications
+        // Brand certifications - now counts approved certification applications
         const { data: approvedCertifications } = await supabase
           .from('certification_applications')
-          .select('id, business_locations!inner(owner_id)')
-          .eq('business_locations.owner_id', user.id)
+          .select('id, brand_locations!inner(owner_id)')
+          .eq('brand_locations.owner_id', user.id)
           .eq('status', 'approved');
         
-        stats.businessCertifications = approvedCertifications?.length || 0;
+        stats.brandCertifications = approvedCertifications?.length || 0;
 
         // Average rating from feedback
-        const { data: businessFeedback } = await supabase
+        const { data: brandFeedback } = await supabase
           .from('user_feedback')
-          .select('rating, business_locations!inner(owner_id)')
-          .eq('business_locations.owner_id', user.id)
+          .select('rating, brand_locations!inner(owner_id)')
+          .eq('brand_locations.owner_id', user.id)
           .eq('feedback_type', 'brand');
         
-        if (businessFeedback && businessFeedback.length > 0) {
-          const totalRating = businessFeedback.reduce((sum, feedback) => sum + feedback.rating, 0);
-          stats.averageRating = Number((totalRating / businessFeedback.length).toFixed(1));
+        if (brandFeedback && brandFeedback.length > 0) {
+          const totalRating = brandFeedback.reduce((sum, feedback) => sum + feedback.rating, 0);
+          stats.averageRating = Number((totalRating / brandFeedback.length).toFixed(1));
         }
 
         // Most voted option in user's polls

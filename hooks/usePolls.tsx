@@ -4,10 +4,10 @@ import { usePollMutations } from './polls/usePollMutations';
 import { usePollSubscriptions } from './polls/usePollSubscriptions';
 import { useAuth } from '@/contexts/AuthContext';
 
-export const usePolls = (businessId?: string) => {
+export const usePolls = (brandId?: string) => {
   const { user } = useAuth();
   const { polls, isLoading, error } = usePollQueries();
-  const { organizationPolls, isLoading: isLoadingOrgPolls } = useOrganizationPolls(businessId);
+  const { organizationPolls, isLoading: isLoadingOrgPolls } = useOrganizationPolls(brandId);
   const { 
     vote, 
     isVoting, 

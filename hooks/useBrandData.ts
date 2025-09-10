@@ -67,7 +67,7 @@ export const useBrandData = () => {
           {
             id: '1',
             name: 'Local Circularity',
-            description: 'Community focused on circular economy and waste reduction practices for local businesses.',
+            description: 'Community focused on circular economy and waste reduction practices for local brandes.',
             memberCount: 1247,
             focus: 'Circular economy and waste reduction',
             demographics: '65% urban professionals, 35% eco-conscious families',
@@ -104,11 +104,11 @@ export const useBrandData = () => {
           },
           {
             id: '2',
-            name: 'Carbon Neutral Business',
-            description: 'Helping businesses achieve and maintain net-zero carbon emissions.',
+            name: 'Carbon Neutral Brand',
+            description: 'Helping brandes achieve and maintain net-zero carbon emissions.',
             memberCount: 892,
             focus: 'Net-zero carbon emissions',
-            demographics: '80% business owners, 20% sustainability managers',
+            demographics: '80% brand owners, 20% sustainability managers',
             validationPrice: 0,
             premiumPrice: 499,
             requirements: ['Carbon assessment', 'Reduction plan', 'Offset verification'],
@@ -146,7 +146,7 @@ export const useBrandData = () => {
             description: 'Promoting ethical sourcing and fair labor practices across supply chains.',
             memberCount: 1456,
             focus: 'Ethical sourcing and fair labor',
-            demographics: '70% conscious consumers, 30% business professionals',
+            demographics: '70% conscious consumers, 30% brand professionals',
             validationPrice: 0,
             premiumPrice: 399,
             requirements: ['Supply chain audit', 'Fair labor certification', 'Impact reporting'],
@@ -190,7 +190,7 @@ export const useBrandData = () => {
           },
           {
             id: '2',
-            communityName: 'Carbon Neutral Business',
+            communityName: 'Carbon Neutral Brand',
             status: 'pending',
             submittedAt: '2024-01-18',
             estimatedResponse: '2024-01-25'

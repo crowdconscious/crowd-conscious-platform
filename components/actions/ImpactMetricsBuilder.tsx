@@ -43,7 +43,7 @@ const commonMetrics = {
   economic: [
     { name: 'Funds Raised', unit: 'USD' },
     { name: 'Local Jobs Created', unit: 'jobs' },
-    { name: 'Businesses Supported', unit: 'businesses' },
+    { name: 'Brandes Supported', unit: 'brandes' },
     { name: 'Cost Savings', unit: 'USD' }
   ],
   community: [

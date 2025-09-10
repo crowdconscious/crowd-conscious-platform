@@ -2,19 +2,19 @@
 import React, { useState } from 'react';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
-import { useBusinessSearch } from '@/hooks/useBusinessSearch';
-import { useBusinessMembership } from '@/hooks/useBusinessMembership';
+import { useBrandSearch } from '@/hooks/useBrandSearch';
+import { useBrandMembership } from '@/hooks/useBrandMembership';
 import { Building, Send, Loader2 } from 'lucide-react';
 import { useDebounce } from '@/hooks/use-debounce';
 
 const JoinOrganizationSection: React.FC = () => {
   const [searchTerm, setSearchTerm] = useState('');
   const debouncedSearchTerm = useDebounce(searchTerm, 500);
-  const { data: businesses, isLoading: isSearching } = useBusinessSearch(debouncedSearchTerm);
-  const { joinBusinessMutation } = useBusinessMembership();
+  const { data: brandes, isLoading: isSearching } = useBrandSearch(debouncedSearchTerm);
+  const { joinBrandMutation } = useBrandMembership();
 
-  const handleJoin = (businessId: string) => {
-    joinBusinessMutation.mutate(businessId);
+  const handleJoin = (brandId: string) => {
+    joinBrandMutation.mutate(brandId);
   };
 
   return (
@@ -28,7 +28,7 @@ const JoinOrganizationSection: React.FC = () => {
       </p>
       <div className="space-y-2">
         <Input
-          placeholder="Start typing a business name..."
+          placeholder="Start typing a brand name..."
           value={searchTerm}
           onChange={(e) => setSearchTerm(e.target.value)}
           className="bg-gray-700 border-gray-600 text-white placeholder-gray-400 focus:border-green-500"
@@ -37,18 +37,18 @@ const JoinOrganizationSection: React.FC = () => {
 
       {isSearching && <p className="text-gray-400">Searching...</p>}
 
-      {debouncedSearchTerm && businesses && businesses.length > 0 && (
+      {debouncedSearchTerm && brandes && brandes.length > 0 && (
         <div className="space-y-2 max-h-60 overflow-y-auto pr-2">
-          {businesses.map((business) => (
-            <div key={business.id} className="flex items-center justify-between p-3 bg-gray-800 rounded-md">
-              <span className="text-white font-medium">{business.name}</span>
+          {brandes.map((brand) => (
+            <div key={brand.id} className="flex items-center justify-between p-3 bg-gray-800 rounded-md">
+              <span className="text-white font-medium">{brand.name}</span>
               <Button
                 size="sm"
-                onClick={() => handleJoin(business.id)}
-                disabled={joinBusinessMutation.isPending}
+                onClick={() => handleJoin(brand.id)}
+                disabled={joinBrandMutation.isPending}
                 className="bg-teal-600 hover:bg-teal-700"
               >
-                {joinBusinessMutation.isPending ? (
+                {joinBrandMutation.isPending ? (
                   <Loader2 size={16} className="mr-2 animate-spin" />
                 ) : (
                   <Send size={16} className="mr-2" />
@@ -60,8 +60,8 @@ const JoinOrganizationSection: React.FC = () => {
         </div>
       )}
       
-      {debouncedSearchTerm && !isSearching && businesses?.length === 0 && (
-        <p className="text-gray-400 text-center py-4">No businesses found matching your search.</p>
+      {debouncedSearchTerm && !isSearching && brandes?.length === 0 && (
+        <p className="text-gray-400 text-center py-4">No brandes found matching your search.</p>
       )}
     </div>
   );

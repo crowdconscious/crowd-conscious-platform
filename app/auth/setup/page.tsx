@@ -55,7 +55,7 @@ export default function ProfileSetupPage() {
       email: user.email ?? '',
       user_type: userType,
       full_name: name,
-      business_name: userType === 'brand' ? name : null,
+      brand_name: userType === 'brand' ? name : null,
     });
 
     if (userError) {

@@ -25,7 +25,7 @@ import Header from '@/components/Header';
 import AdminStatsOverview from './AdminStatsOverview';
 import AdminUserManagementNew from './AdminUserManagementNew';
 import AdminCommunityManagement from './AdminCommunityManagement';
-import AdminBusinessManagement from './AdminBusinessManagement';
+import AdminBrandManagement from './AdminBrandManagement';
 import AdminContentModeration from './AdminContentModeration';
 import AdminPlatformAnalytics from './AdminPlatformAnalytics';
 import AdminSystemSettings from './AdminSystemSettings';
@@ -35,16 +35,16 @@ const AdminDashboardPage = () => {
 
   // Mock data - replace with real data from your API
   const recentActivity = [
-    { id: 1, action: 'New business registration', user: 'GreenLeaf Café', time: '2 minutes ago', type: 'business' },
+    { id: 1, action: 'New brand registration', user: 'GreenLeaf Café', time: '2 minutes ago', type: 'brand' },
     { id: 2, action: 'Certification application submitted', user: 'EcoTech Solutions', time: '15 minutes ago', type: 'certification' },
     { id: 3, action: 'Community created', user: 'Sarah Johnson', time: '1 hour ago', type: 'community' },
     { id: 4, action: 'Flagged content reported', user: 'Multiple users', time: '2 hours ago', type: 'moderation' },
   ];
 
   const pendingApprovals = [
-    { id: 1, type: 'Business Verification', business: 'Sustainable Goods Co.', submitted: '2 days ago' },
-    { id: 2, type: 'Certification Application', business: 'Green Energy Solutions', submitted: '1 day ago' },
-    { id: 3, type: 'Content Review', business: 'EcoFriendly Brands', submitted: '4 hours ago' },
+    { id: 1, type: 'Brand Verification', brand: 'Sustainable Goods Co.', submitted: '2 days ago' },
+    { id: 2, type: 'Certification Application', brand: 'Green Energy Solutions', submitted: '1 day ago' },
+    { id: 3, type: 'Content Review', brand: 'EcoFriendly Brands', submitted: '4 hours ago' },
   ];
 
   return (
@@ -129,12 +129,12 @@ const AdminDashboardPage = () => {
                       <div key={activity.id} className="flex items-center justify-between p-3 rounded-lg bg-gray-50 dark:bg-gray-800 dark:bg-gray-800">
                         <div className="flex items-center space-x-3">
                           <div className={`p-2 rounded-full ${
-                            activity.type === 'business' ? 'bg-blue-100 text-blue-600' :
+                            activity.type === 'brand' ? 'bg-blue-100 text-blue-600' :
                             activity.type === 'certification' ? 'bg-green-100 text-green-600' :
                             activity.type === 'community' ? 'bg-purple-100 text-purple-600' :
                             'bg-red-100 text-red-600'
                           }`}>
-                            {activity.type === 'business' && <BuildingOfficeIcon className="h-4 w-4" />}
+                            {activity.type === 'brand' && <BuildingOfficeIcon className="h-4 w-4" />}
                             {activity.type === 'certification' && <TrophyIcon className="h-4 w-4" />}
                             {activity.type === 'community' && <UsersIcon className="h-4 w-4" />}
                             {activity.type === 'moderation' && <ExclamationTriangleIcon className="h-4 w-4" />}
@@ -177,7 +177,7 @@ const AdminDashboardPage = () => {
                             {approval.type}
                           </p>
                           <p className="text-sm text-medium-contrast">
-                            {approval.business} • {approval.submitted}
+                            {approval.brand} • {approval.submitted}
                           </p>
                         </div>
                         <div className="flex space-x-2">
@@ -204,9 +204,9 @@ const AdminDashboardPage = () => {
             <AdminCommunityManagement />
           </TabsContent>
 
-          {/* Business Management Tab */}
+          {/* Brand Management Tab */}
           <TabsContent value="brands">
-            <AdminBusinessManagement />
+            <AdminBrandManagement />
           </TabsContent>
 
           {/* Community Moderation Tab */}

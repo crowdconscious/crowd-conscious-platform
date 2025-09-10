@@ -14,7 +14,7 @@ const MissionOverview: React.FC = () => {
               Why we exist and what we stand for — making a tangible impact in your neighborhood.
             </p>
             <p className="mt-4">
-              We exist to make our neighborhoods waste-free by certifying local businesses that recycle, upcycle,
+              We exist to make our neighborhoods waste-free by certifying local brandes that recycle, upcycle,
               and reuse their materials in a closed loop.
             </p>
           </CardContent>

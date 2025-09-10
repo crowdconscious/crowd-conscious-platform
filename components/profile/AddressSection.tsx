@@ -9,9 +9,9 @@ interface ProfileData {
   phone_number: string;
   user_type: 'free' | 'pro';
   avatar_url: string;
-  business_name: string;
-  business_type: string;
-  business_description: string;
+  brand_name: string;
+  brand_type: string;
+  brand_description: string;
   address: string;
   city: string;
   postal_code: string;

@@ -12,7 +12,7 @@ import EventLocationInfo from './event-form/EventLocationInfo';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/contexts/AuthContext';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
-import AddBusinessModal from './AddBusinessModal';
+import AddBrandModal from './AddBrandModal';
 
 interface CreateEventProps {
   onClose?: () => void;
@@ -32,37 +32,37 @@ const CreateEvent: React.FC<CreateEventProps> = ({ onClose }) => {
     certificationId, setCertificationId,
     flyerImageUrl, setFlyerImageUrl,
     externalLink, setExternalLink,
-    businessId, setBusinessId,
+    brandId, setBrandId,
     handleSubmit,
     isCreating,
     isFormValid
   } = useEventForm(onClose);
 
   const { user } = useAuth();
-  const [businessLocations, setBusinessLocations] = useState<{ id: string; name: string }[]>([]);
-  const [showAddBusiness, setShowAddBusiness] = useState(false);
+  const [brandLocations, setBrandLocations] = useState<{ id: string; name: string }[]>([]);
+  const [showAddBrand, setShowAddBrand] = useState(false);
 
-  const refreshBusinessLocations = async () => {
+  const refreshBrandLocations = async () => {
     if (!user) return;
     const { data, error } = await supabase
-      .from('business_members')
-      .select('business_id, business_locations(id, name)')
+      .from('brand_members')
+      .select('brand_id, brand_locations(id, name)')
       .eq('user_id', user.id)
       .eq('status', 'accepted')
-      .not('business_locations', 'is', null);
+      .not('brand_locations', 'is', null);
     if (!error && data) {
       const locations = data.map((item: any) => ({
-        id: item.business_id,
-        name: item.business_locations?.name || 'Unknown Location',
+        id: item.brand_id,
+        name: item.brand_locations?.name || 'Unknown Location',
       }));
-      setBusinessLocations(locations);
+      setBrandLocations(locations);
     } else {
-      console.error('Error fetching business locations:', error);
+      console.error('Error fetching brand locations:', error);
     }
   };
 
   useEffect(() => {
-    refreshBusinessLocations();
+    refreshBrandLocations();
   }, [user]);
 
   // Since only pro/premium users can create events, we can assume they have pro access
@@ -91,16 +91,16 @@ const CreateEvent: React.FC<CreateEventProps> = ({ onClose }) => {
           certifications={certifications}
         />
 
-        {/* Business selection (required) */}
-        {businessLocations.length > 0 ? (
+        {/* Brand selection (required) */}
+        {brandLocations.length > 0 ? (
           <div>
             <label className="text-sm font-medium text-gray-700">Select Organization (Required)</label>
-            <Select value={businessId} onValueChange={setBusinessId}>
+            <Select value={brandId} onValueChange={setBrandId}>
               <SelectTrigger>
                 <SelectValue placeholder="Select organization" />
               </SelectTrigger>
               <SelectContent>
-                {businessLocations.map((b) => (
+                {brandLocations.map((b) => (
                   <SelectItem key={b.id} value={b.id}>{b.name}</SelectItem>
                 ))}
               </SelectContent>
@@ -108,9 +108,9 @@ const CreateEvent: React.FC<CreateEventProps> = ({ onClose }) => {
           </div>
         ) : (
           <div className="text-sm text-gray-500 flex items-center justify-between p-3 border border-gray-200 rounded-md">
-            <span>You need an approved business to create events.</span>
-            <Button type="button" variant="outline" onClick={() => setShowAddBusiness(true)}>
-              Add Business
+            <span>You need an approved brand to create events.</span>
+            <Button type="button" variant="outline" onClick={() => setShowAddBrand(true)}>
+              Add Brand
             </Button>
           </div>
         )}
@@ -162,14 +162,14 @@ const CreateEvent: React.FC<CreateEventProps> = ({ onClose }) => {
           </Button>
         </div>
 
-        {/* Add Business Modal */}
-        {showAddBusiness && (
-          <AddBusinessModal
-            open={showAddBusiness}
+        {/* Add Brand Modal */}
+        {showAddBrand && (
+          <AddBrandModal
+            open={showAddBrand}
             onOpenChange={(open) => {
-              setShowAddBusiness(open);
+              setShowAddBrand(open);
               if (!open) {
-                refreshBusinessLocations();
+                refreshBrandLocations();
               }
             }}
           />

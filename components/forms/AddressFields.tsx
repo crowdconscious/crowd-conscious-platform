@@ -12,7 +12,7 @@ interface AddressFieldsProps {
 const AddressFields: React.FC<AddressFieldsProps> = ({ locationData, onInputChange }) => {
   return (
     <div className="space-y-4">
-      <h4 className="text-lg font-semibold text-gray-800">Business Address</h4>
+      <h4 className="text-lg font-semibold text-gray-800">Brand Address</h4>
       
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
         <div className="space-y-2">
@@ -69,7 +69,7 @@ const AddressFields: React.FC<AddressFieldsProps> = ({ locationData, onInputChan
 
       <div className="bg-green-50 border border-green-200 rounded-lg p-3">
         <p className="text-sm text-green-700">
-          <strong>📍 Automatic Coordinates:</strong> The system will automatically find the latitude and longitude for your business based on the address you provide.
+          <strong>📍 Automatic Coordinates:</strong> The system will automatically find the latitude and longitude for your brand based on the address you provide.
         </p>
       </div>
     </div>

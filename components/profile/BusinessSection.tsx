@@ -10,43 +10,43 @@ interface ProfileData {
   phone_number: string;
   user_type: 'free' | 'pro';
   avatar_url: string;
-  business_name: string;
-  business_type: string;
-  business_description: string;
+  brand_name: string;
+  brand_type: string;
+  brand_description: string;
   address: string;
   city: string;
   postal_code: string;
   interests: string[];
 }
 
-interface BusinessSectionProps {
+interface BrandSectionProps {
   profileData: ProfileData;
   onInputChange: (field: keyof ProfileData, value: string | string[]) => void;
 }
 
-const BusinessSection: React.FC<BusinessSectionProps> = ({ profileData, onInputChange }) => {
+const BrandSection: React.FC<BrandSectionProps> = ({ profileData, onInputChange }) => {
   return (
     <div className="space-y-4 border-t border-gray-700 pt-6">
-      <h3 className="text-lg font-semibold text-gray-200">Business Information</h3>
+      <h3 className="text-lg font-semibold text-gray-200">Brand Information</h3>
       
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         <div className="space-y-2">
-          <Label htmlFor="businessName" className="text-gray-300">Business Name</Label>
+          <Label htmlFor="brandName" className="text-gray-300">Brand Name</Label>
           <Input
-            id="businessName"
-            value={profileData.business_name}
-            onChange={(e) => onInputChange('business_name', e.target.value)}
-            placeholder="Enter your business name"
+            id="brandName"
+            value={profileData.brand_name}
+            onChange={(e) => onInputChange('brand_name', e.target.value)}
+            placeholder="Enter your brand name"
             className="bg-gray-700 border-gray-600 text-white placeholder-gray-400 focus:border-green-500"
           />
         </div>
         
         <div className="space-y-2">
-          <Label htmlFor="businessType" className="text-gray-300">Business Type</Label>
+          <Label htmlFor="brandType" className="text-gray-300">Brand Type</Label>
           <Input
-            id="businessType"
-            value={profileData.business_type}
-            onChange={(e) => onInputChange('business_type', e.target.value)}
+            id="brandType"
+            value={profileData.brand_type}
+            onChange={(e) => onInputChange('brand_type', e.target.value)}
             placeholder="e.g., Restaurant, Retail, Service"
             className="bg-gray-700 border-gray-600 text-white placeholder-gray-400 focus:border-green-500"
           />
@@ -54,24 +54,24 @@ const BusinessSection: React.FC<BusinessSectionProps> = ({ profileData, onInputC
       </div>
       
       <div className="space-y-2">
-        <Label htmlFor="businessDescription" className="text-gray-300">Business Description</Label>
+        <Label htmlFor="brandDescription" className="text-gray-300">Brand Description</Label>
         <Textarea
-          id="businessDescription"
-          value={profileData.business_description}
-          onChange={(e) => onInputChange('business_description', e.target.value)}
-          placeholder="Describe your business..."
+          id="brandDescription"
+          value={profileData.brand_description}
+          onChange={(e) => onInputChange('brand_description', e.target.value)}
+          placeholder="Describe your brand..."
           rows={3}
           className="bg-gray-700 border-gray-600 text-white placeholder-gray-400 focus:border-green-500"
         />
       </div>
       
       <div className="space-y-2">
-        <Label htmlFor="address" className="text-gray-300">Business Address</Label>
+        <Label htmlFor="address" className="text-gray-300">Brand Address</Label>
         <Input
           id="address"
           value={profileData.address}
           onChange={(e) => onInputChange('address', e.target.value)}
-          placeholder="Enter your business address"
+          placeholder="Enter your brand address"
           className="bg-gray-700 border-gray-600 text-white placeholder-gray-400 focus:border-green-500"
         />
       </div>
@@ -79,4 +79,4 @@ const BusinessSection: React.FC<BusinessSectionProps> = ({ profileData, onInputC
   );
 };
 
-export default BusinessSection;
+export default BrandSection;

@@ -1,6 +1,6 @@
 
 import { useState } from 'react';
-import { sanitizeText, sanitizeBusinessName, validateEmail, validatePhoneNumber } from '@/utils/inputSanitization';
+import { sanitizeText, sanitizeBrandName, validateEmail, validatePhoneNumber } from '@/utils/inputSanitization';
 import { validatePassword } from '@/utils/passwordValidation';
 
 export const useRegisterProForm = () => {
@@ -11,10 +11,10 @@ export const useRegisterProForm = () => {
     phoneNumber: '',
     password: '',
     confirmPassword: '',
-    // Business Details
-    businessName: '',
-    businessType: '',
-    businessDescription: ''
+    // Brand Details
+    brandName: '',
+    brandType: '',
+    brandDescription: ''
   });
 
   const [passwordStrength, setPasswordStrength] = useState(0);
@@ -34,11 +34,11 @@ export const useRegisterProForm = () => {
       case 'phoneNumber':
         sanitizedValue = value.replace(/[^\d\s\-\+\(\)]/g, '');
         break;
-      case 'businessName':
-        sanitizedValue = sanitizeBusinessName(value);
+      case 'brandName':
+        sanitizedValue = sanitizeBrandName(value);
         break;
-      case 'businessDescription':
-        // For business description, only remove dangerous HTML characters but preserve all spaces
+      case 'brandDescription':
+        // For brand description, only remove dangerous HTML characters but preserve all spaces
         sanitizedValue = value.replace(/[<>]/g, '');
         break;
       case 'password':

@@ -32,7 +32,7 @@ export const useEventMutations = () => {
           status: 'upcoming',
           flyer_image_url: eventData.flyerImageUrl,
           external_link: eventData.externalLink,
-          business_id: eventData.businessId
+          brand_id: eventData.brandId
         });
 
       if (error) throw error;

@@ -236,7 +236,7 @@ export default function SponsorDemoPage() {
           impact_metrics: {
             beneficiaries: 75,
             timeline: "8 months",
-            outcomes: ["75 youth trained in digital skills", "60% job placement rate", "10 new local businesses launched"]
+            outcomes: ["75 youth trained in digital skills", "60% job placement rate", "10 new local brandes launched"]
           }
         },
         {

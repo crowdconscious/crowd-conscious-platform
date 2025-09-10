@@ -12,13 +12,13 @@ import ActivePollsDialog from './ActivePollsDialog';
 import MembersDialog from './MembersDialog';
 
 interface OrganizationDashboardProps {
-  businessId: string;
-  businessName: string;
+  brandId: string;
+  brandName: string;
 }
 
 const OrganizationDashboard: React.FC<OrganizationDashboardProps> = ({ 
-  businessId, 
-  businessName 
+  brandId, 
+  brandName 
 }) => {
   const navigate = useNavigate();
   const [showMembersDialog, setShowMembersDialog] = useState(false);
@@ -32,7 +32,7 @@ const OrganizationDashboard: React.FC<OrganizationDashboardProps> = ({
     pendingRequests,
     activePolls,
     handleMemberAction
-  } = useOrganizationDashboard(businessId);
+  } = useOrganizationDashboard(brandId);
 
   if (isLoading || !stats) {
     return (
@@ -53,10 +53,10 @@ const OrganizationDashboard: React.FC<OrganizationDashboardProps> = ({
           <CardTitle className="text-white flex items-center justify-between">
             <div className="flex items-center">
               <Users className="w-5 h-5 mr-2 text-teal-400" />
-              {businessName} Organization Dashboard
+              {brandName} Organization Dashboard
             </div>
             <Button 
-              onClick={() => navigate('/business-admin')}
+              onClick={() => navigate('/brand-admin')}
               variant="outline"
               size="sm"
               className="bg-transparent border-gray-600 hover:bg-gray-700 text-gray-300 hover:text-white"
@@ -85,7 +85,7 @@ const OrganizationDashboard: React.FC<OrganizationDashboardProps> = ({
               Create Poll
             </Button>
             <Button 
-              onClick={() => navigate('/business-admin')}
+              onClick={() => navigate('/brand-admin')}
               variant="outline"
               size="sm"
               className="bg-transparent border-gray-600 hover:bg-gray-700 text-gray-300 hover:text-white"
@@ -101,7 +101,7 @@ const OrganizationDashboard: React.FC<OrganizationDashboardProps> = ({
         isOpen={showMembersDialog}
         onClose={() => setShowMembersDialog(false)}
         totalMembers={stats.totalMembers}
-        onViewFullManagement={() => navigate('/business-admin')}
+        onViewFullManagement={() => navigate('/brand-admin')}
       />
 
       <PendingRequestsDialog
@@ -120,7 +120,7 @@ const OrganizationDashboard: React.FC<OrganizationDashboardProps> = ({
 
       {showCreatePoll && (
         <CreateOrganizationPoll
-          businessId={businessId}
+          brandId={brandId}
           onClose={() => setShowCreatePoll(false)}
         />
       )}

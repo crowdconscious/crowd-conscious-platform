@@ -10,14 +10,14 @@ import EnhancedAddressFields from './EnhancedAddressFields';
 import ContactFields from './ContactFields';
 import { LocationData } from '@/types/location';
 
-interface BusinessLocationFormProps {
+interface BrandLocationFormProps {
   locationData: LocationData;
   isSubmitting: boolean;
   onInputChange: (field: keyof LocationData, value: string) => void;
   onSubmit: (e: React.FormEvent) => void;
 }
 
-const BusinessLocationForm: React.FC<BusinessLocationFormProps> = ({
+const BrandLocationForm: React.FC<BrandLocationFormProps> = ({
   locationData,
   isSubmitting,
   onInputChange,
@@ -32,12 +32,12 @@ const BusinessLocationForm: React.FC<BusinessLocationFormProps> = ({
     <form onSubmit={onSubmit} className="space-y-6">
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         <div className="space-y-2">
-          <Label htmlFor="name" className="text-gray-700">Business Name *</Label>
+          <Label htmlFor="name" className="text-gray-700">Brand Name *</Label>
           <Input
             id="name"
             value={locationData.name}
             onChange={(e) => onInputChange('name', e.target.value)}
-            placeholder="Enter business name"
+            placeholder="Enter brand name"
             required
             className="border-gray-300 focus:border-green-500 text-black"
           />
@@ -50,7 +50,7 @@ const BusinessLocationForm: React.FC<BusinessLocationFormProps> = ({
             type="email"
             value={locationData.email}
             onChange={(e) => onInputChange('email', e.target.value)}
-            placeholder="business@example.com"
+            placeholder="brand@example.com"
             required
             className="border-gray-300 focus:border-green-500 text-black"
           />
@@ -63,14 +63,14 @@ const BusinessLocationForm: React.FC<BusinessLocationFormProps> = ({
           id="description"
           value={locationData.description}
           onChange={(e) => onInputChange('description', e.target.value)}
-          placeholder="Describe your business and sustainability practices..."
+          placeholder="Describe your brand and sustainability practices..."
           rows={3}
           className="border-gray-300 focus:border-green-500 text-black"
         />
       </div>
 
       <div className="space-y-4">
-        <h3 className="text-lg font-semibold text-gray-800">Business Address</h3>
+        <h3 className="text-lg font-semibold text-gray-800">Brand Address</h3>
         
         {/* Address Autocomplete */}
         <AddressAutocomplete 
@@ -107,7 +107,7 @@ const BusinessLocationForm: React.FC<BusinessLocationFormProps> = ({
         ) : (
           <div className="flex items-center space-x-2">
             <Save className="w-4 h-4" />
-            <span>Add Business Location</span>
+            <span>Add Brand Location</span>
           </div>
         )}
       </Button>
@@ -115,4 +115,4 @@ const BusinessLocationForm: React.FC<BusinessLocationFormProps> = ({
   );
 };
 
-export default BusinessLocationForm;
+export default BrandLocationForm;

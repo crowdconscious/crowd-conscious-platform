@@ -47,7 +47,7 @@ export const validatePhoneNumber = (phone: string): boolean => {
   return cleanPhone.length >= 10 && cleanPhone.length <= 15;
 };
 
-export const sanitizeBusinessName = (name: string): string => {
+export const sanitizeBrandName = (name: string): string => {
   if (!name) return '';
   
   // Only remove dangerous characters for XSS protection, preserve all spaces

@@ -88,7 +88,7 @@ const AdminUserManagement = () => {
       id: '2',
       name: 'GreenLeaf Café',
       email: 'contact@greenleaf.com',
-      role: 'business',
+      role: 'brand',
       status: 'active',
       joinDate: '2024-02-20',
       lastActive: '1 day ago',
@@ -110,7 +110,7 @@ const AdminUserManagement = () => {
       id: '4',
       name: 'Eco Solutions Inc',
       email: 'info@ecosolutions.com',
-      role: 'business',
+      role: 'brand',
       status: 'pending',
       joinDate: '2024-08-28',
       lastActive: '3 hours ago',
@@ -182,8 +182,8 @@ const AdminUserManagement = () => {
     switch (role) {
       case 'admin':
         return <Badge className="bg-purple-100 text-purple-800">Admin</Badge>;
-      case 'business':
-        return <Badge className="bg-blue-100 text-blue-800">Business</Badge>;
+      case 'brand':
+        return <Badge className="bg-blue-100 text-blue-800">Brand</Badge>;
       case 'user':
         return <Badge variant="secondary">User</Badge>;
       default:
@@ -235,7 +235,7 @@ const AdminUserManagement = () => {
               <SelectContent>
                 <SelectItem value="all">All Roles</SelectItem>
                 <SelectItem value="user">User</SelectItem>
-                <SelectItem value="business">Business</SelectItem>
+                <SelectItem value="brand">Brand</SelectItem>
                 <SelectItem value="admin">Admin</SelectItem>
               </SelectContent>
             </Select>

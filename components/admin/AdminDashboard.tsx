@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Shield, Users, Building, Calendar, Award, FileText, BarChart3, RefreshCw, CheckCircle, Gavel } from 'lucide-react';
 import AdminUsers from './AdminUsers';
-import AdminBusinesses from './AdminBusinesses';
+import AdminBrandes from './AdminBrandes';
 import AdminEvents from './AdminEvents';
 import AdminCertifications from './AdminCertifications';
 import AdminCertificationApplications from './AdminCertificationApplications';
@@ -39,7 +39,7 @@ const AdminDashboard: React.FC<AdminDashboardProps> = ({ onNavigateToTab }) => {
     { id: 'overview', label: 'Overview', icon: BarChart3 },
     { id: 'moderation', label: 'Moderation', icon: Gavel },
     { id: 'users', label: 'Users', icon: Users },
-    { id: 'businesses', label: 'Businesses', icon: Building },
+    { id: 'brandes', label: 'Brandes', icon: Building },
     { id: 'org-approvals', label: 'Org Approvals', icon: CheckCircle },
     { id: 'events', label: 'Events', icon: Calendar },
     { id: 'certifications', label: 'Certifications', icon: Award },
@@ -76,8 +76,8 @@ const AdminDashboard: React.FC<AdminDashboardProps> = ({ onNavigateToTab }) => {
         return <ModerationTools />;
       case 'users':
         return <AdminUsers />;
-      case 'businesses':
-        return <AdminBusinesses />;
+      case 'brandes':
+        return <AdminBrandes />;
       case 'org-approvals':
         return <AdminOrganizationApprovals />;
       case 'events':

@@ -5,7 +5,7 @@ import { Button } from '@/components/ui/button';
 import { useCertificationApplications } from '@/hooks/useCertificationApplications';
 import { useQuestionnaire } from '@/hooks/useQuestionnaire';
 import { useIsMobile } from '@/hooks/use-mobile';
-import BusinessSelector from './BusinessSelector';
+import BrandSelector from './BrandSelector';
 import CertificationSelector from './CertificationSelector';
 import CertificationInfo from './CertificationInfo';
 import QuestionnaireDisplay from './QuestionnaireDisplay';
@@ -20,13 +20,13 @@ const CertificationApplicationModal: React.FC<CertificationApplicationModalProps
   isOpen,
   onClose,
 }) => {
-  const [selectedBusiness, setSelectedBusiness] = useState('');
+  const [selectedBrand, setSelectedBrand] = useState('');
   const [selectedCertification, setSelectedCertification] = useState('');
   const [message, setMessage] = useState('');
   const [answers, setAnswers] = useState<Record<string, string>>({});
   
   const { 
-    userBusinesses, 
+    userBrandes, 
     availableCertifications, 
     userApplications,
     applyForCertification 
@@ -48,7 +48,7 @@ const CertificationApplicationModal: React.FC<CertificationApplicationModalProps
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!selectedBusiness || !selectedCertification) return;
+    if (!selectedBrand || !selectedCertification) return;
 
     const answersForMutation = questionnaire && questionnaire.certification_questions.length > 0
       ? Object.entries(answers).map(([question_id, selected_option_id]) => ({
@@ -58,14 +58,14 @@ const CertificationApplicationModal: React.FC<CertificationApplicationModalProps
       : undefined;
 
     applyForCertification.mutate({
-      businessId: selectedBusiness,
+      brandId: selectedBrand,
       certificationId: selectedCertification,
       message: message.trim() || undefined,
       answers: answersForMutation,
     }, {
       onSuccess: () => {
         // Reset form
-        setSelectedBusiness('');
+        setSelectedBrand('');
         setSelectedCertification('');
         setMessage('');
         setAnswers({});
@@ -74,9 +74,9 @@ const CertificationApplicationModal: React.FC<CertificationApplicationModalProps
     });
   };
 
-  const isAlreadyApplied = (businessId: string, certificationId: string) => {
+  const isAlreadyApplied = (brandId: string, certificationId: string) => {
     return userApplications.some(app => 
-      app.business_id === businessId && 
+      app.brand_id === brandId && 
       app.certification_id === certificationId
     );
   };
@@ -98,17 +98,17 @@ const CertificationApplicationModal: React.FC<CertificationApplicationModalProps
         </DialogHeader>
 
         <form onSubmit={handleSubmit} className="space-y-6">
-          <BusinessSelector
-            userBusinesses={userBusinesses}
-            selectedBusiness={selectedBusiness}
-            onValueChange={setSelectedBusiness}
+          <BrandSelector
+            userBrandes={userBrandes}
+            selectedBrand={selectedBrand}
+            onValueChange={setSelectedBrand}
           />
 
           <CertificationSelector
             availableCertifications={availableCertifications}
             selectedCertification={selectedCertification}
             onValueChange={setSelectedCertification}
-            selectedBusiness={selectedBusiness}
+            selectedBrand={selectedBrand}
             isAlreadyApplied={isAlreadyApplied}
           />
           
@@ -127,7 +127,7 @@ const CertificationApplicationModal: React.FC<CertificationApplicationModalProps
           <div className="flex space-x-3">
             <Button
               type="submit"
-              disabled={!selectedBusiness || !selectedCertification || !isQuestionnaireComplete || applyForCertification.isPending || questionnaireLoading}
+              disabled={!selectedBrand || !selectedCertification || !isQuestionnaireComplete || applyForCertification.isPending || questionnaireLoading}
               className="bg-green-600 hover:bg-green-700"
             >
               {applyForCertification.isPending ? 'Submitting...' : 'Submit Application'}

@@ -4,7 +4,7 @@ import { Button } from '@/components/ui/button';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter, DialogDescription } from '@/components/ui/dialog';
 import { Switch } from '@/components/ui/switch';
 import { Label } from '@/components/ui/label';
-import { useBusinessMemberActions } from '@/hooks/useBusinessMemberActions';
+import { useBrandMemberActions } from '@/hooks/useBrandMemberActions';
 import { Loader2 } from 'lucide-react';
 
 interface Member {
@@ -25,7 +25,7 @@ interface MemberPermissionsDialogProps {
 }
 
 const MemberPermissionsDialog: React.FC<MemberPermissionsDialogProps> = ({ member, isOpen, onOpenChange }) => {
-    const { updateMemberMutation } = useBusinessMemberActions();
+    const { updateMemberMutation } = useBrandMemberActions();
     const [permissions, setPermissions] = useState({
         can_create_polls: member.can_create_polls,
         can_apply_for_certifications: member.can_apply_for_certifications,
@@ -67,7 +67,7 @@ const MemberPermissionsDialog: React.FC<MemberPermissionsDialogProps> = ({ membe
                         <Label htmlFor="can_create_polls" className="flex flex-col space-y-1 pr-4">
                             <span>Create Polls</span>
                             <span className="font-normal leading-snug text-gray-400 text-sm">
-                                Allow member to create and manage polls for the business.
+                                Allow member to create and manage polls for the brand.
                             </span>
                         </Label>
                         <Switch
@@ -80,7 +80,7 @@ const MemberPermissionsDialog: React.FC<MemberPermissionsDialogProps> = ({ membe
                         <Label htmlFor="can_apply_for_certifications" className="flex flex-col space-y-1 pr-4">
                             <span>Apply for Certifications</span>
                              <span className="font-normal leading-snug text-gray-400 text-sm">
-                                Allow member to submit certification applications for the business.
+                                Allow member to submit certification applications for the brand.
                             </span>
                         </Label>
                         <Switch
@@ -93,7 +93,7 @@ const MemberPermissionsDialog: React.FC<MemberPermissionsDialogProps> = ({ membe
                          <Label htmlFor="can_post_as_org" className="flex flex-col space-y-1 pr-4">
                             <span>Post as Organization</span>
                              <span className="font-normal leading-snug text-gray-400 text-sm">
-                                Allow member to create posts in the community feed as the business.
+                                Allow member to create posts in the community feed as the brand.
                             </span>
                         </Label>
                         <Switch

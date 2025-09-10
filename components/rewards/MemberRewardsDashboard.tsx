@@ -141,7 +141,7 @@ const MemberRewardsDashboard: React.FC<MemberRewardsDashboardProps> = ({ communi
 
       toast({
         title: 'Payout Requested',
-        description: 'Your payout request has been submitted and will be processed within 2-3 business days.'
+        description: 'Your payout request has been submitted and will be processed within 2-3 brand days.'
       });
 
       // Refresh data
@@ -252,7 +252,7 @@ const MemberRewardsDashboard: React.FC<MemberRewardsDashboardProps> = ({ communi
             <div>
               <div className="font-medium">Request Payout</div>
               <div className="text-sm text-muted-foreground">
-                Minimum payout: $25.00 • Processing time: 2-3 business days
+                Minimum payout: $25.00 • Processing time: 2-3 brand days
               </div>
             </div>
             <Button

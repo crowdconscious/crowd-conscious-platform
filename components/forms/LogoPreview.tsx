@@ -15,7 +15,7 @@ const LogoPreview: React.FC<LogoPreviewProps> = ({ logoUrl, onRemove, isUploadin
         {logoUrl ? (
           <img 
             src={logoUrl} 
-            alt="Business Logo" 
+            alt="Brand Logo" 
             className="w-full h-full object-cover"
           />
         ) : (

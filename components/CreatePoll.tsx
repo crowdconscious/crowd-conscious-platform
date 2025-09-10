@@ -14,7 +14,7 @@ import { CalendarIcon } from "lucide-react"
 import { cn } from "@/lib/utils"
 import { format } from 'date-fns';
 import { supabase } from '@/integrations/supabase/client';
-import AddBusinessModal from './AddBusinessModal';
+import AddBrandModal from './AddBrandModal';
 
 interface CreatePollProps {
   onBeforeCreate?: () => Promise<boolean>;
@@ -29,45 +29,45 @@ const CreatePoll: React.FC<CreatePollProps> = ({ onBeforeCreate, onPollCreated, 
   const [pollType, setPollType] = useState<'multiple_choice' | 'text_response'>('multiple_choice');
   const [expiresAt, setExpiresAt] = useState<Date | undefined>();
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const [selectedBusinessId, setSelectedBusinessId] = useState<string | null>(null);
+  const [selectedBrandId, setSelectedBrandId] = useState<string | null>(null);
   const [membersOnly, setMembersOnly] = useState(false);
   const { toast } = useToast();
   const { user } = useAuth();
-  const [businessLocations, setBusinessLocations] = useState<{ id: string; name: string }[]>([]);
-  const [showAddBusiness, setShowAddBusiness] = useState(false);
+  const [brandLocations, setBrandLocations] = useState<{ id: string; name: string }[]>([]);
+  const [showAddBrand, setShowAddBrand] = useState(false);
 
-  const refreshBusinessLocations = async () => {
+  const refreshBrandLocations = async () => {
     if (!user) return;
 
     try {
       const { data, error } = await supabase
-        .from('business_members')
-        .select('business_id, can_create_polls, business_locations!inner(id, name, status)')
+        .from('brand_members')
+        .select('brand_id, can_create_polls, brand_locations!inner(id, name, status)')
         .eq('user_id', user.id)
         .eq('status', 'accepted')
-        .eq('business_locations.status', 'approved');
+        .eq('brand_locations.status', 'approved');
 
       if (error) {
-        console.error('Error fetching business locations:', error);
+        console.error('Error fetching brand locations:', error);
         return;
       }
 
       const locationsFromMemberships = (data || [])
         .filter((item: any) => item.can_create_polls)
         .map((item: any) => ({
-          id: item.business_id,
-          name: item.business_locations?.name || 'Unknown Location'
+          id: item.brand_id,
+          name: item.brand_locations?.name || 'Unknown Location'
         }));
 
-      // Also include businesses the user owns directly (in case no membership row exists)
+      // Also include brandes the user owns directly (in case no membership row exists)
       const { data: owned, error: ownedError } = await supabase
-        .from('business_locations')
+        .from('brand_locations')
         .select('id, name, status')
         .eq('owner_id', user.id)
         .eq('status', 'approved');
 
       if (ownedError) {
-        console.error('Error fetching owned businesses:', ownedError);
+        console.error('Error fetching owned brandes:', ownedError);
       }
 
       const combined = [
@@ -78,14 +78,14 @@ const CreatePoll: React.FC<CreatePollProps> = ({ onBeforeCreate, onPollCreated, 
       // Deduplicate by id
       const unique = Array.from(new Map(combined.map(item => [item.id, item])).values());
 
-      setBusinessLocations(unique);
+      setBrandLocations(unique);
     } catch (error) {
-      console.error('Error fetching business locations:', error);
+      console.error('Error fetching brand locations:', error);
     }
   };
 
   useEffect(() => {
-    refreshBusinessLocations();
+    refreshBrandLocations();
   }, [user]);
 
   const addOption = () => {
@@ -133,7 +133,7 @@ const CreatePoll: React.FC<CreatePollProps> = ({ onBeforeCreate, onPollCreated, 
       return;
     }
 
-    if (!selectedBusinessId) {
+    if (!selectedBrandId) {
       toast({
         title: "Organization required",
         description: "Please select an organization to attribute this poll.",
@@ -155,8 +155,8 @@ const CreatePoll: React.FC<CreatePollProps> = ({ onBeforeCreate, onPollCreated, 
           poll_type: pollType,
           creator_id: user.id,
           expires_at: expiresAtString,
-          business_id: selectedBusinessId || null,
-          is_organization_poll: !!selectedBusinessId,
+          brand_id: selectedBrandId || null,
+          is_organization_poll: !!selectedBrandId,
           organization_members_only: membersOnly
         })
         .select()
@@ -189,7 +189,7 @@ const CreatePoll: React.FC<CreatePollProps> = ({ onBeforeCreate, onPollCreated, 
       setDescription('');
       setOptions(['', '']);
       setExpiresAt(undefined);
-      setSelectedBusinessId(null);
+      setSelectedBrandId(null);
       setMembersOnly(false);
       
       if (onPollCreated) {
@@ -316,15 +316,15 @@ const CreatePoll: React.FC<CreatePollProps> = ({ onBeforeCreate, onPollCreated, 
               </Popover>
             </div>
 
-            {businessLocations.length > 0 && (
+            {brandLocations.length > 0 && (
               <div>
-                <Label htmlFor="business" className="text-gray-300">Select Organization (Required)</Label>
-                <Select onValueChange={(value) => setSelectedBusinessId(value)} >
+                <Label htmlFor="brand" className="text-gray-300">Select Organization (Required)</Label>
+                <Select onValueChange={(value) => setSelectedBrandId(value)} >
                   <SelectTrigger className="bg-gray-800 border-gray-700 text-white w-full">
                     <SelectValue placeholder="Select organization" />
                   </SelectTrigger>
                   <SelectContent>
-                    {businessLocations.map((location) => (
+                    {brandLocations.map((location) => (
                       <SelectItem key={location.id} value={location.id}>{location.name}</SelectItem>
                     ))}
                   </SelectContent>
@@ -332,16 +332,16 @@ const CreatePoll: React.FC<CreatePollProps> = ({ onBeforeCreate, onPollCreated, 
               </div>
             )}
 
-            {businessLocations.length === 0 && (
+            {brandLocations.length === 0 && (
               <div className="text-sm text-gray-400 flex items-center justify-between p-3 border border-gray-700 rounded-md">
-                <span>You need an approved business to create polls.</span>
-                <Button type="button" variant="outline" onClick={() => setShowAddBusiness(true)}>
-                  Add Business
+                <span>You need an approved brand to create polls.</span>
+                <Button type="button" variant="outline" onClick={() => setShowAddBrand(true)}>
+                  Add Brand
                 </Button>
               </div>
             )}
 
-            {selectedBusinessId && (
+            {selectedBrandId && (
               <div>
                 <Label htmlFor="membersOnly" className="text-gray-300 flex items-center space-x-2">
                   <Input
@@ -356,18 +356,18 @@ const CreatePoll: React.FC<CreatePollProps> = ({ onBeforeCreate, onPollCreated, 
               </div>
             )}
 
-            <Button type="submit" disabled={isSubmitting || !selectedBusinessId} className="w-full">
+            <Button type="submit" disabled={isSubmitting || !selectedBrandId} className="w-full">
               {isSubmitting ? 'Submitting...' : 'Create Poll'}
             </Button>
 
-            {/* Add Business Modal */}
-            {showAddBusiness && (
-              <AddBusinessModal
-                open={showAddBusiness}
+            {/* Add Brand Modal */}
+            {showAddBrand && (
+              <AddBrandModal
+                open={showAddBrand}
                 onOpenChange={(open) => {
-                  setShowAddBusiness(open);
+                  setShowAddBrand(open);
                   if (!open) {
-                    refreshBusinessLocations();
+                    refreshBrandLocations();
                   }
                 }}
               />

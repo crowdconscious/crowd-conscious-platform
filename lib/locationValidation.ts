@@ -5,7 +5,7 @@ export const validateLocationData = (locationData: LocationData) => {
   const errors: string[] = [];
 
   if (!locationData.name.trim()) {
-    errors.push("Business Name Required - Please provide a business name.");
+    errors.push("Brand Name Required - Please provide a brand name.");
   }
 
   if (!locationData.streetNumber.trim() || !locationData.streetName.trim() || 

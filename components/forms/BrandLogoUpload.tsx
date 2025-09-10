@@ -4,12 +4,12 @@ import { useLogoUpload } from '@/hooks/useLogoUpload';
 import LogoPreview from './LogoPreview';
 import LogoUploadButton from './LogoUploadButton';
 
-interface BusinessLogoUploadProps {
+interface BrandLogoUploadProps {
   currentLogoUrl?: string;
   onLogoUpdate: (logoUrl: string) => void;
 }
 
-const BusinessLogoUpload: React.FC<BusinessLogoUploadProps> = ({
+const BrandLogoUpload: React.FC<BrandLogoUploadProps> = ({
   currentLogoUrl,
   onLogoUpdate
 }) => {
@@ -35,4 +35,4 @@ const BusinessLogoUpload: React.FC<BusinessLogoUploadProps> = ({
   );
 };
 
-export default BusinessLogoUpload;
+export default BrandLogoUpload;

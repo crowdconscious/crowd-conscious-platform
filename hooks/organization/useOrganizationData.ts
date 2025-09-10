@@ -12,30 +12,30 @@ export const useOrganizationData = () => {
     queryFn: async () => {
       if (!user) return null;
 
-      // First check if user has a business location
-      const { data: businessLocation, error: locationError } = await supabase
-        .from('business_locations')
+      // First check if user has a brand location
+      const { data: brandLocation, error: locationError } = await supabase
+        .from('brand_locations')
         .select('*')
         .eq('owner_id', user.id)
         .maybeSingle();
 
       if (locationError) {
-        console.error('Error fetching business location:', locationError);
+        console.error('Error fetching brand location:', locationError);
         return null;
       }
 
-      if (!businessLocation) return null;
+      if (!brandLocation) return null;
 
       // Get organization members - fetch members first, then profiles separately
       const { data: members, error: membersError } = await supabase
-        .from('business_members')
+        .from('brand_members')
         .select('*')
-        .eq('business_id', businessLocation.id);
+        .eq('brand_id', brandLocation.id);
 
       if (membersError) {
         console.error('Error fetching members:', membersError);
         return {
-          ...businessLocation,
+          ...brandLocation,
           members: []
         };
       }
@@ -59,13 +59,13 @@ export const useOrganizationData = () => {
         }));
 
         return {
-          ...businessLocation,
+          ...brandLocation,
           members: membersWithProfiles
         };
       }
 
       return {
-        ...businessLocation,
+        ...brandLocation,
         members: members || []
       };
     },

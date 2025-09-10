@@ -40,7 +40,7 @@ const MapViewSkeleton = () => {
             <Skeleton className="h-10 w-full rounded-md" />
           </div>
           
-          {/* Business List */}
+          {/* Brand List */}
           <div className="space-y-4">
             <Skeleton className="h-6 w-32" />
             <div className="space-y-3">

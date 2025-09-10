@@ -93,7 +93,7 @@ export default function ExistingSponsorshipCard({ sponsorship, user }: ExistingS
     if (sponsorship.certification_status === 'approved') {
       toast({
         title: "Certificate ready",
-        description: "Your conscious business certificate is ready to download and share.",
+        description: "Your conscious brand certificate is ready to download and share.",
         variant: "default",
       })
     } else {
@@ -164,7 +164,7 @@ export default function ExistingSponsorshipCard({ sponsorship, user }: ExistingS
           </div>
           {sponsorship.certification_status === 'approved' && (
             <p className="text-xs text-gray-400 mt-1">
-              You're now certified as a conscious business for this action!
+              You're now certified as a conscious brand for this action!
             </p>
           )}
           {sponsorship.certification_status === 'pending' && (

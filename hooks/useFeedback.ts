@@ -4,38 +4,38 @@ import { useToast } from '@/hooks/use-toast';
 
 export interface FeedbackData {
   feedback_type: 'brand' | 'suggestion';
-  business_id: string;
+  brand_id: string;
   rating?: number;
   message: string;
 }
 
-export interface CertifiedBusiness {
+export interface CertifiedBrand {
   id: string;
   name: string;
   description?: string;
   address?: string;
 }
 
-export const useCertifiedBusinesses = () => {
+export const useCertifiedBrandes = () => {
   return useQuery({
-    queryKey: ['certified-businesses'],
+    queryKey: ['certified-brandes'],
     queryFn: async () => {
-      console.log('Fetching certified businesses for feedback...');
+      console.log('Fetching certified brandes for feedback...');
       
-      // Fetch all approved businesses (not just certified ones for broader selection)
+      // Fetch all approved brandes (not just certified ones for broader selection)
       const { data, error } = await supabase
-        .from('business_locations')
+        .from('brand_locations')
         .select('id, name, description, address')
         .eq('status', 'approved')
         .order('name');
 
       if (error) {
-        console.error('Error fetching businesses:', error);
+        console.error('Error fetching brandes:', error);
         throw error;
       }
 
-      console.log('Businesses fetched for feedback:', data?.length || 0);
-      return data as CertifiedBusiness[];
+      console.log('Brandes fetched for feedback:', data?.length || 0);
+      return data as CertifiedBrand[];
     },
   });
 };
@@ -54,7 +54,7 @@ export const useSubmitFeedback = () => {
         .insert({
           user_id: user.id,
           feedback_type: feedbackData.feedback_type,
-          business_id: feedbackData.business_id,
+          brand_id: feedbackData.brand_id,
           rating: feedbackData.rating || null,
           message: feedbackData.message,
         });
@@ -103,9 +103,9 @@ export const useRecentFeedback = () => {
         return [];
       }
 
-      // Get unique user IDs and business IDs
+      // Get unique user IDs and brand IDs
       const userIds = [...new Set(feedbackData.map(f => f.user_id))];
-      const businessIds = [...new Set(feedbackData.map(f => f.business_id).filter(Boolean))];
+      const brandIds = [...new Set(feedbackData.map(f => f.brand_id).filter(Boolean))];
 
       // Fetch user profiles
       const { data: profiles } = await supabase
@@ -113,25 +113,25 @@ export const useRecentFeedback = () => {
         .select('id, full_name, avatar_url')
         .in('id', userIds);
 
-      // Fetch business names
-      const { data: businesses } = await supabase
-        .from('business_locations')
+      // Fetch brand names
+      const { data: brandes } = await supabase
+        .from('brand_locations')
         .select('id, name')
-        .in('id', businessIds);
+        .in('id', brandIds);
 
       // Create lookup maps
       const profileMap = new Map(profiles?.map(p => [p.id, p]) || []);
-      const businessMap = new Map(businesses?.map(b => [b.id, b]) || []);
+      const brandMap = new Map(brandes?.map(b => [b.id, b]) || []);
 
       // Transform the data to match expected format
       const transformedData = feedbackData.map(feedback => {
         const profile = profileMap.get(feedback.user_id);
-        const business = feedback.business_id ? businessMap.get(feedback.business_id) : null;
+        const brand = feedback.brand_id ? brandMap.get(feedback.brand_id) : null;
         
         return {
           ...feedback,
-          business_name: business?.name || 
-            (feedback.feedback_type === 'community' ? 'Community Platform' : 'Unknown Business'),
+          brand_name: brand?.name || 
+            (feedback.feedback_type === 'community' ? 'Community Platform' : 'Unknown Brand'),
           user_name: profile?.full_name || 'Unknown User',
           user_avatar_url: profile?.avatar_url
         };

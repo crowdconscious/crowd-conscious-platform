@@ -16,7 +16,7 @@ type Application = {
     certificate_url: string | null;
     score: number | null;
     certifications: { name: string; description: string | null } | null;
-    business_locations: { name: string; address: string } | null;
+    brand_locations: { name: string; address: string } | null;
     applicant_profiles: { full_name: string; email: string } | null;
     certification_challenges: {
         status: string;
@@ -36,9 +36,9 @@ const ApplicationDetails: React.FC<ApplicationDetailsProps> = ({ application }) 
         <>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div>
-                <h4 className="text-sm font-medium text-gray-300 mb-1">Business</h4>
-                <p className="text-white">{application.business_locations?.name}</p>
-                <p className="text-gray-400 text-sm">{application.business_locations?.address}</p>
+                <h4 className="text-sm font-medium text-gray-300 mb-1">Brand</h4>
+                <p className="text-white">{application.brand_locations?.name}</p>
+                <p className="text-gray-400 text-sm">{application.brand_locations?.address}</p>
               </div>
               <div>
                 <h4 className="text-sm font-medium text-gray-300 mb-1">Applicant</h4>

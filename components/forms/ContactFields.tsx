@@ -29,7 +29,7 @@ const ContactFields: React.FC<ContactFieldsProps> = ({ locationData, onInputChan
           id="website"
           value={locationData.website}
           onChange={(e) => onInputChange('website', e.target.value)}
-          placeholder="www.yourbusiness.com"
+          placeholder="www.yourbrand.com"
           className="border-gray-300 focus:border-green-500"
         />
       </div>

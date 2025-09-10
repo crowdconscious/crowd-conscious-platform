@@ -71,7 +71,7 @@ const RecentFeedbackSidebar = () => {
                       {feedback.feedback_type === 'brand' && <StarRating rating={feedback.rating} />}
                     </div>
                     <div className="font-medium text-gray-800 text-sm">
-                      {feedback.business_name}
+                      {feedback.brand_name}
                     </div>
                   </div>
                 </div>

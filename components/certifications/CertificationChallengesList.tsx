@@ -60,7 +60,7 @@ const CertificationChallengesList: React.FC = () => {
                     <div className="flex items-start justify-between mb-3">
                       <div>
                         <h4 className="font-medium text-gray-800">{challenge.certifications?.name}</h4>
-                        <p className="text-sm text-gray-600">For: {challenge.business_locations?.name}</p>
+                        <p className="text-sm text-gray-600">For: {challenge.brand_locations?.name}</p>
                       </div>
                       <Badge className={`${statusInfo.color} flex items-center`}>
                         {statusInfo.icon}
@@ -106,7 +106,7 @@ const CertificationChallengesList: React.FC = () => {
                      <div className="flex items-center justify-between">
                        <div>
                          <h5 className="font-medium text-gray-700">{challenge.certifications?.name}</h5>
-                         <p className="text-xs text-gray-500">For: {challenge.business_locations?.name}</p>
+                         <p className="text-xs text-gray-500">For: {challenge.brand_locations?.name}</p>
                        </div>
                        <Badge className={`${statusInfo.color} flex items-center`}>
                          {statusInfo.icon}

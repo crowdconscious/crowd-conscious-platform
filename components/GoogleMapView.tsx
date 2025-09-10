@@ -346,11 +346,11 @@ const GoogleMapView = () => {
   // Set up real-time updates
   useEffect(() => {
     const channel = supabase
-      .channel('business_certifications_changes')
+      .channel('brand_certifications_changes')
       .on('postgres_changes', {
         event: '*',
         schema: 'public',
-        table: 'business_certifications'
+        table: 'brand_certifications'
       }, () => {
         fetchConsciousBrands();
       })

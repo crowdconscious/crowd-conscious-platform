@@ -20,7 +20,7 @@ export const useLocationSubmission = () => {
     if (!user) {
       toast({
         title: "Authentication Required",
-        description: "Please log in to add a business location.",
+        description: "Please log in to add a brand location.",
         variant: "destructive"
       });
       return false;
@@ -31,16 +31,16 @@ export const useLocationSubmission = () => {
     try {
       console.log('🚀 Starting location submission for user:', user.id);
 
-      // Check if user has existing business location
+      // Check if user has existing brand location
       const { data: existingLocation, error: checkError } = await supabase
-        .from('business_locations')
+        .from('brand_locations')
         .select('id, name, status, latitude, longitude')
         .eq('owner_id', user.id)
         .maybeSingle();
 
       if (checkError) {
         console.error('❌ Error checking existing location:', checkError);
-        throw new Error('Failed to check existing business location');
+        throw new Error('Failed to check existing brand location');
       }
 
       console.log('🔍 Existing location check result:', existingLocation);
@@ -81,7 +81,7 @@ export const useLocationSubmission = () => {
         
         // Update existing location
         const { error: updateError } = await supabase
-          .from('business_locations')
+          .from('brand_locations')
           .update({
             ...locationInsertData,
             status: isPro ? 'approved' : existingLocation.status // Ensure Pro users get approved status
@@ -90,30 +90,30 @@ export const useLocationSubmission = () => {
 
         if (updateError) {
           console.error('❌ Database error during update:', updateError);
-          throw new Error('Failed to update business location');
+          throw new Error('Failed to update brand location');
         }
 
-        console.log('✅ Business location updated successfully');
+        console.log('✅ Brand location updated successfully');
 
         toast({
           title: isPro ? "Location Updated & Approved!" : "Location Updated",
           description: isPro 
-            ? "Your business location has been updated and is now live on the map!"
-            : "Your business location has been updated and is under review.",
+            ? "Your brand location has been updated and is now live on the map!"
+            : "Your brand location has been updated and is under review.",
         });
 
         // Refresh queries for updated location
         console.log('🔄 Refreshing map data after update...');
         await Promise.all([
-          queryClient.invalidateQueries({ queryKey: ['approved-businesses'] }),
-          queryClient.invalidateQueries({ queryKey: ['user-businesses'] }),
-          queryClient.invalidateQueries({ queryKey: ['business-management-status'] }),
-          queryClient.invalidateQueries({ queryKey: ['admin-businesses'] })
+          queryClient.invalidateQueries({ queryKey: ['approved-brandes'] }),
+          queryClient.invalidateQueries({ queryKey: ['user-brandes'] }),
+          queryClient.invalidateQueries({ queryKey: ['brand-management-status'] }),
+          queryClient.invalidateQueries({ queryKey: ['admin-brandes'] })
         ]);
 
         // Force immediate refetch
         await queryClient.refetchQueries({ 
-          queryKey: ['approved-businesses'],
+          queryKey: ['approved-brandes'],
           type: 'active'
         });
 
@@ -124,7 +124,7 @@ export const useLocationSubmission = () => {
         
         // Create new location
         const { data: newLocation, error: insertError } = await supabase
-          .from('business_locations')
+          .from('brand_locations')
           .insert(locationInsertData)
           .select('id')
           .single();
@@ -135,36 +135,36 @@ export const useLocationSubmission = () => {
           if (insertError.code === '23505') {
             toast({
               title: "Location Already Exists",
-              description: "It looks like you already have a business location. Try refreshing the page.",
+              description: "It looks like you already have a brand location. Try refreshing the page.",
               variant: "destructive"
             });
           } else {
-            throw new Error('Failed to create business location');
+            throw new Error('Failed to create brand location');
           }
           return false;
         }
 
-        console.log('✅ Business location created successfully:', newLocation.id);
+        console.log('✅ Brand location created successfully:', newLocation.id);
 
         toast({
           title: "Success!",
           description: isPro 
-            ? "Your business location has been added and is now live on the map!"
-            : "Your business location has been submitted for review."
+            ? "Your brand location has been added and is now live on the map!"
+            : "Your brand location has been submitted for review."
         });
 
         // Refresh queries for new location - including admin queries
         console.log('🔄 Refreshing queries after creation...');
         await Promise.all([
-          queryClient.invalidateQueries({ queryKey: ['approved-businesses'] }),
-          queryClient.invalidateQueries({ queryKey: ['user-businesses'] }),
-          queryClient.invalidateQueries({ queryKey: ['business-management-status'] }),
-          queryClient.invalidateQueries({ queryKey: ['admin-businesses'] })
+          queryClient.invalidateQueries({ queryKey: ['approved-brandes'] }),
+          queryClient.invalidateQueries({ queryKey: ['user-brandes'] }),
+          queryClient.invalidateQueries({ queryKey: ['brand-management-status'] }),
+          queryClient.invalidateQueries({ queryKey: ['admin-brandes'] })
         ]);
 
         // Force immediate refetch
         await queryClient.refetchQueries({ 
-          queryKey: ['approved-businesses'],
+          queryKey: ['approved-brandes'],
           type: 'active'
         });
 
@@ -176,7 +176,7 @@ export const useLocationSubmission = () => {
     } catch (error) {
       console.error('❌ Error in location submission:', error);
       
-      let errorMessage = "Failed to add business location. Please try again.";
+      let errorMessage = "Failed to add brand location. Please try again.";
       
       if (error instanceof Error) {
         if (error.message.includes('authentication') || error.message.includes('profile')) {

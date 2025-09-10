@@ -9,7 +9,7 @@ import { CoreValue } from '@/lib/supabase/types'
 interface ConsciousBrand {
   id: string
   name: string
-  business_type: string
+  brand_type: string
   description: string
   location: {
     address: string
@@ -85,7 +85,7 @@ export default function BrandCard({ brand, onSelect }: BrandCardProps) {
             <h3 className="text-lg font-bold text-white mb-1 line-clamp-1">
               {brand.name}
             </h3>
-            <p className="text-sm text-gray-400">{brand.business_type}</p>
+            <p className="text-sm text-gray-400">{brand.brand_type}</p>
           </div>
           <div className="flex items-center gap-1 text-sm">
             <Star className="h-4 w-4 text-yellow-400 fill-yellow-400" />

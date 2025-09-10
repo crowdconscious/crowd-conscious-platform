@@ -5,19 +5,19 @@ import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Check, X, Trash2 } from 'lucide-react';
 
-const BusinessTableRow = ({ business, updateStatusMutation, deleteBusinessMutation, isMobile = false }: { 
-  business: any, 
+const BrandTableRow = ({ brand, updateStatusMutation, deleteBrandMutation, isMobile = false }: { 
+  brand: any, 
   updateStatusMutation: any, 
-  deleteBusinessMutation: any,
+  deleteBrandMutation: any,
   isMobile?: boolean 
 }) => {
   const handleStatusUpdate = (status: string) => {
-    updateStatusMutation.mutate({ id: business.id, status });
+    updateStatusMutation.mutate({ id: brand.id, status });
   };
 
   const handleDelete = () => {
-    if (confirm('Are you sure you want to delete this business?')) {
-      deleteBusinessMutation.mutate(business.id);
+    if (confirm('Are you sure you want to delete this brand?')) {
+      deleteBrandMutation.mutate(brand.id);
     }
   };
 
@@ -35,7 +35,7 @@ const BusinessTableRow = ({ business, updateStatusMutation, deleteBusinessMutati
     return (
       <div className="flex items-center justify-between pt-2 border-t border-gray-600">
         <div className="flex space-x-1">
-          {business.status !== 'approved' && (
+          {brand.status !== 'approved' && (
             <Button
               size="sm"
               onClick={() => handleStatusUpdate('approved')}
@@ -44,7 +44,7 @@ const BusinessTableRow = ({ business, updateStatusMutation, deleteBusinessMutati
               <Check size={12} />
             </Button>
           )}
-          {business.status !== 'rejected' && (
+          {brand.status !== 'rejected' && (
             <Button
               size="sm"
               onClick={() => handleStatusUpdate('rejected')}
@@ -69,18 +69,18 @@ const BusinessTableRow = ({ business, updateStatusMutation, deleteBusinessMutati
   // Desktop: Full table row
   return (
     <TableRow className="border-gray-700">
-      <TableCell className="text-gray-300 font-medium">{business.name}</TableCell>
-      <TableCell className="text-gray-300">{business.owner_email}</TableCell>
-      <TableCell className="text-gray-300">{business.category}</TableCell>
+      <TableCell className="text-gray-300 font-medium">{brand.name}</TableCell>
+      <TableCell className="text-gray-300">{brand.owner_email}</TableCell>
+      <TableCell className="text-gray-300">{brand.category}</TableCell>
       <TableCell>
-        <Badge className={`${getStatusBadge(business.status)} text-white`}>
-          {business.status}
+        <Badge className={`${getStatusBadge(brand.status)} text-white`}>
+          {brand.status}
         </Badge>
       </TableCell>
-      <TableCell className="text-gray-300">{business.rating || 'N/A'}</TableCell>
+      <TableCell className="text-gray-300">{brand.rating || 'N/A'}</TableCell>
       <TableCell>
         <div className="flex space-x-2">
-          {business.status !== 'approved' && (
+          {brand.status !== 'approved' && (
             <Button
               size="sm"
               onClick={() => handleStatusUpdate('approved')}
@@ -89,7 +89,7 @@ const BusinessTableRow = ({ business, updateStatusMutation, deleteBusinessMutati
               <Check size={16} />
             </Button>
           )}
-          {business.status !== 'rejected' && (
+          {brand.status !== 'rejected' && (
             <Button
               size="sm"
               onClick={() => handleStatusUpdate('rejected')}
@@ -112,4 +112,4 @@ const BusinessTableRow = ({ business, updateStatusMutation, deleteBusinessMutati
   );
 };
 
-export default BusinessTableRow;
+export default BrandTableRow;

@@ -9,12 +9,12 @@ import { Plus, X, Calendar } from 'lucide-react';
 import { usePolls } from '@/hooks/usePolls';
 
 interface CreateOrganizationPollProps {
-  businessId: string;
+  brandId: string;
   onClose: () => void;
 }
 
 const CreateOrganizationPoll: React.FC<CreateOrganizationPollProps> = ({ 
-  businessId, 
+  brandId, 
   onClose 
 }) => {
   const [question, setQuestion] = useState('');
@@ -59,7 +59,7 @@ const CreateOrganizationPoll: React.FC<CreateOrganizationPollProps> = ({
       options: pollType === 'multiple_choice' ? options.filter(opt => opt.trim()) : undefined,
       expiresAt: expirationDate,
       isOrganizationPoll: true,
-      businessId
+      brandId
     });
 
     onClose();

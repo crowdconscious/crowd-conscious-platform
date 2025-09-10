@@ -4,9 +4,9 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { CheckCircle, Building, Users, Award, ArrowRight, Sparkles } from 'lucide-react';
 import { useAuth } from '@/contexts/AuthContext';
-import { useBusinessManagement } from '@/hooks/useBusinessManagement';
-import BusinessProfileForm from '../forms/BusinessProfileForm';
-import { useBusinessProfile } from '@/hooks/useBusinessProfile';
+import { useBrandManagement } from '@/hooks/useBrandManagement';
+import BrandProfileForm from '../forms/BrandProfileForm';
+import { useBrandProfile } from '@/hooks/useBrandProfile';
 
 interface OrganizationOnboardingProps {
   onComplete?: () => void;
@@ -14,37 +14,37 @@ interface OrganizationOnboardingProps {
 
 const OrganizationOnboarding: React.FC<OrganizationOnboardingProps> = ({ onComplete }) => {
   const { user } = useAuth();
-  const { businessStatus, refreshStatus } = useBusinessManagement();
-  const { businessData, isSubmitting, handleInputChange, saveBusinessProfile } = useBusinessProfile();
+  const { brandStatus, refreshStatus } = useBrandManagement();
+  const { brandData, isSubmitting, handleInputChange, saveBrandProfile } = useBrandProfile();
   const [currentStep, setCurrentStep] = useState(1);
 
   const steps = [
     {
       id: 1,
-      title: 'Business Profile',
+      title: 'Brand Profile',
       description: 'Set up your organization details',
       icon: Building,
-      completed: businessStatus?.hasProfile || false
+      completed: brandStatus?.hasProfile || false
     },
     {
       id: 2,
       title: 'Organization Features',
       description: 'Access team management tools',
       icon: Users,
-      completed: businessStatus?.hasProfile && businessStatus?.hasLocation
+      completed: brandStatus?.hasProfile && brandStatus?.hasLocation
     },
     {
       id: 3,
       title: 'Certifications',
       description: 'Apply for sustainability certifications',
       icon: Award,
-      completed: businessStatus?.canApplyForCertifications || false
+      completed: brandStatus?.canApplyForCertifications || false
     }
   ];
 
   const handleProfileSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    const success = await saveBusinessProfile();
+    const success = await saveBrandProfile();
     if (success) {
       await refreshStatus();
       setCurrentStep(2);
@@ -67,7 +67,7 @@ const OrganizationOnboarding: React.FC<OrganizationOnboardingProps> = ({ onCompl
         </div>
         <h1 className="text-3xl font-bold text-gray-900">Welcome to Your Organization</h1>
         <p className="text-gray-600 max-w-2xl mx-auto">
-          As a Pro user, you get access to powerful organization features. Let's get your business set up in just a few steps.
+          As a Pro user, you get access to powerful organization features. Let's get your brand set up in just a few steps.
         </p>
       </div>
 
@@ -129,8 +129,8 @@ const OrganizationOnboarding: React.FC<OrganizationOnboardingProps> = ({ onCompl
                   <strong>Pro Benefits:</strong> Your organization will be automatically approved and appear on the map immediately after completing this step.
                 </p>
               </div>
-              <BusinessProfileForm
-                businessData={businessData}
+              <BrandProfileForm
+                brandData={brandData}
                 isSubmitting={isSubmitting}
                 onInputChange={handleInputChange}
                 onSubmit={handleProfileSubmit}
@@ -181,7 +181,7 @@ const OrganizationOnboarding: React.FC<OrganizationOnboardingProps> = ({ onCompl
                 <Award className="w-12 h-12 text-yellow-500 mx-auto mb-4" />
                 <h3 className="text-xl font-bold text-yellow-800 mb-2">Ready for Certifications</h3>
                 <p className="text-yellow-700 mb-4">
-                  Your organization can now apply for sustainability certifications to showcase your commitment to conscious business practices.
+                  Your organization can now apply for sustainability certifications to showcase your commitment to conscious brand practices.
                 </p>
                 <div className="bg-white rounded-lg p-4 border border-yellow-200">
                   <p className="text-sm text-gray-600">

@@ -11,27 +11,27 @@ interface OrganizationStats {
   recentActivityCount: number;
 }
 
-export const useOrganizationStats = (businessId?: string) => {
+export const useOrganizationStats = (brandId?: string) => {
   const { user } = useAuth();
 
   const { data: stats, isLoading, error, refetch } = useQuery({
-    queryKey: ['organization-stats', businessId],
+    queryKey: ['organization-stats', brandId],
     queryFn: async (): Promise<OrganizationStats | null> => {
-      if (!businessId || !user) return null;
+      if (!brandId || !user) return null;
 
-      console.log('Fetching organization stats for business:', businessId);
+      console.log('Fetching organization stats for brand:', brandId);
 
-      // First, let's check the raw business_members data to see what's actually in the database
+      // First, let's check the raw brand_members data to see what's actually in the database
       const { data: membersDebug, error: membersError } = await supabase
-        .from('business_members')
+        .from('brand_members')
         .select('id, status, role, user_id')
-        .eq('business_id', businessId);
+        .eq('brand_id', brandId);
 
-      console.log('Raw business_members data:', membersDebug);
+      console.log('Raw brand_members data:', membersDebug);
       if (membersError) console.error('Error fetching members debug:', membersError);
 
       const { data, error } = await supabase
-        .rpc('get_organization_stats', { p_business_id: businessId });
+        .rpc('get_organization_stats', { p_brand_id: brandId });
 
       if (error) {
         console.error('Error fetching organization stats:', error);
@@ -52,7 +52,7 @@ export const useOrganizationStats = (businessId?: string) => {
       console.log('Processed organization stats:', stats);
       return stats;
     },
-    enabled: !!user && !!businessId,
+    enabled: !!user && !!brandId,
     staleTime: 0, // Always fetch fresh data
     refetchOnWindowFocus: true, // Enable refetch on window focus for real-time feel
     refetchInterval: 30000, // Refetch every 30 seconds as backup

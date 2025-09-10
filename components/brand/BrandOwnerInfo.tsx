@@ -2,14 +2,14 @@
 import React from 'react';
 import { User } from 'lucide-react';
 
-interface BusinessOwnerInfoProps {
+interface BrandOwnerInfoProps {
   ownerProfile: {
     name: string;
     avatar_url?: string;
   } | null;
 }
 
-const BusinessOwnerInfo: React.FC<BusinessOwnerInfoProps> = ({ ownerProfile }) => {
+const BrandOwnerInfo: React.FC<BrandOwnerInfoProps> = ({ ownerProfile }) => {
   if (!ownerProfile) return null;
 
   return (
@@ -30,4 +30,4 @@ const BusinessOwnerInfo: React.FC<BusinessOwnerInfoProps> = ({ ownerProfile }) =
   );
 };
 
-export default BusinessOwnerInfo;
+export default BrandOwnerInfo;

@@ -7,7 +7,7 @@ export interface RecentActivityItem {
   title: string;
   description: string;
   time: string;
-  type: 'business_application' | 'certification_awarded' | 'event_created' | 'user_joined';
+  type: 'brand_application' | 'certification_awarded' | 'event_created' | 'user_joined';
   created_at: string;
 }
 
@@ -17,9 +17,9 @@ export const useRecentActivity = () => {
     queryFn: async () => {
       const activities: RecentActivityItem[] = [];
 
-      // Get recent business applications
-      const { data: businessApplications } = await supabase
-        .from('business_locations')
+      // Get recent brand applications
+      const { data: brandApplications } = await supabase
+        .from('brand_locations')
         .select(`
           id,
           name,
@@ -30,14 +30,14 @@ export const useRecentActivity = () => {
         .order('created_at', { ascending: false })
         .limit(5);
 
-      if (businessApplications) {
-        businessApplications.forEach(app => {
+      if (brandApplications) {
+        brandApplications.forEach(app => {
           activities.push({
-            id: `business-${app.id}`,
-            title: 'New business application submitted',
+            id: `brand-${app.id}`,
+            title: 'New brand application submitted',
             description: `${app.name} applied for listing`,
             time: new Date(app.created_at).toLocaleString(),
-            type: 'business_application',
+            type: 'brand_application',
             created_at: app.created_at,
           });
         });
@@ -50,7 +50,7 @@ export const useRecentActivity = () => {
           id,
           status,
           applied_at,
-          business_locations(name),
+          brand_locations(name),
           certifications(name)
         `)
         .eq('status', 'approved')
@@ -62,7 +62,7 @@ export const useRecentActivity = () => {
           activities.push({
             id: `cert-${cert.id}`,
             title: 'Certification awarded',
-            description: `${cert.business_locations?.name || 'A business'} received ${cert.certifications?.name || 'certification'}`,
+            description: `${cert.brand_locations?.name || 'A brand'} received ${cert.certifications?.name || 'certification'}`,
             time: new Date(cert.applied_at).toLocaleString(),
             type: 'certification_awarded',
             created_at: cert.applied_at,

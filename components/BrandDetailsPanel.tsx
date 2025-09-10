@@ -1,20 +1,20 @@
 
 import React, { useEffect, useState } from 'react';
-import { BusinessLocation } from '@/types/business';
+import { BrandLocation } from '@/types/brand';
 import { supabase } from '@/integrations/supabase/client';
-import BusinessHeader from './business/BusinessHeader';
-import BusinessOwnerInfo from './business/BusinessOwnerInfo';
-import BusinessCertifications from './business/BusinessCertifications';
-import BusinessOffers from './business/BusinessOffers';
-import BusinessEvents from './business/BusinessEvents';
-import BusinessContact from './business/BusinessContact';
-import EmptyBusinessState from './business/EmptyBusinessState';
+import BrandHeader from './brand/BrandHeader';
+import BrandOwnerInfo from './brand/BrandOwnerInfo';
+import BrandCertifications from './brand/BrandCertifications';
+import BrandOffers from './brand/BrandOffers';
+import BrandEvents from './brand/BrandEvents';
+import BrandContact from './brand/BrandContact';
+import EmptyBrandState from './brand/EmptyBrandState';
 
-interface BusinessDetailsPanelProps {
-  selectedLocation: BusinessLocation | null;
+interface BrandDetailsPanelProps {
+  selectedLocation: BrandLocation | null;
 }
 
-interface BusinessEvent {
+interface BrandEvent {
   id: string;
   title: string;
   description?: string;
@@ -24,19 +24,19 @@ interface BusinessEvent {
   organizer_avatar?: string;
 }
 
-const BusinessDetailsPanel: React.FC<BusinessDetailsPanelProps> = ({
+const BrandDetailsPanel: React.FC<BrandDetailsPanelProps> = ({
   selectedLocation
 }) => {
-  const [businessEvents, setBusinessEvents] = useState<BusinessEvent[]>([]);
+  const [brandEvents, setBrandEvents] = useState<BrandEvent[]>([]);
   const [isLoadingEvents, setIsLoadingEvents] = useState(false);
   const [ownerProfile, setOwnerProfile] = useState<{name: string, avatar_url?: string} | null>(null);
 
   useEffect(() => {
     if (selectedLocation) {
-      fetchBusinessEvents();
+      fetchBrandEvents();
       fetchOwnerProfile();
     } else {
-      setBusinessEvents([]);
+      setBrandEvents([]);
       setOwnerProfile(null);
     }
   }, [selectedLocation]);
@@ -58,7 +58,7 @@ const BusinessDetailsPanel: React.FC<BusinessDetailsPanelProps> = ({
 
       if (profile) {
         setOwnerProfile({
-          name: profile.full_name || 'Business Owner',
+          name: profile.full_name || 'Brand Owner',
           avatar_url: profile.avatar_url
         });
       }
@@ -67,7 +67,7 @@ const BusinessDetailsPanel: React.FC<BusinessDetailsPanelProps> = ({
     }
   };
 
-  const fetchBusinessEvents = async () => {
+  const fetchBrandEvents = async () => {
     if (!selectedLocation?.owner_id) return;
 
     setIsLoadingEvents(true);
@@ -88,12 +88,12 @@ const BusinessDetailsPanel: React.FC<BusinessDetailsPanelProps> = ({
         .order('event_date', { ascending: true });
 
       if (error) {
-        console.error('Error fetching business events:', error);
+        console.error('Error fetching brand events:', error);
         return;
       }
 
       if (events) {
-        const transformedEvents: BusinessEvent[] = events.map(event => ({
+        const transformedEvents: BrandEvent[] = events.map(event => ({
           id: event.id,
           title: event.title,
           description: event.description,
@@ -102,36 +102,36 @@ const BusinessDetailsPanel: React.FC<BusinessDetailsPanelProps> = ({
           organizer_name: event.profiles?.full_name,
           organizer_avatar: event.profiles?.avatar_url
         }));
-        setBusinessEvents(transformedEvents);
+        setBrandEvents(transformedEvents);
       }
     } catch (error) {
-      console.error('Error fetching business events:', error);
+      console.error('Error fetching brand events:', error);
     } finally {
       setIsLoadingEvents(false);
     }
   };
 
   if (!selectedLocation) {
-    return <EmptyBusinessState />;
+    return <EmptyBrandState />;
   }
 
   return (
     <div className="bg-white rounded-xl shadow-lg p-6 border border-green-200 animate-fade-in">
       <div className="space-y-4">
-        <BusinessHeader business={selectedLocation} />
+        <BrandHeader brand={selectedLocation} />
         
-        <BusinessOwnerInfo ownerProfile={ownerProfile} />
+        <BrandOwnerInfo ownerProfile={ownerProfile} />
         
-        <BusinessCertifications certifications={selectedLocation.business_certifications} />
+        <BrandCertifications certifications={selectedLocation.brand_certifications} />
 
-        <BusinessOffers offers={selectedLocation.business_offers} />
+        <BrandOffers offers={selectedLocation.brand_offers} />
 
-        <BusinessEvents events={businessEvents} isLoading={isLoadingEvents} />
+        <BrandEvents events={brandEvents} isLoading={isLoadingEvents} />
 
-        <BusinessContact business={selectedLocation} />
+        <BrandContact brand={selectedLocation} />
       </div>
     </div>
   );
 };
 
-export default BusinessDetailsPanel;
+export default BrandDetailsPanel;

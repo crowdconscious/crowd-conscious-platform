@@ -1,30 +1,30 @@
 
 import { useQuery } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
-import { BusinessLocation } from '@/types/business';
+import { BrandLocation } from '@/types/brand';
 
-export const useBusinesses = () => {
+export const useBrandes = () => {
   return useQuery({
-    queryKey: ['approved-businesses'],
+    queryKey: ['approved-brandes'],
     queryFn: async () => {
-      console.log('🔄 [useBusinesses] Fetching approved businesses from database...');
+      console.log('🔄 [useBrandes] Fetching approved brandes from database...');
       
       const { data, error } = await supabase
-        .from('business_locations')
+        .from('brand_locations')
         .select('id,name,latitude,longitude,logo_url,status,owner_id')
         .eq('status', 'approved')
         .not('latitude', 'is', null)
         .not('longitude', 'is', null);
 
       if (error) {
-        console.error('❌ [useBusinesses] Error fetching businesses:', error);
+        console.error('❌ [useBrandes] Error fetching brandes:', error);
         throw error;
       }
       
-      console.log('✅ [useBusinesses] Successfully fetched businesses:', {
+      console.log('✅ [useBrandes] Successfully fetched brandes:', {
         count: data?.length || 0,
         timestamp: new Date().toLocaleTimeString(),
-        businesses: data?.map(b => ({ 
+        brandes: data?.map(b => ({ 
           id: b.id, 
           name: b.name, 
           status: b.status, 
@@ -34,19 +34,19 @@ export const useBusinesses = () => {
         }))
       });
 
-      // Debug: Check for any businesses that might be missing coordinates
-      const businessesWithoutCoords = data?.filter(b => !b.latitude || !b.longitude);
-      if (businessesWithoutCoords && businessesWithoutCoords.length > 0) {
-        console.warn('⚠️ [useBusinesses] Found businesses without coordinates:', businessesWithoutCoords);
+      // Debug: Check for any brandes that might be missing coordinates
+      const brandesWithoutCoords = data?.filter(b => !b.latitude || !b.longitude);
+      if (brandesWithoutCoords && brandesWithoutCoords.length > 0) {
+        console.warn('⚠️ [useBrandes] Found brandes without coordinates:', brandesWithoutCoords);
       }
       
-      return data as BusinessLocation[];
+      return data as BrandLocation[];
     },
     staleTime: 1000 * 60 * 5, // 5 minutes
     refetchOnWindowFocus: false,
     refetchOnMount: false,
     meta: {
-      errorMessage: 'Failed to load business locations'
+      errorMessage: 'Failed to load brand locations'
     }
   });
 };

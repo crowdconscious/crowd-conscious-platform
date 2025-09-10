@@ -5,22 +5,22 @@ interface GoogleMapContainerProps {
   mapContainer: React.RefObject<HTMLDivElement>;
   isMapLoading: boolean;
   mapError: string | null;
-  isBusinessesLoading: boolean;
+  isBrandesLoading: boolean;
   markersCount: number;
-  filteredBusinessesCount: number;
+  filteredBrandesCount: number;
   map: google.maps.Map | null;
-  filteredBusinesses: any[];
+  filteredBrandes: any[];
 }
 
 const GoogleMapContainer: React.FC<GoogleMapContainerProps> = ({
   mapContainer,
   isMapLoading,
   mapError,
-  isBusinessesLoading,
+  isBrandesLoading,
   markersCount,
-  filteredBusinessesCount,
+  filteredBrandesCount,
   map,
-  filteredBusinesses
+  filteredBrandes
 }) => {
   return (
     <div className="bg-white rounded-xl shadow-lg overflow-hidden border border-green-200 h-96 relative">
@@ -46,25 +46,25 @@ const GoogleMapContainer: React.FC<GoogleMapContainerProps> = ({
         </div>
       )}
       
-      {/* Loading overlay for businesses */}
-      {isBusinessesLoading && (
+      {/* Loading overlay for brandes */}
+      {isBrandesLoading && (
         <div className="absolute top-4 left-4 bg-white/90 backdrop-blur-sm rounded-lg p-2 shadow-md z-20">
           <div className="flex items-center space-x-2">
             <div className="w-4 h-4 border-2 border-green-500 border-t-transparent rounded-full animate-spin"></div>
-            <span className="text-sm text-gray-600">Loading businesses...</span>
+            <span className="text-sm text-gray-600">Loading brandes...</span>
           </div>
         </div>
       )}
 
       {/* Debug info overlay */}
-      {!isMapLoading && !isBusinessesLoading && (
+      {!isMapLoading && !isBrandesLoading && (
         <div className="absolute bottom-4 left-4 bg-black/80 text-white rounded-lg p-2 shadow-md z-20 text-xs">
           <div>Map: {map ? 'Ready' : 'Initializing'}</div>
-          <div>Businesses: {filteredBusinessesCount}</div>
+          <div>Brandes: {filteredBrandesCount}</div>
           <div>Markers: {markersCount}</div>
-          {filteredBusinesses.length > 0 && (
+          {filteredBrandes.length > 0 && (
             <div className="mt-1 text-green-400">
-              Sample: {filteredBusinesses[0].name} ({filteredBusinesses[0].latitude}, {filteredBusinesses[0].longitude})
+              Sample: {filteredBrandes[0].name} ({filteredBrandes[0].latitude}, {filteredBrandes[0].longitude})
             </div>
           )}
         </div>

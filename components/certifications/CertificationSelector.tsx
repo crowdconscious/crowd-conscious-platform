@@ -10,21 +10,21 @@ interface CertificationSelectorProps {
   availableCertifications: Certification[];
   selectedCertification: string;
   onValueChange: (value: string) => void;
-  selectedBusiness: string;
-  isAlreadyApplied: (businessId: string, certificationId: string) => boolean;
+  selectedBrand: string;
+  isAlreadyApplied: (brandId: string, certificationId: string) => boolean;
 }
 
 const CertificationSelector: React.FC<CertificationSelectorProps> = ({
   availableCertifications,
   selectedCertification,
   onValueChange,
-  selectedBusiness,
+  selectedBrand,
   isAlreadyApplied,
 }) => {
   return (
     <div className="space-y-2">
       <label className="text-sm font-medium text-gray-700">Select Certification</label>
-      <Select value={selectedCertification} onValueChange={onValueChange} disabled={!selectedBusiness}>
+      <Select value={selectedCertification} onValueChange={onValueChange} disabled={!selectedBrand}>
         <SelectTrigger>
           <SelectValue placeholder="Choose a certification..." />
         </SelectTrigger>
@@ -33,11 +33,11 @@ const CertificationSelector: React.FC<CertificationSelectorProps> = ({
             <SelectItem 
               key={cert.id} 
               value={cert.id}
-              disabled={isAlreadyApplied(selectedBusiness, cert.id)}
+              disabled={isAlreadyApplied(selectedBrand, cert.id)}
             >
               <div className="flex items-center justify-between w-full">
                 <span>{cert.name}</span>
-                {isAlreadyApplied(selectedBusiness, cert.id) && (
+                {isAlreadyApplied(selectedBrand, cert.id) && (
                   <Badge variant="secondary" className="ml-2">Applied</Badge>
                 )}
               </div>

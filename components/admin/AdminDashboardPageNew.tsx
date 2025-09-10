@@ -20,7 +20,7 @@ import Sidebar from '@/components/Sidebar';
 import Header from '@/components/Header';
 import AdminUserManagementNew from './AdminUserManagementNew';
 import AdminCommunityManagement from './AdminCommunityManagement';
-import AdminBusinessManagement from './AdminBusinessManagement';
+import AdminBrandManagement from './AdminBrandManagement';
 import AdminContentModeration from './AdminContentModeration';
 import AdminPlatformAnalytics from './AdminPlatformAnalytics';
 import AdminSystemSettings from './AdminSystemSettings';
@@ -71,7 +71,7 @@ const AdminDashboardPageNew = () => {
                   { id: 'overview', label: 'Overview', icon: ChartBarIcon },
                   { id: 'users', label: 'Users', icon: UsersIcon },
                   { id: 'communities', label: 'Communities', icon: UsersIcon },
-                  { id: 'businesses', label: 'Businesses', icon: BuildingOfficeIcon },
+                  { id: 'brandes', label: 'Brandes', icon: BuildingOfficeIcon },
                   { id: 'content', label: 'Content', icon: DocumentTextIcon },
                   { id: 'analytics', label: 'Analytics', icon: ArrowTrendingUpIcon },
                   { id: 'settings', label: 'Settings', icon: CogIcon },
@@ -162,7 +162,7 @@ const AdminDashboardPageNew = () => {
             {/* Tab Components */}
             {activeTab === 'users' && <AdminUserManagementNew />}
             {activeTab === 'communities' && <AdminCommunityManagement />}
-            {activeTab === 'businesses' && <AdminBusinessManagement />}
+            {activeTab === 'brandes' && <AdminBrandManagement />}
             {activeTab === 'content' && <AdminContentModeration />}
             {activeTab === 'analytics' && <AdminPlatformAnalytics />}
             {activeTab === 'settings' && <AdminSystemSettings />}

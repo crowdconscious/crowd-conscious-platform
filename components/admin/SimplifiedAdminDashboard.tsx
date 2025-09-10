@@ -39,9 +39,9 @@ const SimplifiedAdminDashboard: React.FC = () => {
         .from('communities')
         .select('*', { count: 'exact', head: true });
 
-      // Fetch verified brands (businesses with certifications)
+      // Fetch verified brands (brandes with certifications)
       const { count: verifiedBrandsCount } = await supabase
-        .from('business_certifications')
+        .from('brand_certifications')
         .select('*', { count: 'exact', head: true });
 
       setStats({

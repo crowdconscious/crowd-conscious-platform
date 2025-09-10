@@ -16,7 +16,7 @@ const ApplicationMessage: React.FC<ApplicationMessageProps> = ({ message, onChan
       <Textarea
         value={message}
         onChange={onChange}
-        placeholder="Tell us why your business deserves this certification..."
+        placeholder="Tell us why your brand deserves this certification..."
         rows={4}
         maxLength={500}
       />

@@ -18,7 +18,7 @@ export async function POST(
     currency = 'USD',
     sponsor_name,
     sponsor_email,
-    sponsor_type = 'business',
+    sponsor_type = 'brand',
     message 
   } = await request.json()
 

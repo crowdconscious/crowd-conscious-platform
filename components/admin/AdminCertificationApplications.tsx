@@ -19,8 +19,8 @@ const AdminCertificationApplications = () => {
         .select(`
           *,
           certifications(name, description),
-          business_locations(name, address),
-          applicant_profiles:profiles!certification_applications_applicant_id_fkey(full_name, email, business_name),
+          brand_locations(name, address),
+          applicant_profiles:profiles!certification_applications_applicant_id_fkey(full_name, email, brand_name),
           certification_challenges ( * ),
           certification_application_answers (
             id,
@@ -146,7 +146,7 @@ const AdminCertificationApplications = () => {
     <div className="space-y-6">
       <div>
         <h1 className="text-3xl font-bold mb-2 text-zinc-500">Certification Applications</h1>
-        <p className="text-gray-400">Review and manage certification applications from businesses</p>
+        <p className="text-gray-400">Review and manage certification applications from brandes</p>
       </div>
 
       <div className="grid gap-6">

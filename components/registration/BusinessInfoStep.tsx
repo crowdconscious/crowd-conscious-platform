@@ -6,32 +6,32 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
 
-interface BusinessInfoStepProps {
+interface BrandInfoStepProps {
   formData: {
-    businessName: string;
-    businessType: string;
-    businessDescription: string;
+    brandName: string;
+    brandType: string;
+    brandDescription: string;
   };
   errors: Record<string, string>;
   isLoading: boolean;
-  businessTypes: string[];
+  brandTypes: string[];
   onInputChange: (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) => void;
   onBack: () => void;
   onSubmit: (e: React.FormEvent) => void;
 }
 
-const BusinessInfoStep: React.FC<BusinessInfoStepProps> = ({
+const BrandInfoStep: React.FC<BrandInfoStepProps> = ({
   formData,
   errors,
   isLoading,
-  businessTypes,
+  brandTypes,
   onInputChange,
   onBack,
   onSubmit
 }) => {
   return (
     <div className="space-y-6">
-      <h2 className="text-xl font-semibold text-white text-center mb-6">Business Information</h2>
+      <h2 className="text-xl font-semibold text-white text-center mb-6">Brand Information</h2>
       
       <div className="bg-teal-900/50 border border-teal-600 rounded-lg p-4 mb-6">
         <div className="flex items-center space-x-2 mb-2">
@@ -42,47 +42,47 @@ const BusinessInfoStep: React.FC<BusinessInfoStepProps> = ({
       </div>
       
       <div className="space-y-2">
-        <Label htmlFor="businessName" className="text-gray-300">Business/Project Name *</Label>
+        <Label htmlFor="brandName" className="text-gray-300">Brand/Project Name *</Label>
         <Input
-          id="businessName"
-          name="businessName"
+          id="brandName"
+          name="brandName"
           type="text"
-          value={formData.businessName}
+          value={formData.brandName}
           onChange={onInputChange}
-          placeholder="Enter your business or project name"
-          className={`h-12 bg-gray-800 border-gray-700 text-white placeholder-gray-400 ${errors.businessName ? 'border-red-500' : ''}`}
+          placeholder="Enter your brand or project name"
+          className={`h-12 bg-gray-800 border-gray-700 text-white placeholder-gray-400 ${errors.brandName ? 'border-red-500' : ''}`}
         />
-        {errors.businessName && <p className="text-red-400 text-sm">{errors.businessName}</p>}
+        {errors.brandName && <p className="text-red-400 text-sm">{errors.brandName}</p>}
       </div>
 
       <div className="space-y-2">
-        <Label htmlFor="businessType" className="text-gray-300">Business Type *</Label>
+        <Label htmlFor="brandType" className="text-gray-300">Brand Type *</Label>
         <select
-          id="businessType"
-          name="businessType"
-          value={formData.businessType}
+          id="brandType"
+          name="brandType"
+          value={formData.brandType}
           onChange={onInputChange}
-          className={`w-full h-12 px-3 py-2 border rounded-md bg-gray-800 border-gray-700 text-white ${errors.businessType ? 'border-red-500' : ''}`}
+          className={`w-full h-12 px-3 py-2 border rounded-md bg-gray-800 border-gray-700 text-white ${errors.brandType ? 'border-red-500' : ''}`}
         >
-          <option value="">Select your business type</option>
-          {businessTypes.map((type) => (
+          <option value="">Select your brand type</option>
+          {brandTypes.map((type) => (
             <option key={type} value={type}>{type}</option>
           ))}
         </select>
-        {errors.businessType && <p className="text-red-400 text-sm">{errors.businessType}</p>}
+        {errors.brandType && <p className="text-red-400 text-sm">{errors.brandType}</p>}
       </div>
 
       <div className="space-y-2">
-        <Label htmlFor="businessDescription" className="text-gray-300">Business Description *</Label>
+        <Label htmlFor="brandDescription" className="text-gray-300">Brand Description *</Label>
         <Textarea
-          id="businessDescription"
-          name="businessDescription"
-          value={formData.businessDescription}
+          id="brandDescription"
+          name="brandDescription"
+          value={formData.brandDescription}
           onChange={onInputChange}
-          placeholder="Briefly describe your business or services"
-          className={`min-h-[80px] bg-gray-800 border-gray-700 text-white placeholder-gray-400 ${errors.businessDescription ? 'border-red-500' : ''}`}
+          placeholder="Briefly describe your brand or services"
+          className={`min-h-[80px] bg-gray-800 border-gray-700 text-white placeholder-gray-400 ${errors.brandDescription ? 'border-red-500' : ''}`}
         />
-        {errors.businessDescription && <p className="text-red-400 text-sm">{errors.businessDescription}</p>}
+        {errors.brandDescription && <p className="text-red-400 text-sm">{errors.brandDescription}</p>}
       </div>
 
       <div className="flex space-x-4">
@@ -117,4 +117,4 @@ const BusinessInfoStep: React.FC<BusinessInfoStepProps> = ({
   );
 };
 
-export default BusinessInfoStep;
+export default BrandInfoStep;

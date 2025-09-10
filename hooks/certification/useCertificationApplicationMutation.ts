@@ -11,12 +11,12 @@ export const useCertificationApplicationMutation = () => {
 
   return useMutation({
     mutationFn: async ({
-      businessId,
+      brandId,
       certificationId,
       message,
       answers,
     }: {
-      businessId: string;
+      brandId: string;
       certificationId: string;
       message?: string;
       answers?: CertificationApplicationAnswer[];
@@ -24,17 +24,17 @@ export const useCertificationApplicationMutation = () => {
       if (!user) throw new Error('Must be logged in');
 
       // Determine if this is a profile-based application
-      const isProfileBased = businessId.startsWith('profile-');
-      let actualBusinessId = null;
+      const isProfileBased = brandId.startsWith('profile-');
+      let actualBrandId = null;
 
       if (!isProfileBased) {
-        actualBusinessId = businessId;
+        actualBrandId = brandId;
       }
 
       const { data, error } = await supabase
         .from('certification_applications')
         .insert({
-          business_id: actualBusinessId,
+          brand_id: actualBrandId,
           certification_id: certificationId,
           applicant_id: user.id,
           application_message: message || null,
@@ -75,12 +75,12 @@ export const useCertificationApplicationMutation = () => {
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['user-certification-applications'] });
-      queryClient.invalidateQueries({ queryKey: ['user-businesses'] });
+      queryClient.invalidateQueries({ queryKey: ['user-brandes'] });
       toast.success('Application submitted successfully!');
     },
     onError: (error: any) => {
       if (error.code === '23505') {
-        toast.error('You have already applied for this certification for this business');
+        toast.error('You have already applied for this certification for this brand');
       } else {
         toast.error(error.message || 'Failed to submit application');
       }

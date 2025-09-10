@@ -8,9 +8,9 @@ interface FormData {
   phoneNumber: string;
   password: string;
   confirmPassword: string;
-  businessName: string;
-  businessType: string;
-  businessDescription: string;
+  brandName: string;
+  brandType: string;
+  brandDescription: string;
 }
 
 export const useRegisterProValidation = () => {
@@ -41,9 +41,9 @@ export const useRegisterProValidation = () => {
         newErrors.confirmPassword = 'Passwords do not match';
       }
     } else if (step === 2) {
-      if (!formData.businessName.trim()) newErrors.businessName = 'Business name is required';
-      if (!formData.businessType) newErrors.businessType = 'Business type is required';
-      if (!formData.businessDescription.trim()) newErrors.businessDescription = 'Business description is required';
+      if (!formData.brandName.trim()) newErrors.brandName = 'Brand name is required';
+      if (!formData.brandType) newErrors.brandType = 'Brand type is required';
+      if (!formData.brandDescription.trim()) newErrors.brandDescription = 'Brand description is required';
     }
 
     return newErrors;

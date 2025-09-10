@@ -17,7 +17,7 @@ export const useEventForm = (onClose?: () => void) => {
   const [certificationId, setCertificationId] = useState('');
   const [flyerImageUrl, setFlyerImageUrl] = useState<string | null>(null);
   const [externalLink, setExternalLink] = useState('');
-  const [businessId, setBusinessId] = useState<string>('');
+  const [brandId, setBrandId] = useState<string>('');
 
   const resetForm = () => {
     setTitle('');
@@ -31,13 +31,13 @@ export const useEventForm = (onClose?: () => void) => {
     setCertificationId('');
     setFlyerImageUrl(null);
     setExternalLink('');
-    setBusinessId('');
+    setBrandId('');
   };
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     
-    if (!title.trim() || !eventDate || !eventTime || !businessId) return;
+    if (!title.trim() || !eventDate || !eventTime || !brandId) return;
 
     const eventDateTime = new Date(`${eventDate}T${eventTime}`);
     const endDateTime = endDate && endTime ? new Date(`${endDate}T${endTime}`) : undefined;
@@ -52,7 +52,7 @@ export const useEventForm = (onClose?: () => void) => {
       certificationId: certificationId || undefined,
       flyerImageUrl,
       externalLink: externalLink.trim() || undefined,
-      businessId
+      brandId
     };
 
     createEvent(eventData);
@@ -60,7 +60,7 @@ export const useEventForm = (onClose?: () => void) => {
     onClose?.();
   };
 
-  const isFormValid = Boolean(title.trim() && eventDate && eventTime && businessId);
+  const isFormValid = Boolean(title.trim() && eventDate && eventTime && brandId);
 
   return {
     // State
@@ -75,7 +75,7 @@ export const useEventForm = (onClose?: () => void) => {
     certificationId, setCertificationId,
     flyerImageUrl, setFlyerImageUrl,
     externalLink, setExternalLink,
-    businessId, setBusinessId,
+    brandId, setBrandId,
     
     // Actions
     handleSubmit,

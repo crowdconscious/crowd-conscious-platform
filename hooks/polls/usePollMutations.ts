@@ -105,7 +105,7 @@ export const usePollMutations = () => {
       expiresAt,
       pollType,
       isOrganizationPoll,
-      businessId
+      brandId
     }: CreatePollParams) => {
       if (!user) throw new Error('Must be authenticated to create polls');
 
@@ -120,7 +120,7 @@ export const usePollMutations = () => {
           poll_type: pollType || 'multiple_choice',
           is_organization_poll: isOrganizationPoll || false,
           organization_members_only: isOrganizationPoll || false,
-          business_id: businessId
+          brand_id: brandId
         })
         .select()
         .single();

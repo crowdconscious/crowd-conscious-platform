@@ -19,9 +19,9 @@ const LogoUploadButton: React.FC<LogoUploadButtonProps> = ({ onFileSelect, isUpl
   return (
     <div className="space-y-2">
       <div>
-        <label htmlFor="business-logo" className="cursor-pointer">
+        <label htmlFor="brand-logo" className="cursor-pointer">
           <input
-            id="business-logo"
+            id="brand-logo"
             type="file"
             accept="image/jpeg,image/png,image/webp,image/svg+xml"
             onChange={handleFileChange}

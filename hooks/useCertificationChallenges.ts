@@ -16,9 +16,9 @@ export const useCertificationChallenges = () => {
           .select(`
             *,
             certifications(name),
-            business_locations(name)
+            brand_locations(name)
           `)
-          // RLS automatically filters for the current business owner
+          // RLS automatically filters for the current brand owner
           .order('end_date', { ascending: true });
   
         if (error) {

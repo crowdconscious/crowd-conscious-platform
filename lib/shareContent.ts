@@ -59,12 +59,12 @@ export const createAchievementShareContent = (achievementType: string, achieveme
 
 export const createCertificateShareContent = (certification: CertificationApplication): ShareableContent => {
   const certificationName = certification.certifications?.name || 'Sustainability Certification';
-  const businessName = certification.business_locations?.name || 'My Business';
+  const brandName = certification.brand_locations?.name || 'My Brand';
   
   return {
-    title: `🏆 ${businessName} just earned: ${certificationName}!`,
-    description: `We're proud to announce our sustainability certification! 🌱\n\nVerified through ${PLATFORM_NAME} - the platform connecting conscious businesses and communities.\n\n${PLATFORM_URL}`,
+    title: `🏆 ${brandName} just earned: ${certificationName}!`,
+    description: `We're proud to announce our sustainability certification! 🌱\n\nVerified through ${PLATFORM_NAME} - the platform connecting conscious brandes and communities.\n\n${PLATFORM_URL}`,
     url: certification.certificate_url || PLATFORM_URL,
-    hashtags: ['sustainability', 'certification', 'green', 'business', 'CrowdConscious']
+    hashtags: ['sustainability', 'certification', 'green', 'brand', 'CrowdConscious']
   };
 };

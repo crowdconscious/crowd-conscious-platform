@@ -5,40 +5,40 @@ import { supabase } from '@/integrations/supabase/client';
 // Global state to track organization-specific subscriptions
 const organizationSubscriptions = new Map<string, any>();
 
-export const useOrganizationRealtimeSubscription = (businessId: string, refetchStats: () => Promise<any>) => {
+export const useOrganizationRealtimeSubscription = (brandId: string, refetchStats: () => Promise<any>) => {
   const queryClient = useQueryClient();
   const hasInitialized = useRef(false);
 
   useEffect(() => {
-    if (!businessId) return;
+    if (!brandId) return;
 
-    const subscriptionKey = `org-${businessId}`;
+    const subscriptionKey = `org-${brandId}`;
     
-    // Only set up subscription once per business
+    // Only set up subscription once per brand
     if (organizationSubscriptions.has(subscriptionKey) || hasInitialized.current) {
-      console.log('Organization subscription already exists for business:', businessId);
+      console.log('Organization subscription already exists for brand:', brandId);
       return;
     }
 
     hasInitialized.current = true;
-    console.log('Setting up organization subscription for business:', businessId);
+    console.log('Setting up organization subscription for brand:', brandId);
 
     const channel = supabase
-      .channel(`business-member-changes-${businessId}-${Date.now()}`)
+      .channel(`brand-member-changes-${brandId}-${Date.now()}`)
       .on(
         'postgres_changes',
         {
           event: '*',
           schema: 'public',
-          table: 'business_members',
-          filter: `business_id=eq.${businessId}`,
+          table: 'brand_members',
+          filter: `brand_id=eq.${brandId}`,
         },
         (payload) => {
-          console.log('Business member change received:', payload);
+          console.log('Brand member change received:', payload);
           // Invalidate relevant queries
-          queryClient.invalidateQueries({ queryKey: ['organization-stats', businessId] });
-          queryClient.invalidateQueries({ queryKey: ['pending-requests', businessId] });
-          queryClient.invalidateQueries({ queryKey: ['business-admin-data'] });
+          queryClient.invalidateQueries({ queryKey: ['organization-stats', brandId] });
+          queryClient.invalidateQueries({ queryKey: ['pending-requests', brandId] });
+          queryClient.invalidateQueries({ queryKey: ['brand-admin-data'] });
           
           // Force immediate refetch after a delay to ensure DB has been updated
           setTimeout(async () => {
@@ -65,5 +65,5 @@ export const useOrganizationRealtimeSubscription = (businessId: string, refetchS
       console.log('Organization component unmounted, keeping subscription active');
       hasInitialized.current = false;
     };
-  }, [businessId, queryClient, refetchStats]);
+  }, [brandId, queryClient, refetchStats]);
 };

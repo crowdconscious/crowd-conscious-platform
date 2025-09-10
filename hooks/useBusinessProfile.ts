@@ -5,59 +5,59 @@ import { useToast } from '@/hooks/use-toast';
 import { supabase } from '@/integrations/supabase/client';
 import { useQueryClient } from '@tanstack/react-query';
 
-export interface BusinessProfileData {
-  businessName: string;
-  businessDescription: string;
-  businessType: string;
+export interface BrandProfileData {
+  brandName: string;
+  brandDescription: string;
+  brandType: string;
   phone: string;
   website: string;
   email: string;
   logoUrl: string;
 }
 
-export const useBusinessProfile = () => {
+export const useBrandProfile = () => {
   const { user } = useAuth();
   const { toast } = useToast();
   const queryClient = useQueryClient();
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const [businessData, setBusinessData] = useState<BusinessProfileData>({
-    businessName: '',
-    businessDescription: '',
-    businessType: '',
+  const [brandData, setBrandData] = useState<BrandProfileData>({
+    brandName: '',
+    brandDescription: '',
+    brandType: '',
     phone: '',
     website: '',
     email: '',
     logoUrl: ''
   });
 
-  const handleInputChange = (field: keyof BusinessProfileData, value: string) => {
-    setBusinessData(prev => ({
+  const handleInputChange = (field: keyof BrandProfileData, value: string) => {
+    setBrandData(prev => ({
       ...prev,
       [field]: value
     }));
   };
 
-  const saveBusinessProfile = async () => {
+  const saveBrandProfile = async () => {
     if (!user) return false;
 
     setIsSubmitting(true);
 
     try {
       // Validate required fields
-      if (!businessData.businessName.trim()) {
+      if (!brandData.brandName.trim()) {
         toast({
-          title: "Business Name Required",
-          description: "Please provide a business name.",
+          title: "Brand Name Required",
+          description: "Please provide a brand name.",
           variant: "destructive"
         });
         setIsSubmitting(false);
         return false;
       }
 
-      if (!businessData.email.trim()) {
+      if (!brandData.email.trim()) {
         toast({
           title: "Email Required",
-          description: "Please provide a business email.",
+          description: "Please provide a brand email.",
           variant: "destructive"
         });
         setIsSubmitting(false);
@@ -77,17 +77,17 @@ export const useBusinessProfile = () => {
       }
 
       const isPro = profile?.user_type === 'pro';
-      console.log('👤 Business profile creation - User type:', { isPro, user_type: profile?.user_type });
+      console.log('👤 Brand profile creation - User type:', { isPro, user_type: profile?.user_type });
 
-      // Update user profile with business details
+      // Update user profile with brand details
       const { error: updateError } = await supabase
         .from('profiles')
         .update({
-          business_name: businessData.businessName,
-          business_description: businessData.businessDescription,
-          business_type: businessData.businessType,
-          phone_number: businessData.phone,
-          email: businessData.email,
+          brand_name: brandData.brandName,
+          brand_description: brandData.brandDescription,
+          brand_type: brandData.brandType,
+          phone_number: brandData.phone,
+          email: brandData.email,
           updated_at: new Date().toISOString()
         })
         .eq('id', user.id);
@@ -97,10 +97,10 @@ export const useBusinessProfile = () => {
         throw updateError;
       }
 
-      // For pro users, automatically create a business location with approved status
+      // For pro users, automatically create a brand location with approved status
       if (isPro) {
         const { data: existingLocation, error: checkError } = await supabase
-          .from('business_locations')
+          .from('brand_locations')
           .select('id, status')
           .eq('owner_id', user.id)
           .maybeSingle();
@@ -111,46 +111,46 @@ export const useBusinessProfile = () => {
 
         // Only create if no location exists
         if (!existingLocation) {
-          console.log('🏢 Creating business location for Pro user with approved status');
+          console.log('🏢 Creating brand location for Pro user with approved status');
           
           const { data: newLocation, error: locationError } = await supabase
-            .from('business_locations')
+            .from('brand_locations')
             .insert({
               owner_id: user.id,
-              name: businessData.businessName,
-              description: businessData.businessDescription,
-              email: businessData.email,
-              phone: businessData.phone,
-              website: businessData.website,
+              name: brandData.brandName,
+              description: brandData.brandDescription,
+              email: brandData.email,
+              phone: brandData.phone,
+              website: brandData.website,
               status: 'approved', // Auto-approve for pro users
-              logo_url: businessData.logoUrl || 'Logo PIN.png'
+              logo_url: brandData.logoUrl || 'Logo PIN.png'
             })
             .select('id')
             .single();
 
           if (locationError) {
-            console.error('Error creating business location:', locationError);
+            console.error('Error creating brand location:', locationError);
             toast({
               title: "Profile Saved",
-              description: "Business profile saved. You can add location details later from the dashboard.",
+              description: "Brand profile saved. You can add location details later from the dashboard.",
               variant: "default"
             });
           } else {
-            console.log('✅ Business location created successfully for pro user with approved status');
+            console.log('✅ Brand location created successfully for pro user with approved status');
             
             // Ensure the owner is added as a member with owner role (the trigger should handle this)
             const { error: memberError } = await supabase
-              .from('business_members')
+              .from('brand_members')
               .upsert({
                 user_id: user.id,
-                business_id: newLocation.id,
+                brand_id: newLocation.id,
                 role: 'owner',
                 status: 'accepted',
                 can_create_polls: true,
                 can_apply_for_certifications: true,
                 can_post_as_org: true
               }, {
-                onConflict: 'user_id,business_id'
+                onConflict: 'user_id,brand_id'
               });
 
             if (memberError) {
@@ -159,13 +159,13 @@ export const useBusinessProfile = () => {
 
             toast({
               title: "Organization Ready!",
-              description: "Your business profile has been created and approved! You can now manage your organization and invite team members.",
+              description: "Your brand profile has been created and approved! You can now manage your organization and invite team members.",
             });
           }
         } else if (existingLocation.status !== 'approved') {
           // If location exists but isn't approved, approve it for pro users
           const { error: approveError } = await supabase
-            .from('business_locations')
+            .from('brand_locations')
             .update({ status: 'approved' })
             .eq('id', existingLocation.id);
 
@@ -174,36 +174,36 @@ export const useBusinessProfile = () => {
           } else {
             toast({
               title: "Organization Approved!",
-              description: "Your existing business location has been approved! You can now manage your organization.",
+              description: "Your existing brand location has been approved! You can now manage your organization.",
             });
           }
         } else {
           toast({
             title: "Organization Already Ready!",
-            description: "Your business profile is complete and your organization is ready to go!",
+            description: "Your brand profile is complete and your organization is ready to go!",
           });
         }
       } else {
         toast({
           title: "Profile Saved!",
-          description: "Your business profile has been saved. You can now apply for certifications! Upgrade to Pro to unlock organization features.",
+          description: "Your brand profile has been saved. You can now apply for certifications! Upgrade to Pro to unlock organization features.",
         });
       }
 
       // Invalidate relevant queries to refresh data
-      queryClient.invalidateQueries({ queryKey: ['user-businesses'] });
-      queryClient.invalidateQueries({ queryKey: ['user-business-status'] });
-      queryClient.invalidateQueries({ queryKey: ['business-admin-data'] });
-      queryClient.invalidateQueries({ queryKey: ['business-management-status'] });
-      queryClient.invalidateQueries({ queryKey: ['admin-businesses'] });
+      queryClient.invalidateQueries({ queryKey: ['user-brandes'] });
+      queryClient.invalidateQueries({ queryKey: ['user-brand-status'] });
+      queryClient.invalidateQueries({ queryKey: ['brand-admin-data'] });
+      queryClient.invalidateQueries({ queryKey: ['brand-management-status'] });
+      queryClient.invalidateQueries({ queryKey: ['admin-brandes'] });
 
       setIsSubmitting(false);
       return true;
     } catch (error) {
-      console.error('Error saving business profile:', error);
+      console.error('Error saving brand profile:', error);
       toast({
         title: "Error",
-        description: "Failed to save business profile. Please try again.",
+        description: "Failed to save brand profile. Please try again.",
         variant: "destructive"
       });
       setIsSubmitting(false);
@@ -212,9 +212,9 @@ export const useBusinessProfile = () => {
   };
 
   return {
-    businessData,
+    brandData,
     isSubmitting,
     handleInputChange,
-    saveBusinessProfile
+    saveBrandProfile
   };
 };

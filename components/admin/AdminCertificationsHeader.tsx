@@ -15,7 +15,7 @@ const AdminCertificationsHeader = ({
   return <div className="flex items-center justify-between">
       <div>
         <h1 className="text-3xl font-bold mb-2 text-zinc-500">Certification Management</h1>
-        <p className="text-gray-400">Manage available certifications for businesses</p>
+        <p className="text-gray-400">Manage available certifications for brandes</p>
       </div>
       <div className="flex space-x-2">
         <Button onClick={onUpdateAllIcons} variant="outline" className="border-green-600 text-green-400 hover:bg-green-600 hover:text-white" disabled={isUpdatingAllIcons}>

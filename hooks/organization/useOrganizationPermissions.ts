@@ -13,21 +13,21 @@ export const useOrganizationPermissions = () => {
       if (!user) return false;
 
       const { data: membership } = await supabase
-        .from('business_members')
+        .from('brand_members')
         .select('role, status')
         .eq('user_id', user.id)
         .in('role', ['owner', 'admin'])
         .eq('status', 'accepted')
         .maybeSingle();
 
-      // Also check if user owns a business location directly
-      const { data: ownedBusiness } = await supabase
-        .from('business_locations')
+      // Also check if user owns a brand location directly
+      const { data: ownedBrand } = await supabase
+        .from('brand_locations')
         .select('id')
         .eq('owner_id', user.id)
         .maybeSingle();
 
-      return !!(membership || ownedBusiness);
+      return !!(membership || ownedBrand);
     },
     enabled: !!user,
   });

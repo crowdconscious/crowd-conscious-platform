@@ -8,8 +8,8 @@ import { supabase } from '@/integrations/supabase/client';
 
 interface Validation {
   id: string;
-  businessName: string;
-  businessLogo?: string;
+  brandName: string;
+  brandLogo?: string;
   location: string;
   validatedDate: string;
   status: 'validated' | 'pending' | 'rejected';
@@ -31,14 +31,14 @@ const CommunityValidations: React.FC<CommunityValidationsProps> = ({ certificati
   useEffect(() => {
     const fetchValidations = async () => {
       try {
-        // Fetch business certifications for this certification
-        const { data: businessCerts } = await supabase
-          .from('business_certifications')
+        // Fetch brand certifications for this certification
+        const { data: brandCerts } = await supabase
+          .from('brand_certifications')
           .select(`
             id,
             verified_at,
             certificate_url,
-            business_locations!inner(
+            brand_locations!inner(
               id,
               name,
               logo_url,
@@ -59,7 +59,7 @@ const CommunityValidations: React.FC<CommunityValidationsProps> = ({ certificati
             profiles!inner(
               full_name
             ),
-            business_locations!inner(
+            brand_locations!inner(
               name,
               logo_url,
               address,
@@ -70,35 +70,35 @@ const CommunityValidations: React.FC<CommunityValidationsProps> = ({ certificati
 
         const validationsList: Validation[] = [];
 
-        // Process business certifications (validated ones)
-        businessCerts?.forEach((cert: any) => {
+        // Process brand certifications (validated ones)
+        brandCerts?.forEach((cert: any) => {
           validationsList.push({
             id: cert.id,
-            businessName: cert.business_locations.name,
-            businessLogo: cert.business_locations.logo_url,
-            location: cert.business_locations.address || 'Location not specified',
+            brandName: cert.brand_locations.name,
+            brandLogo: cert.brand_locations.logo_url,
+            location: cert.brand_locations.address || 'Location not specified',
             validatedDate: cert.verified_at || new Date().toISOString(),
             status: 'validated',
             score: 85, // Mock score
             validatedBy: 'Community Validators',
             certificateUrl: cert.certificate_url,
-            description: cert.business_locations.description || 'Committed to sustainable practices'
+            description: cert.brand_locations.description || 'Committed to sustainable practices'
           });
         });
 
         // Process applications (pending/rejected)
         applications?.forEach((app: any) => {
-          if (app.status !== 'approved') { // approved ones are already in business_certifications
+          if (app.status !== 'approved') { // approved ones are already in brand_certifications
             validationsList.push({
               id: app.id,
-              businessName: app.business_locations?.name || 'Business Application',
-              businessLogo: app.business_locations?.logo_url,
-              location: app.business_locations?.address || 'Location not specified',
+              brandName: app.brand_locations?.name || 'Brand Application',
+              brandLogo: app.brand_locations?.logo_url,
+              location: app.brand_locations?.address || 'Location not specified',
               validatedDate: app.reviewed_at || new Date().toISOString(),
               status: app.status === 'pending' ? 'pending' : 'rejected',
               score: app.score || 0,
               validatedBy: app.profiles?.full_name || 'Community Validators',
-              description: app.business_locations?.description || 'Seeking community validation'
+              description: app.brand_locations?.description || 'Seeking community validation'
             });
           }
         });
@@ -107,7 +107,7 @@ const CommunityValidations: React.FC<CommunityValidationsProps> = ({ certificati
         const mockValidations: Validation[] = [
           {
             id: 'mock-1',
-            businessName: 'EcoBean Café',
+            brandName: 'EcoBean Café',
             location: 'Downtown Portland',
             validatedDate: '2024-01-15T00:00:00Z',
             status: 'validated',
@@ -117,7 +117,7 @@ const CommunityValidations: React.FC<CommunityValidationsProps> = ({ certificati
           },
           {
             id: 'mock-2',
-            businessName: 'GreenTech Solutions',
+            brandName: 'GreenTech Solutions',
             location: 'Austin, TX',
             validatedDate: '2024-01-20T00:00:00Z',
             status: 'pending',
@@ -127,7 +127,7 @@ const CommunityValidations: React.FC<CommunityValidationsProps> = ({ certificati
           },
           {
             id: 'mock-3',
-            businessName: 'Circular Goods Store',
+            brandName: 'Circular Goods Store',
             location: 'San Francisco, CA',
             validatedDate: '2024-01-10T00:00:00Z',
             status: 'validated',
@@ -248,21 +248,21 @@ const CommunityValidations: React.FC<CommunityValidationsProps> = ({ certificati
               >
                 <div className="flex items-start space-x-4">
                   <div className="w-16 h-16 rounded-lg border border-border bg-background overflow-hidden shrink-0">
-                    {validation.businessLogo ? (
+                    {validation.brandLogo ? (
                       <img 
-                        src={validation.businessLogo} 
-                        alt={`${validation.businessName} logo`} 
+                        src={validation.brandLogo} 
+                        alt={`${validation.brandName} logo`} 
                         className="w-full h-full object-cover" 
                       />
                     ) : (
                       <div className="w-full h-full grid place-items-center text-muted-foreground font-semibold">
-                        {validation.businessName.charAt(0)}
+                        {validation.brandName.charAt(0)}
                       </div>
                     )}
                   </div>
                   <div className="flex-1">
                     <div className="flex items-center gap-2 mb-2">
-                      <h4 className="font-semibold">{validation.businessName}</h4>
+                      <h4 className="font-semibold">{validation.brandName}</h4>
                       {getStatusIcon(validation.status)}
                     </div>
                     <p className="text-sm text-muted-foreground mb-2">{validation.description}</p>

@@ -45,7 +45,7 @@ import {
   SelectValue,
 } from '@/components/ui/select';
 
-interface Business {
+interface Brand {
   id: string;
   name: string;
   email: string;
@@ -59,13 +59,13 @@ interface Business {
   description: string;
 }
 
-const AdminBusinessManagement = () => {
+const AdminBrandManagement = () => {
   const [searchTerm, setSearchTerm] = useState('');
   const [statusFilter, setStatusFilter] = useState<string>('all');
   const [categoryFilter, setCategoryFilter] = useState<string>('all');
 
   // Mock data - replace with real data from your API
-  const [businesses] = useState<Business[]>([
+  const [brandes] = useState<Brand[]>([
     {
       id: '1',
       name: 'GreenLeaf Café',
@@ -133,11 +133,11 @@ const AdminBusinessManagement = () => {
     }
   ]);
 
-  const filteredBusinesses = businesses.filter(business => {
-    const matchesSearch = business.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
-                         business.email.toLowerCase().includes(searchTerm.toLowerCase());
-    const matchesStatus = statusFilter === 'all' || business.status === statusFilter;
-    const matchesCategory = categoryFilter === 'all' || business.category === categoryFilter;
+  const filteredBrandes = brandes.filter(brand => {
+    const matchesSearch = brand.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
+                         brand.email.toLowerCase().includes(searchTerm.toLowerCase());
+    const matchesStatus = statusFilter === 'all' || brand.status === statusFilter;
+    const matchesCategory = categoryFilter === 'all' || brand.category === categoryFilter;
     
     return matchesSearch && matchesStatus && matchesCategory;
   });
@@ -165,10 +165,10 @@ const AdminBusinessManagement = () => {
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
             <Building className="h-5 w-5" />
-            Business Management
+            Brand Management
           </CardTitle>
           <CardDescription>
-            Manage business registrations, verifications, and certifications
+            Manage brand registrations, verifications, and certifications
           </CardDescription>
         </CardHeader>
         <CardContent>
@@ -178,7 +178,7 @@ const AdminBusinessManagement = () => {
               <div className="relative">
                 <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 h-4 w-4" />
                 <Input
-                  placeholder="Search businesses by name or email..."
+                  placeholder="Search brandes by name or email..."
                   value={searchTerm}
                   onChange={(e) => setSearchTerm(e.target.value)}
                   className="pl-10"
@@ -215,17 +215,17 @@ const AdminBusinessManagement = () => {
               </Button>
               <Button size="sm">
                 <Plus className="h-4 w-4 mr-2" />
-                Add Business
+                Add Brand
               </Button>
             </div>
           </div>
 
-          {/* Business Table */}
+          {/* Brand Table */}
           <div className="border rounded-lg">
             <Table>
               <TableHeader>
                 <TableRow>
-                  <TableHead>Business</TableHead>
+                  <TableHead>Brand</TableHead>
                   <TableHead>Category</TableHead>
                   <TableHead>Status</TableHead>
                   <TableHead>Certifications</TableHead>
@@ -235,39 +235,39 @@ const AdminBusinessManagement = () => {
                 </TableRow>
               </TableHeader>
               <TableBody>
-                {filteredBusinesses.map((business) => (
-                  <TableRow key={business.id}>
+                {filteredBrandes.map((brand) => (
+                  <TableRow key={brand.id}>
                     <TableCell>
                       <div>
                         <div className="font-medium text-gray-900 dark:text-white">
-                          {business.name}
+                          {brand.name}
                         </div>
                         <div className="text-sm text-medium-contrast flex items-center gap-1">
                           <MapPin className="h-3 w-3" />
-                          {business.location}
+                          {brand.location}
                         </div>
                       </div>
                     </TableCell>
                     <TableCell>
-                      <Badge variant="outline">{business.category}</Badge>
+                      <Badge variant="outline">{brand.category}</Badge>
                     </TableCell>
                     <TableCell>
-                      {getStatusBadge(business.status)}
+                      {getStatusBadge(brand.status)}
                     </TableCell>
                     <TableCell>
                       <div className="flex items-center gap-1">
                         <Award className="h-4 w-4 text-yellow-600" />
-                        {business.certifications}
+                        {brand.certifications}
                       </div>
                     </TableCell>
                     <TableCell>
                       <div className="flex items-center gap-1">
                         <DollarSign className="h-4 w-4 text-green-600" />
-                        ${business.revenue.toLocaleString()}
+                        ${brand.revenue.toLocaleString()}
                       </div>
                     </TableCell>
                     <TableCell className="text-sm text-medium-contrast">
-                      {business.lastActivity}
+                      {brand.lastActivity}
                     </TableCell>
                     <TableCell className="text-right">
                       <DropdownMenu>
@@ -284,26 +284,26 @@ const AdminBusinessManagement = () => {
                           </DropdownMenuItem>
                           <DropdownMenuItem>
                             <Edit className="mr-2 h-4 w-4" />
-                            Edit Business
+                            Edit Brand
                           </DropdownMenuItem>
                           <DropdownMenuItem>
                             <Award className="mr-2 h-4 w-4" />
                             Manage Certifications
                           </DropdownMenuItem>
                           <DropdownMenuSeparator />
-                          {business.status === 'pending' && (
+                          {brand.status === 'pending' && (
                             <>
                               <DropdownMenuItem className="text-green-600">
                                 <CheckCircle className="mr-2 h-4 w-4" />
-                                Approve Business
+                                Approve Brand
                               </DropdownMenuItem>
                               <DropdownMenuItem className="text-red-600">
                                 <X className="mr-2 h-4 w-4" />
-                                Reject Business
+                                Reject Brand
                               </DropdownMenuItem>
                             </>
                           )}
-                          {business.status === 'verified' && (
+                          {brand.status === 'verified' && (
                             <DropdownMenuItem className="text-orange-600">
                               <AlertTriangle className="mr-2 h-4 w-4" />
                               Flag for Review
@@ -321,7 +321,7 @@ const AdminBusinessManagement = () => {
           {/* Pagination */}
           <div className="flex items-center justify-between mt-4">
             <div className="text-sm text-medium-contrast">
-              Showing {filteredBusinesses.length} of {businesses.length} businesses
+              Showing {filteredBrandes.length} of {brandes.length} brandes
             </div>
             <div className="flex gap-2">
               <Button variant="outline" size="sm" disabled>
@@ -343,7 +343,7 @@ const AdminBusinessManagement = () => {
               <div>
                 <p className="text-sm text-medium-contrast">Pending Approvals</p>
                 <p className="text-2xl font-bold text-orange-600">
-                  {businesses.filter(b => b.status === 'pending').length}
+                  {brandes.filter(b => b.status === 'pending').length}
                 </p>
               </div>
               <AlertTriangle className="h-8 w-8 text-orange-600" />
@@ -354,9 +354,9 @@ const AdminBusinessManagement = () => {
           <CardContent className="p-4">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm text-medium-contrast">Verified Businesses</p>
+                <p className="text-sm text-medium-contrast">Verified Brandes</p>
                 <p className="text-2xl font-bold text-green-600">
-                  {businesses.filter(b => b.status === 'verified').length}
+                  {brandes.filter(b => b.status === 'verified').length}
                 </p>
               </div>
               <CheckCircle className="h-8 w-8 text-green-600" />
@@ -369,7 +369,7 @@ const AdminBusinessManagement = () => {
               <div>
                 <p className="text-sm text-medium-contrast">Total Revenue</p>
                 <p className="text-2xl font-bold text-blue-600">
-                  ${businesses.reduce((sum, b) => sum + b.revenue, 0).toLocaleString()}
+                  ${brandes.reduce((sum, b) => sum + b.revenue, 0).toLocaleString()}
                 </p>
               </div>
               <DollarSign className="h-8 w-8 text-blue-600" />
@@ -382,7 +382,7 @@ const AdminBusinessManagement = () => {
               <div>
                 <p className="text-sm text-medium-contrast">Certifications Issued</p>
                 <p className="text-2xl font-bold text-purple-600">
-                  {businesses.reduce((sum, b) => sum + b.certifications, 0)}
+                  {brandes.reduce((sum, b) => sum + b.certifications, 0)}
                 </p>
               </div>
               <Award className="h-8 w-8 text-purple-600" />
@@ -394,4 +394,4 @@ const AdminBusinessManagement = () => {
   );
 };
 
-export default AdminBusinessManagement;
+export default AdminBrandManagement;

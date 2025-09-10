@@ -7,8 +7,8 @@ interface Brand { id: string; name: string; logo_url: string | null }
 const ProgressAchievements: React.FC<{ brands: Brand[] }> = ({ brands }) => {
   const milestones = [
     'Founded (Jan 2024)',
-    'First Certified Business (Mar 2024)',
-    '20 Businesses Certified (Sep 2024)',
+    'First Certified Brand (Mar 2024)',
+    '20 Brandes Certified (Sep 2024)',
     'Community Event Reached 500 People (Dec 2024)'
   ];
 

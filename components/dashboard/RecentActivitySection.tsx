@@ -11,7 +11,7 @@ const RecentActivitySection = () => {
 
   const getActivityIcon = (type: string) => {
     switch (type) {
-      case 'business_application':
+      case 'brand_application':
         return Building;
       case 'certification_awarded':
         return Award;

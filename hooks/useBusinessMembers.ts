@@ -3,22 +3,22 @@ import { useQuery } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/contexts/AuthContext';
 
-export const useBusinessMembers = () => {
+export const useBrandMembers = () => {
   const { user } = useAuth();
 
   return useQuery({
-    queryKey: ['business-members', user?.id],
+    queryKey: ['brand-members', user?.id],
     queryFn: async () => {
       if (!user) return null;
 
-      // Get business where user is a member or owner
+      // Get brand where user is a member or owner
       const { data: memberData } = await supabase
-        .from('business_members')
+        .from('brand_members')
         .select(`
           id,
           role,
           status,
-          business_locations (
+          brand_locations (
             id,
             name,
             description,
@@ -29,9 +29,9 @@ export const useBusinessMembers = () => {
         .eq('status', 'accepted')
         .single();
 
-      if (memberData?.business_locations) {
+      if (memberData?.brand_locations) {
         return {
-          business: memberData.business_locations,
+          brand: memberData.brand_locations,
           membership: {
             role: memberData.role,
             status: memberData.status
@@ -39,16 +39,16 @@ export const useBusinessMembers = () => {
         };
       }
 
-      // Check if user owns a business directly
-      const { data: ownedBusiness } = await supabase
-        .from('business_locations')
+      // Check if user owns a brand directly
+      const { data: ownedBrand } = await supabase
+        .from('brand_locations')
         .select('*')
         .eq('owner_id', user.id)
         .single();
 
-      if (ownedBusiness) {
+      if (ownedBrand) {
         return {
-          business: ownedBusiness,
+          brand: ownedBrand,
           membership: {
             role: 'owner',
             status: 'accepted'

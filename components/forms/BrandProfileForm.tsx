@@ -6,23 +6,23 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
-import { BusinessProfileData } from '@/hooks/useBusinessProfile';
-import BusinessLogoUpload from './BusinessLogoUpload';
+import { BrandProfileData } from '@/hooks/useBrandProfile';
+import BrandLogoUpload from './BrandLogoUpload';
 
-interface BusinessProfileFormProps {
-  businessData: BusinessProfileData;
+interface BrandProfileFormProps {
+  brandData: BrandProfileData;
   isSubmitting: boolean;
-  onInputChange: (field: keyof BusinessProfileData, value: string) => void;
+  onInputChange: (field: keyof BrandProfileData, value: string) => void;
   onSubmit: (e: React.FormEvent) => void;
 }
 
-const BusinessProfileForm: React.FC<BusinessProfileFormProps> = ({
-  businessData,
+const BrandProfileForm: React.FC<BrandProfileFormProps> = ({
+  brandData,
   isSubmitting,
   onInputChange,
   onSubmit
 }) => {
-  const businessTypes = [
+  const brandTypes = [
     'Restaurant', 'Retail Store', 'Service Provider', 'Manufacturing', 
     'Technology', 'Healthcare', 'Education', 'Non-Profit', 'Other'
   ];
@@ -30,34 +30,34 @@ const BusinessProfileForm: React.FC<BusinessProfileFormProps> = ({
   return (
     <form onSubmit={onSubmit} className="space-y-4">
       <div className="space-y-2">
-        <Label className="text-gray-700">Business Logo</Label>
-        <BusinessLogoUpload
-          currentLogoUrl={businessData.logoUrl}
+        <Label className="text-gray-700">Brand Logo</Label>
+        <BrandLogoUpload
+          currentLogoUrl={brandData.logoUrl}
           onLogoUpdate={(logoUrl) => onInputChange('logoUrl', logoUrl)}
         />
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         <div className="space-y-2">
-          <Label htmlFor="businessName" className="text-gray-700">Business Name *</Label>
+          <Label htmlFor="brandName" className="text-gray-700">Brand Name *</Label>
           <Input
-            id="businessName"
-            value={businessData.businessName}
-            onChange={(e) => onInputChange('businessName', e.target.value)}
-            placeholder="Enter business name"
+            id="brandName"
+            value={brandData.brandName}
+            onChange={(e) => onInputChange('brandName', e.target.value)}
+            placeholder="Enter brand name"
             required
             className="border-gray-300 focus:border-green-500 text-black"
           />
         </div>
 
         <div className="space-y-2">
-          <Label htmlFor="email" className="text-gray-700">Business Email *</Label>
+          <Label htmlFor="email" className="text-gray-700">Brand Email *</Label>
           <Input
             id="email"
             type="email"
-            value={businessData.email}
+            value={brandData.email}
             onChange={(e) => onInputChange('email', e.target.value)}
-            placeholder="business@example.com"
+            placeholder="brand@example.com"
             required
             className="border-gray-300 focus:border-green-500 text-black"
           />
@@ -66,13 +66,13 @@ const BusinessProfileForm: React.FC<BusinessProfileFormProps> = ({
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         <div className="space-y-2">
-          <Label htmlFor="businessType" className="text-gray-700">Business Type</Label>
-          <Select value={businessData.businessType} onValueChange={(value) => onInputChange('businessType', value)}>
+          <Label htmlFor="brandType" className="text-gray-700">Brand Type</Label>
+          <Select value={brandData.brandType} onValueChange={(value) => onInputChange('brandType', value)}>
             <SelectTrigger className="border-gray-300 focus:border-green-500">
-              <SelectValue placeholder="Select business type" />
+              <SelectValue placeholder="Select brand type" />
             </SelectTrigger>
             <SelectContent>
-              {businessTypes.map((type) => (
+              {brandTypes.map((type) => (
                 <SelectItem key={type} value={type}>{type}</SelectItem>
               ))}
             </SelectContent>
@@ -83,7 +83,7 @@ const BusinessProfileForm: React.FC<BusinessProfileFormProps> = ({
           <Label htmlFor="phone" className="text-gray-700">Phone Number</Label>
           <Input
             id="phone"
-            value={businessData.phone}
+            value={brandData.phone}
             onChange={(e) => onInputChange('phone', e.target.value)}
             placeholder="+1 (555) 123-4567"
             className="border-gray-300 focus:border-green-500 text-black"
@@ -95,20 +95,20 @@ const BusinessProfileForm: React.FC<BusinessProfileFormProps> = ({
         <Label htmlFor="website" className="text-gray-700">Website</Label>
         <Input
           id="website"
-          value={businessData.website}
+          value={brandData.website}
           onChange={(e) => onInputChange('website', e.target.value)}
-          placeholder="https://www.yourbusiness.com"
+          placeholder="https://www.yourbrand.com"
           className="border-gray-300 focus:border-green-500 text-black"
         />
       </div>
 
       <div className="space-y-2">
-        <Label htmlFor="businessDescription" className="text-gray-700">Business Description</Label>
+        <Label htmlFor="brandDescription" className="text-gray-700">Brand Description</Label>
         <Textarea
-          id="businessDescription"
-          value={businessData.businessDescription}
-          onChange={(e) => onInputChange('businessDescription', e.target.value)}
-          placeholder="Describe your business and sustainability practices..."
+          id="brandDescription"
+          value={brandData.brandDescription}
+          onChange={(e) => onInputChange('brandDescription', e.target.value)}
+          placeholder="Describe your brand and sustainability practices..."
           rows={3}
           className="border-gray-300 focus:border-green-500 text-black"
         />
@@ -116,7 +116,7 @@ const BusinessProfileForm: React.FC<BusinessProfileFormProps> = ({
 
       <div className="bg-blue-50 border border-blue-200 rounded-lg p-3">
         <p className="text-sm text-blue-700">
-          <strong>💡 Quick Setup:</strong> Complete your business profile to start applying for certifications immediately. Adding a physical location is optional and can be done later.
+          <strong>💡 Quick Setup:</strong> Complete your brand profile to start applying for certifications immediately. Adding a physical location is optional and can be done later.
         </p>
       </div>
 
@@ -133,7 +133,7 @@ const BusinessProfileForm: React.FC<BusinessProfileFormProps> = ({
         ) : (
           <div className="flex items-center space-x-2">
             <Save className="w-4 h-4" />
-            <span>Save Business Profile</span>
+            <span>Save Brand Profile</span>
           </div>
         )}
       </Button>
@@ -141,4 +141,4 @@ const BusinessProfileForm: React.FC<BusinessProfileFormProps> = ({
   );
 };
 
-export default BusinessProfileForm;
+export default BrandProfileForm;

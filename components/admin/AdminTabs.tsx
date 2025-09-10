@@ -1,6 +1,6 @@
 
 import { Users, Building, Award, Calendar, BarChart3, FileCheck, Shield, AlertTriangle, LucideIcon } from 'lucide-react';
-import AdminBusinesses from './AdminBusinesses';
+import AdminBrandes from './AdminBrandes';
 import AdminUsers from './AdminUsers';
 import AdminCertifications from './AdminCertifications';
 import AdminEvents from './AdminEvents';
@@ -18,7 +18,7 @@ export interface AdminTab {
 
 export const adminTabs: AdminTab[] = [
   { id: 'dashboard', label: 'Dashboard', icon: BarChart3, component: AdminDashboard },
-  { id: 'businesses', label: 'Businesses', icon: Building, component: AdminBusinesses },
+  { id: 'brandes', label: 'Brandes', icon: Building, component: AdminBrandes },
   { id: 'users', label: 'Users', icon: Users, component: AdminUsers },
   { id: 'certifications', label: 'Certifications', icon: Award, component: AdminCertifications },
   { id: 'applications', label: 'Applications', icon: FileCheck, component: AdminCertificationApplications },

@@ -141,7 +141,7 @@ function PaymentForm({
           <PaymentElement 
             options={{
               layout: 'tabs',
-              business: {
+              brand: {
                 name: 'Crowd Conscious'
               }
             }}

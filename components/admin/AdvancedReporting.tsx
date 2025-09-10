@@ -32,7 +32,7 @@ interface AnalyticsData {
     activeUsers: number;
     engagementRate: number;
   }[];
-  businessMetrics: {
+  brandMetrics: {
     category: string;
     count: number;
     revenue: number;
@@ -70,7 +70,7 @@ const AdvancedReporting = () => {
           { date: '2024-08-22', newUsers: 61, activeUsers: 1024, engagementRate: 78 },
           { date: '2024-08-29', newUsers: 47, activeUsers: 967, engagementRate: 71 }
         ],
-        businessMetrics: [
+        brandMetrics: [
           { category: 'Food & Beverage', count: 124, revenue: 67500 },
           { category: 'Technology', count: 89, revenue: 89200 },
           { category: 'Retail', count: 78, revenue: 45600 },
@@ -138,7 +138,7 @@ const AdvancedReporting = () => {
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
         <div>
           <h2 className="text-2xl font-bold text-gray-900 dark:text-white">Advanced Reporting</h2>
-          <p className="text-medium-contrast">Comprehensive analytics and business intelligence</p>
+          <p className="text-medium-contrast">Comprehensive analytics and brand intelligence</p>
         </div>
         <div className="flex flex-wrap gap-2">
           <Select value={reportType} onValueChange={setReportType}>
@@ -148,7 +148,7 @@ const AdvancedReporting = () => {
             <SelectContent>
               <SelectItem value="overview">Overview</SelectItem>
               <SelectItem value="users">User Analytics</SelectItem>
-              <SelectItem value="business">Business Metrics</SelectItem>
+              <SelectItem value="brand">Brand Metrics</SelectItem>
               <SelectItem value="engagement">Engagement</SelectItem>
               <SelectItem value="revenue">Revenue Analysis</SelectItem>
             </SelectContent>
@@ -221,9 +221,9 @@ const AdvancedReporting = () => {
           <CardContent className="p-4">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm text-medium-contrast">Business Categories</p>
+                <p className="text-sm text-medium-contrast">Brand Categories</p>
                 <p className="text-2xl font-bold text-purple-600">
-                  {analyticsData?.businessMetrics.length || 0}
+                  {analyticsData?.brandMetrics.length || 0}
                 </p>
               </div>
               <Building className="h-8 w-8 text-purple-600" />
@@ -238,12 +238,12 @@ const AdvancedReporting = () => {
               <div>
                 <p className="text-sm text-medium-contrast">Total Revenue</p>
                 <p className="text-2xl font-bold text-emerald-600">
-                  ${analyticsData?.businessMetrics.reduce((sum, item) => sum + item.revenue, 0).toLocaleString() || 0}
+                  ${analyticsData?.brandMetrics.reduce((sum, item) => sum + item.revenue, 0).toLocaleString() || 0}
                 </p>
               </div>
               <DollarSign className="h-8 w-8 text-emerald-600" />
             </div>
-            <p className="text-xs text-gray-500 mt-1">From verified businesses</p>
+            <p className="text-xs text-gray-500 mt-1">From verified brandes</p>
           </CardContent>
         </Card>
       </div>
@@ -291,24 +291,24 @@ const AdvancedReporting = () => {
         </CardContent>
       </Card>
 
-      {/* Business Metrics */}
+      {/* Brand Metrics */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         <Card>
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
               <BarChart3 className="h-5 w-5" />
-              Business Distribution by Category
+              Brand Distribution by Category
             </CardTitle>
-            <CardDescription>Number of businesses and revenue per category</CardDescription>
+            <CardDescription>Number of brandes and revenue per category</CardDescription>
           </CardHeader>
           <CardContent>
             <div className="space-y-4">
-              {analyticsData?.businessMetrics.map((metric, index) => (
+              {analyticsData?.brandMetrics.map((metric, index) => (
                 <div key={index} className="space-y-2">
                   <div className="flex justify-between items-center">
                     <span className="text-sm font-medium">{metric.category}</span>
                     <div className="text-right">
-                      <span className="text-sm font-semibold">{metric.count} businesses</span>
+                      <span className="text-sm font-semibold">{metric.count} brandes</span>
                       <p className="text-xs text-gray-500">${metric.revenue.toLocaleString()}</p>
                     </div>
                   </div>
@@ -316,7 +316,7 @@ const AdvancedReporting = () => {
                     <div 
                       className="bg-gradient-to-r from-blue-500 to-purple-500 h-2 rounded-full transition-all duration-500"
                       style={{ 
-                        width: `${(metric.count / Math.max(...(analyticsData?.businessMetrics.map(m => m.count) || [1]))) * 100}%` 
+                        width: `${(metric.count / Math.max(...(analyticsData?.brandMetrics.map(m => m.count) || [1]))) * 100}%` 
                       }}
                     />
                   </div>

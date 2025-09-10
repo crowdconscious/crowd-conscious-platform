@@ -40,7 +40,7 @@ const HeroBanner: React.FC<HeroBannerProps> = ({ name, description, iconUrl, onP
                       <Button onClick={onPrimary}>Earn This Certification</Button>
                     </TooltipTrigger>
                     <TooltipContent>
-                      Find out how your business can meet these standards and join the movement.
+                      Find out how your brand can meet these standards and join the movement.
                     </TooltipContent>
                   </Tooltip>
                 </TooltipProvider>

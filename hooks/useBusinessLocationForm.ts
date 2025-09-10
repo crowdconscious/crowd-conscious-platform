@@ -5,7 +5,7 @@ import { useLocationFormState } from './useLocationFormState';
 import { useLocationGeocoding } from './useLocationGeocoding';
 import { useLocationSubmission } from './useLocationSubmission';
 
-export const useBusinessLocationForm = () => {
+export const useBrandLocationForm = () => {
   const { toast } = useToast();
   const { locationData, handleInputChange, resetForm } = useLocationFormState();
   const { geocodeLocationData } = useLocationGeocoding();

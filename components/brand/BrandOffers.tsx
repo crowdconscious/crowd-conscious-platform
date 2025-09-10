@@ -1,12 +1,12 @@
 
 import React from 'react';
-import { BusinessLocation } from '@/types/business';
+import { BrandLocation } from '@/types/brand';
 
-interface BusinessOffersProps {
-  offers: BusinessLocation['business_offers'];
+interface BrandOffersProps {
+  offers: BrandLocation['brand_offers'];
 }
 
-const BusinessOffers: React.FC<BusinessOffersProps> = ({ offers }) => {
+const BrandOffers: React.FC<BrandOffersProps> = ({ offers }) => {
   if (!offers || offers.length === 0) return null;
 
   return (
@@ -24,4 +24,4 @@ const BusinessOffers: React.FC<BusinessOffersProps> = ({ offers }) => {
   );
 };
 
-export default BusinessOffers;
+export default BrandOffers;

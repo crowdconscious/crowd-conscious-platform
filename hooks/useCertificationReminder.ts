@@ -7,13 +7,13 @@ export const useCertificationReminder = () => {
   const [isSending, setIsSending] = useState(false);
   const { toast } = useToast();
 
-  const sendReminders = async (businessId?: string, certificationId?: string) => {
+  const sendReminders = async (brandId?: string, certificationId?: string) => {
     setIsSending(true);
     try {
       const { data, error } = await supabase.functions.invoke('send-certification-reminders', {
         body: { 
           source: 'manual-admin-trigger',
-          business_id: businessId,
+          brand_id: brandId,
           certification_id: certificationId,
         },
       });

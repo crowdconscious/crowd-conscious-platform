@@ -2,7 +2,7 @@
 import React, { useState } from 'react';
 import { Send, Building, Users, Loader2 } from 'lucide-react';
 import { useAuth } from '@/contexts/AuthContext';
-import { useCertifiedBusinesses, useSubmitFeedback } from '@/hooks/useFeedback';
+import { useCertifiedBrandes, useSubmitFeedback } from '@/hooks/useFeedback';
 import { Button } from '@/components/ui/button';
 
 const FeedbackForm = () => {
@@ -12,9 +12,9 @@ const FeedbackForm = () => {
   const [rating, setRating] = useState(0);
   const [message, setMessage] = useState('');
   const {
-    data: certifiedBusinesses = [],
-    isLoading: loadingBusinesses
-  } = useCertifiedBusinesses();
+    data: certifiedBrandes = [],
+    isLoading: loadingBrandes
+  } = useCertifiedBrandes();
   const submitFeedbackMutation = useSubmitFeedback();
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -43,13 +43,13 @@ const FeedbackForm = () => {
 
     // For suggestions, require selected brand but no rating
     if (feedbackType === 'suggestion' && !selectedBrand) {
-      alert('Please select a certified business for your suggestion');
+      alert('Please select a certified brand for your suggestion');
       return;
     }
 
     await submitFeedbackMutation.mutateAsync({
       feedback_type: feedbackType,
-      business_id: selectedBrand,
+      brand_id: selectedBrand,
       rating: feedbackType === 'brand' ? rating : null,
       message: message.trim()
     });
@@ -102,9 +102,9 @@ const FeedbackForm = () => {
           {/* Brand Selection (required for both types) */}
           <div className="space-y-2">
             <label className="block text-sm font-medium text-muted-foreground">
-              {feedbackType === 'suggestion' ? 'Select Business for Suggestion' : 'Select Brand'}
+              {feedbackType === 'suggestion' ? 'Select Brand for Suggestion' : 'Select Brand'}
             </label>
-            {loadingBusinesses ? (
+            {loadingBrandes ? (
               <div className="flex items-center space-x-2 text-muted-foreground">
                 <Loader2 className="w-4 h-4 animate-spin" />
                 <span>Loading certified brands...</span>
@@ -118,12 +118,12 @@ const FeedbackForm = () => {
               >
                 <option value="">
                   {feedbackType === 'suggestion' 
-                    ? 'Choose a business to suggest actions for...' 
+                    ? 'Choose a brand to suggest actions for...' 
                     : 'Choose a certified brand...'}
                 </option>
-                {certifiedBusinesses.map(business => (
-                  <option key={business.id} value={business.id}>
-                    {business.name}
+                {certifiedBrandes.map(brand => (
+                  <option key={brand.id} value={brand.id}>
+                    {brand.name}
                   </option>
                 ))}
               </select>
@@ -171,7 +171,7 @@ const FeedbackForm = () => {
               rows={4} 
               placeholder={
                 feedbackType === 'suggestion'
-                  ? 'Suggest actions, events, or initiatives this business could take to improve their sustainability impact...'
+                  ? 'Suggest actions, events, or initiatives this brand could take to improve their sustainability impact...'
                   : 'Share your thoughts, suggestions, or experiences...'
               }
               required 

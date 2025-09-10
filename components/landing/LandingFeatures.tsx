@@ -11,7 +11,7 @@ const LandingFeatures = () => {
   const features = [{
     icon: MapPin,
     title: 'Conscious Locations',
-    description: 'Discover ethical businesses and sustainable locations in your area'
+    description: 'Discover ethical brandes and sustainable locations in your area'
   }, {
     icon: Users,
     title: 'Community Hub',
@@ -19,11 +19,11 @@ const LandingFeatures = () => {
   }, {
     icon: MessageSquare,
     title: 'Feedback Center',
-    description: 'Rate and review businesses based on their conscious practices'
+    description: 'Rate and review brandes based on their conscious practices'
   }, {
     icon: Award,
     title: 'Get Certified',
-    description: 'Showcase your commitment to conscious business practices'
+    description: 'Showcase your commitment to conscious brand practices'
   }];
 
   return (

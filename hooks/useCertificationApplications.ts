@@ -1,5 +1,5 @@
 
-import { useUserBusinesses } from './certification/useUserBusinesses';
+import { useUserBrandes } from './certification/useUserBrandes';
 import { useAvailableCertifications } from './certification/useAvailableCertifications';
 import { useUserApplications } from './certification/useUserApplications';
 import { useCertificationApplicationMutation } from './certification/useCertificationApplicationMutation';
@@ -7,16 +7,16 @@ import { useCertificationApplicationMutation } from './certification/useCertific
 export * from '@/types/certificationApplication';
 
 export const useCertificationApplications = () => {
-  const { data: userBusinesses = [], isLoading: businessesLoading } = useUserBusinesses();
+  const { data: userBrandes = [], isLoading: brandesLoading } = useUserBrandes();
   const { data: availableCertifications = [], isLoading: certificationsLoading } = useAvailableCertifications();
   const { data: userApplications = [], isLoading: applicationsLoading } = useUserApplications();
   const applyForCertification = useCertificationApplicationMutation();
 
   return {
-    userBusinesses,
+    userBrandes,
     availableCertifications,
     userApplications,
-    isLoading: businessesLoading || certificationsLoading || applicationsLoading,
+    isLoading: brandesLoading || certificationsLoading || applicationsLoading,
     applyForCertification,
   };
 };

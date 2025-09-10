@@ -4,34 +4,34 @@ import { supabase } from '@/integrations/supabase/client';
 import { useToast } from '@/hooks/use-toast';
 import { useAuth } from '@/contexts/AuthContext';
 
-export const useBusinessMembership = () => {
+export const useBrandMembership = () => {
   const { user } = useAuth();
   const { toast } = useToast();
 
-  const joinBusinessMutation = useMutation({
-    mutationFn: async (businessId: string) => {
+  const joinBrandMutation = useMutation({
+    mutationFn: async (brandId: string) => {
       if (!user) throw new Error('User not authenticated.');
 
-      // 1. Get business owner's ID
-      const { data: business, error: businessError } = await supabase
-        .from('business_locations')
+      // 1. Get brand owner's ID
+      const { data: brand, error: brandError } = await supabase
+        .from('brand_locations')
         .select('owner_id')
-        .eq('id', businessId)
+        .eq('id', brandId)
         .single();
       
-      if (businessError || !business) throw new Error('Could not find business information.');
+      if (brandError || !brand) throw new Error('Could not find brand information.');
 
-      // 2. Get business owner's email to check for domain match
+      // 2. Get brand owner's email to check for domain match
       const { data: ownerProfile, error: ownerProfileError } = await supabase
         .from('profiles')
         .select('email')
-        .eq('id', business.owner_id)
+        .eq('id', brand.owner_id)
         .single();
 
       let status: 'accepted' | 'pending' = 'pending';
       
       if (ownerProfileError || !ownerProfile || !ownerProfile.email) {
-        console.warn("Could not find business owner's profile information. Request will be pending approval.");
+        console.warn("Could not find brand owner's profile information. Request will be pending approval.");
       } else {
         const ownerEmail = ownerProfile.email;
         const userEmail = user.email;
@@ -53,19 +53,19 @@ export const useBusinessMembership = () => {
       
       const role = 'member';
 
-      // 3. Insert into business_members
+      // 3. Insert into brand_members
       const { error: insertError } = await supabase
-        .from('business_members')
+        .from('brand_members')
         .insert({
           user_id: user.id,
-          business_id: businessId,
+          brand_id: brandId,
           role,
           status,
         });
 
       if (insertError) {
         if (insertError.code === '23505') { // unique constraint violation
-            throw new Error('You have already requested to join this business.');
+            throw new Error('You have already requested to join this brand.');
         }
         throw insertError;
       }
@@ -107,5 +107,5 @@ export const useBusinessMembership = () => {
     },
   });
 
-  return { joinBusinessMutation };
+  return { joinBrandMutation };
 };

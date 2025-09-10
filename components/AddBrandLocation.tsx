@@ -1,15 +1,15 @@
 
 import React from 'react';
 import { MapPin } from 'lucide-react';
-import BusinessLocationForm from './forms/BusinessLocationForm';
-import { useBusinessLocationForm } from '@/hooks/useBusinessLocationForm';
+import BrandLocationForm from './forms/BrandLocationForm';
+import { useBrandLocationForm } from '@/hooks/useBrandLocationForm';
 
-interface AddBusinessLocationProps {
+interface AddBrandLocationProps {
   onClose?: () => void;
 }
 
-const AddBusinessLocation: React.FC<AddBusinessLocationProps> = ({ onClose }) => {
-  const { locationData, isSubmitting, handleInputChange, handleSubmit } = useBusinessLocationForm();
+const AddBrandLocation: React.FC<AddBrandLocationProps> = ({ onClose }) => {
+  const { locationData, isSubmitting, handleInputChange, handleSubmit } = useBrandLocationForm();
 
   const handleFormSubmit = async (e: React.FormEvent) => {
     try {
@@ -19,7 +19,7 @@ const AddBusinessLocation: React.FC<AddBusinessLocationProps> = ({ onClose }) =>
         onClose();
       }
     } catch (error) {
-      console.error('Error submitting business location:', error);
+      console.error('Error submitting brand location:', error);
       // Don't close modal on error so user can retry
     }
   };
@@ -28,7 +28,7 @@ const AddBusinessLocation: React.FC<AddBusinessLocationProps> = ({ onClose }) =>
     <div className="bg-white rounded-xl shadow-lg p-6 border border-green-200">
       <div className="flex items-center mb-6">
         <MapPin className="w-6 h-6 text-green-600 mr-3" />
-        <h3 className="text-xl font-bold text-gray-800">Add Your Business Location</h3>
+        <h3 className="text-xl font-bold text-gray-800">Add Your Brand Location</h3>
         {onClose && (
           <button
             onClick={onClose}
@@ -39,7 +39,7 @@ const AddBusinessLocation: React.FC<AddBusinessLocationProps> = ({ onClose }) =>
         )}
       </div>
 
-      <BusinessLocationForm
+      <BrandLocationForm
         locationData={locationData}
         isSubmitting={isSubmitting}
         onInputChange={handleInputChange}
@@ -49,4 +49,4 @@ const AddBusinessLocation: React.FC<AddBusinessLocationProps> = ({ onClose }) =>
   );
 };
 
-export default AddBusinessLocation;
+export default AddBrandLocation;

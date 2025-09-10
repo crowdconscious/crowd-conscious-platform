@@ -1,62 +1,62 @@
 
 import React from 'react';
-import { BusinessLocation } from '@/types/business';
+import { BrandLocation } from '@/types/brand';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Button } from '@/components/ui/button';
 import { MapPin, Building2, X } from 'lucide-react';
-import BusinessDetailsPanel from '../BusinessDetailsPanel';
+import BrandDetailsPanel from '../BrandDetailsPanel';
 
 interface MapFiltersSectionProps {
-  businesses: BusinessLocation[];
+  brandes: BrandLocation[];
   selectedCity: string;
-  selectedBusiness: string;
-  selectedLocation: BusinessLocation | null;
+  selectedBrand: string;
+  selectedLocation: BrandLocation | null;
   onCityChange: (city: string) => void;
-  onBusinessChange: (businessId: string) => void;
+  onBrandChange: (brandId: string) => void;
 }
 
 const MapFiltersSection: React.FC<MapFiltersSectionProps> = ({
-  businesses,
+  brandes,
   selectedCity,
-  selectedBusiness,
+  selectedBrand,
   selectedLocation,
   onCityChange,
-  onBusinessChange
+  onBrandChange
 }) => {
-  // Extract unique cities from business addresses
+  // Extract unique cities from brand addresses
   const cities = React.useMemo(() => {
     const citySet = new Set<string>();
-    businesses.forEach(business => {
-      if (business.address) {
+    brandes.forEach(brand => {
+      if (brand.address) {
         // Extract city from address (simple extraction)
-        const addressParts = business.address.split(',').map(part => part.trim());
+        const addressParts = brand.address.split(',').map(part => part.trim());
         if (addressParts.length >= 2) {
           citySet.add(addressParts[addressParts.length - 2]);
         }
       }
     });
     return Array.from(citySet).sort();
-  }, [businesses]);
+  }, [brandes]);
 
-  // Filter businesses by selected city
-  const cityBusinesses = React.useMemo(() => {
-    if (!selectedCity || selectedCity === 'all') return businesses;
-    return businesses.filter(business => 
-      business.address?.toLowerCase().includes(selectedCity.toLowerCase())
+  // Filter brandes by selected city
+  const cityBrandes = React.useMemo(() => {
+    if (!selectedCity || selectedCity === 'all') return brandes;
+    return brandes.filter(brand => 
+      brand.address?.toLowerCase().includes(selectedCity.toLowerCase())
     );
-  }, [businesses, selectedCity]);
+  }, [brandes, selectedCity]);
 
   const handleClearSelection = () => {
     onCityChange('');
-    onBusinessChange('');
+    onBrandChange('');
   };
 
   const handleCityChange = (value: string) => {
     onCityChange(value === 'all' ? '' : value);
   };
 
-  const handleBusinessChange = (value: string) => {
-    onBusinessChange(value === 'all' ? '' : value);
+  const handleBrandChange = (value: string) => {
+    onBrandChange(value === 'all' ? '' : value);
   };
 
   return (
@@ -68,7 +68,7 @@ const MapFiltersSection: React.FC<MapFiltersSectionProps> = ({
             <MapPin className="w-5 h-5 mr-2 text-primary" />
             Filter Locations
           </h3>
-          {(selectedCity || selectedBusiness) && (
+          {(selectedCity || selectedBrand) && (
             <Button
               variant="outline"
               size="sm"
@@ -102,26 +102,26 @@ const MapFiltersSection: React.FC<MapFiltersSectionProps> = ({
             </Select>
           </div>
 
-          {/* Business Filter */}
+          {/* Brand Filter */}
           <div>
             <label className="block text-sm font-medium text-muted-foreground mb-2">
-              Select Specific Business
+              Select Specific Brand
             </label>
             <Select 
-              value={selectedBusiness || 'all'} 
-              onValueChange={handleBusinessChange}
-              disabled={cityBusinesses.length === 0}
+              value={selectedBrand || 'all'} 
+              onValueChange={handleBrandChange}
+              disabled={cityBrandes.length === 0}
             >
               <SelectTrigger className="w-full bg-background border-border text-foreground">
-                <SelectValue placeholder="Select a business..." />
+                <SelectValue placeholder="Select a brand..." />
               </SelectTrigger>
               <SelectContent className="z-50 bg-popover text-popover-foreground border border-border">
-                <SelectItem value="all">All Businesses</SelectItem>
-                {cityBusinesses.map(business => (
-                  <SelectItem key={business.id} value={business.id}>
+                <SelectItem value="all">All Brandes</SelectItem>
+                {cityBrandes.map(brand => (
+                  <SelectItem key={brand.id} value={brand.id}>
                     <div className="flex items-center">
                       <Building2 className="w-4 h-4 mr-2 text-primary" />
-                      <span className="truncate">{business.name}</span>
+                      <span className="truncate">{brand.name}</span>
                     </div>
                   </SelectItem>
                 ))}
@@ -133,15 +133,15 @@ const MapFiltersSection: React.FC<MapFiltersSectionProps> = ({
         {/* Filter Summary */}
         <div className="mt-4 p-3 bg-muted rounded-lg">
           <p className="text-sm text-muted-foreground">
-            <span className="font-medium text-foreground">{cityBusinesses.length}</span> businesses
+            <span className="font-medium text-foreground">{cityBrandes.length}</span> brandes
             {selectedCity && <span> in {selectedCity}</span>}
           </p>
         </div>
       </div>
 
-      {/* Business Details Panel */}
+      {/* Brand Details Panel */}
       {selectedLocation && (
-        <BusinessDetailsPanel selectedLocation={selectedLocation} />
+        <BrandDetailsPanel selectedLocation={selectedLocation} />
       )}
     </div>
   );

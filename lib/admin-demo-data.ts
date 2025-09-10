@@ -16,7 +16,7 @@ export const generateDemoUsers = () => [
     id: '2',
     name: 'GreenLeaf Café',
     email: 'contact@greenleaf.com',
-    role: 'business' as const,
+    role: 'brand' as const,
     status: 'active' as const,
     joinDate: '2024-02-20',
     lastActive: '1 day ago',
@@ -38,7 +38,7 @@ export const generateDemoUsers = () => [
     id: '4',
     name: 'Eco Solutions Inc',
     email: 'info@ecosolutions.com',
-    role: 'business' as const,
+    role: 'brand' as const,
     status: 'pending' as const,
     joinDate: '2024-08-28',
     lastActive: '3 hours ago',
@@ -58,7 +58,7 @@ export const generateDemoUsers = () => [
   }
 ];
 
-export const generateDemoBusinesses = () => [
+export const generateDemoBrandes = () => [
   {
     id: '1',
     name: 'GreenLeaf Café',
@@ -103,11 +103,11 @@ export const generateDemoBusinesses = () => [
 export const generateDemoAnalytics = () => ({
   overview: {
     totalUsers: 2847,
-    totalBusinesses: 456,
+    totalBrandes: 456,
     totalRevenue: 247500,
     activeCommunities: 89,
     userGrowth: 12.5,
-    businessGrowth: 8.3,
+    brandGrowth: 8.3,
     revenueGrowth: 15.2,
     communityGrowth: 18.7
   },
@@ -118,7 +118,7 @@ export const generateDemoAnalytics = () => ({
     { date: '2024-08-22', newUsers: 61, activeUsers: 1024, engagementRate: 78 },
     { date: '2024-08-29', newUsers: 47, activeUsers: 967, engagementRate: 71 }
   ],
-  businessMetrics: [
+  brandMetrics: [
     { category: 'Food & Beverage', count: 124, revenue: 67500 },
     { category: 'Technology', count: 89, revenue: 89200 },
     { category: 'Retail', count: 78, revenue: 45600 },

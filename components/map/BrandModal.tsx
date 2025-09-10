@@ -13,7 +13,7 @@ import { CoreValue } from '@/lib/supabase/types'
 interface ConsciousBrand {
   id: string
   name: string
-  business_type: string
+  brand_type: string
   description: string
   location: {
     address: string
@@ -101,10 +101,10 @@ export default function BrandModal({ brand, isOpen, onClose }: BrandModalProps) 
             </div>
 
             <div className="space-y-4">
-              {/* Business Type and Rating */}
+              {/* Brand Type and Rating */}
               <div className="flex items-center justify-between">
                 <Badge variant="secondary" className="text-sm">
-                  {brand.business_type}
+                  {brand.brand_type}
                 </Badge>
                 <div className="flex items-center gap-1">
                   <Star className="h-5 w-5 text-yellow-400 fill-yellow-400" />
@@ -115,7 +115,7 @@ export default function BrandModal({ brand, isOpen, onClose }: BrandModalProps) 
               {/* Certification Level */}
               <div className={`inline-flex items-center px-4 py-2 rounded-full border ${getCertificationColor(brand.certification_level)}`}>
                 <Award className="h-5 w-5 mr-2" />
-                <span className="font-semibold">{brand.certification_level} Certified Business</span>
+                <span className="font-semibold">{brand.certification_level} Certified Brand</span>
               </div>
 
               {/* Description */}
@@ -281,7 +281,7 @@ export default function BrandModal({ brand, isOpen, onClose }: BrandModalProps) 
             <Button 
               onClick={() => {
                 const subject = `Inquiry about ${brand.name}`
-                const body = `Hi ${brand.name},\n\nI found you on the Crowd Conscious platform and I'm interested in learning more about your conscious business practices.\n\nBest regards`
+                const body = `Hi ${brand.name},\n\nI found you on the Crowd Conscious platform and I'm interested in learning more about your conscious brand practices.\n\nBest regards`
                 window.open(`mailto:${brand.contact.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`, '_self')
               }}
               className="bg-purple-600 hover:bg-purple-700 text-white"

@@ -37,7 +37,7 @@ export const useLogoUpload = (currentLogoUrl?: string, onLogoUpdate?: (logoUrl: 
     const oldPath = logoUrl.split('/').pop();
     if (oldPath) {
       await supabase.storage
-        .from('business-logos')
+        .from('brand-logos')
         .remove([`${user!.id}/${oldPath}`]);
     }
   };
@@ -49,20 +49,20 @@ export const useLogoUpload = (currentLogoUrl?: string, onLogoUpdate?: (logoUrl: 
 
     try {
       const fileExt = file.name.split('.').pop();
-      const fileName = `${user.id}/business-logo-${Date.now()}.${fileExt}`;
+      const fileName = `${user.id}/brand-logo-${Date.now()}.${fileExt}`;
 
       if (currentLogoUrl) {
         await deleteExistingLogo(currentLogoUrl);
       }
 
       const { error: uploadError } = await supabase.storage
-        .from('business-logos')
+        .from('brand-logos')
         .upload(fileName, file);
 
       if (uploadError) throw uploadError;
 
       const { data: { publicUrl } } = supabase.storage
-        .from('business-logos')
+        .from('brand-logos')
         .getPublicUrl(fileName);
 
       onLogoUpdate?.(publicUrl);
@@ -70,7 +70,7 @@ export const useLogoUpload = (currentLogoUrl?: string, onLogoUpdate?: (logoUrl: 
 
       toast({
         title: "Logo uploaded",
-        description: "Your business logo has been updated successfully.",
+        description: "Your brand logo has been updated successfully.",
       });
     } catch (error) {
       console.error('Error uploading logo:', error);
@@ -97,7 +97,7 @@ export const useLogoUpload = (currentLogoUrl?: string, onLogoUpdate?: (logoUrl: 
 
       toast({
         title: "Logo removed",
-        description: "Your business logo has been removed.",
+        description: "Your brand logo has been removed.",
       });
     } catch (error) {
       console.error('Error removing logo:', error);

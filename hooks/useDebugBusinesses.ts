@@ -3,31 +3,31 @@ import { useQuery } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/contexts/AuthContext';
 
-export const useDebugBusinesses = () => {
+export const useDebugBrandes = () => {
   const { user } = useAuth();
 
   return useQuery({
-    queryKey: ['debug-all-businesses', user?.id],
+    queryKey: ['debug-all-brandes', user?.id],
     queryFn: async () => {
       if (!user) return [];
 
-      console.log('🐛 [DEBUG] Fetching ALL business locations for debugging...');
+      console.log('🐛 [DEBUG] Fetching ALL brand locations for debugging...');
       
       const { data, error } = await supabase
-        .from('business_locations')
+        .from('brand_locations')
         .select('*')
         .order('created_at', { ascending: false });
 
       if (error) {
-        console.error('❌ [DEBUG] Error fetching all businesses:', error);
+        console.error('❌ [DEBUG] Error fetching all brandes:', error);
         throw error;
       }
       
-      console.log('🐛 [DEBUG] All businesses in database:', {
+      console.log('🐛 [DEBUG] All brandes in database:', {
         total: data?.length || 0,
-        userBusinesses: data?.filter(b => b.owner_id === user.id),
-        approvedBusinesses: data?.filter(b => b.status === 'approved'),
-        businessesWithCoords: data?.filter(b => b.latitude && b.longitude),
+        userBrandes: data?.filter(b => b.owner_id === user.id),
+        approvedBrandes: data?.filter(b => b.status === 'approved'),
+        brandesWithCoords: data?.filter(b => b.latitude && b.longitude),
         allData: data
       });
       

@@ -12,11 +12,11 @@ import { geocodeAddress } from '@/utils/geocodingUtils';
 import { Plus } from 'lucide-react';
 import AddressAutocomplete from '@/components/forms/AddressAutocomplete';
 
-const AddBusinessDialog = () => {
+const AddBrandDialog = () => {
   const { toast } = useToast();
   const queryClient = useQueryClient();
   const [isAddDialogOpen, setIsAddDialogOpen] = useState(false);
-  const [newBusiness, setNewBusiness] = useState({
+  const [newBrand, setNewBrand] = useState({
     name: '',
     description: '',
     streetNumber: '',
@@ -29,19 +29,19 @@ const AddBusinessDialog = () => {
   });
 
   const handleInputChange = (field: string, value: string) => {
-    setNewBusiness(prev => ({ ...prev, [field]: value }));
+    setNewBrand(prev => ({ ...prev, [field]: value }));
   };
 
   const handleAddressSelect = (place: google.maps.places.PlaceResult) => {
     console.log('Admin - Address selected from autocomplete:', place);
   };
 
-  const addBusinessMutation = useMutation({
-    mutationFn: async (businessData: any) => {
+  const addBrandMutation = useMutation({
+    mutationFn: async (brandData: any) => {
       const { data: { user }, error: userError } = await supabase.auth.getUser();
       if (userError || !user) throw new Error('Admin user not found');
 
-      const fullAddress = `${businessData.streetNumber} ${businessData.streetName}, ${businessData.city}, ${businessData.postalCode}`.trim();
+      const fullAddress = `${brandData.streetNumber} ${brandData.streetName}, ${brandData.city}, ${brandData.postalCode}`.trim();
       
       let coordinates = null;
       try {
@@ -51,15 +51,15 @@ const AddBusinessDialog = () => {
       }
 
       const { error } = await supabase
-        .from('business_locations')
+        .from('brand_locations')
         .insert({
           owner_id: user.id,
-          name: businessData.name,
-          description: businessData.description,
+          name: brandData.name,
+          description: brandData.description,
           address: fullAddress,
-          email: businessData.email,
-          phone: businessData.phone,
-          website: businessData.website,
+          email: brandData.email,
+          phone: brandData.phone,
+          website: brandData.website,
           latitude: coordinates?.lat || null,
           longitude: coordinates?.lng || null,
           status: 'approved'
@@ -67,28 +67,28 @@ const AddBusinessDialog = () => {
       if (error) throw error;
     },
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ['admin-businesses'] });
-      queryClient.invalidateQueries({ queryKey: ['approved-businesses'] });
+      queryClient.invalidateQueries({ queryKey: ['admin-brandes'] });
+      queryClient.invalidateQueries({ queryKey: ['approved-brandes'] });
       setIsAddDialogOpen(false);
-      setNewBusiness({
+      setNewBrand({
         name: '', description: '', streetNumber: '', streetName: '', city: '', postalCode: '', email: '', phone: '', website: ''
       });
       toast({
         title: "Success",
-        description: "Business location added successfully with automatic coordinates",
+        description: "Brand location added successfully with automatic coordinates",
       });
     },
     onError: (error) => {
       toast({
         title: "Error",
-        description: `Failed to add business location: ${error.message}`,
+        description: `Failed to add brand location: ${error.message}`,
         variant: "destructive",
       });
     },
   });
 
-  const handleAddBusiness = () => {
-    if (!newBusiness.name || !newBusiness.streetNumber || !newBusiness.streetName || !newBusiness.city || !newBusiness.postalCode) {
+  const handleAddBrand = () => {
+    if (!newBrand.name || !newBrand.streetNumber || !newBrand.streetName || !newBrand.city || !newBrand.postalCode) {
       toast({
         title: "Validation Error",
         description: "Name and complete address (street number, street name, city, postal code) are required fields",
@@ -96,7 +96,7 @@ const AddBusinessDialog = () => {
       });
       return;
     }
-    addBusinessMutation.mutate(newBusiness);
+    addBrandMutation.mutate(newBrand);
   };
 
   return (
@@ -104,42 +104,42 @@ const AddBusinessDialog = () => {
       <DialogTrigger asChild>
         <Button className="bg-green-600 hover:bg-green-700">
           <Plus className="w-4 h-4 mr-2" />
-          Add Business
+          Add Brand
         </Button>
       </DialogTrigger>
       <DialogContent className="bg-gray-800 border-gray-700 text-white max-w-3xl max-h-[90vh] overflow-y-auto">
         <DialogHeader>
-          <DialogTitle className="text-white">Add New Business Location</DialogTitle>
+          <DialogTitle className="text-white">Add New Brand Location</DialogTitle>
         </DialogHeader>
         <div className="space-y-6 mt-4">
           <div className="grid grid-cols-2 gap-4">
             <div className="space-y-2">
-              <Label className="text-gray-300">Business Name *</Label>
+              <Label className="text-gray-300">Brand Name *</Label>
               <Input
-                value={newBusiness.name}
+                value={newBrand.name}
                 onChange={(e) => handleInputChange('name', e.target.value)}
                 className="bg-gray-700 border-gray-600 text-white"
-                placeholder="Enter business name"
+                placeholder="Enter brand name"
               />
             </div>
             <div className="space-y-2">
               <Label className="text-gray-300">Email</Label>
               <Input
-                value={newBusiness.email}
+                value={newBrand.email}
                 onChange={(e) => handleInputChange('email', e.target.value)}
                 className="bg-gray-700 border-gray-600 text-white"
-                placeholder="business@example.com"
+                placeholder="brand@example.com"
               />
             </div>
           </div>
 
           <div className="space-y-4">
-            <h4 className="text-lg font-semibold text-gray-300">Business Address</h4>
+            <h4 className="text-lg font-semibold text-gray-300">Brand Address</h4>
             
             {/* Address Autocomplete for Admin */}
             <div className="bg-gray-700/50 rounded-lg p-4">
               <AddressAutocomplete 
-                locationData={newBusiness}
+                locationData={newBrand}
                 onInputChange={handleInputChange}
                 onAddressSelect={handleAddressSelect}
               />
@@ -152,7 +152,7 @@ const AddBusinessDialog = () => {
                 <div className="space-y-2">
                   <Label className="text-gray-300">Street Number *</Label>
                   <Input
-                    value={newBusiness.streetNumber}
+                    value={newBrand.streetNumber}
                     onChange={(e) => handleInputChange('streetNumber', e.target.value)}
                     className="bg-gray-700 border-gray-600 text-white"
                     placeholder="123"
@@ -161,7 +161,7 @@ const AddBusinessDialog = () => {
                 <div className="col-span-2 space-y-2">
                   <Label className="text-gray-300">Street Name *</Label>
                   <Input
-                    value={newBusiness.streetName}
+                    value={newBrand.streetName}
                     onChange={(e) => handleInputChange('streetName', e.target.value)}
                     className="bg-gray-700 border-gray-600 text-white"
                     placeholder="Main Street"
@@ -172,7 +172,7 @@ const AddBusinessDialog = () => {
                 <div className="space-y-2">
                   <Label className="text-gray-300">City *</Label>
                   <Input
-                    value={newBusiness.city}
+                    value={newBrand.city}
                     onChange={(e) => handleInputChange('city', e.target.value)}
                     className="bg-gray-700 border-gray-600 text-white"
                     placeholder="Enter city"
@@ -181,7 +181,7 @@ const AddBusinessDialog = () => {
                 <div className="space-y-2">
                   <Label className="text-gray-300">Postal Code *</Label>
                   <Input
-                    value={newBusiness.postalCode}
+                    value={newBrand.postalCode}
                     onChange={(e) => handleInputChange('postalCode', e.target.value.toUpperCase())}
                     className="bg-gray-700 border-gray-600 text-white"
                     placeholder="A1A 1A1"
@@ -196,7 +196,7 @@ const AddBusinessDialog = () => {
             <div className="space-y-2">
               <Label className="text-gray-300">Phone</Label>
               <Input
-                value={newBusiness.phone}
+                value={newBrand.phone}
                 onChange={(e) => handleInputChange('phone', e.target.value)}
                 className="bg-gray-700 border-gray-600 text-white"
                 placeholder="Phone number"
@@ -205,7 +205,7 @@ const AddBusinessDialog = () => {
             <div className="space-y-2">
               <Label className="text-gray-300">Website</Label>
               <Input
-                value={newBusiness.website}
+                value={newBrand.website}
                 onChange={(e) => handleInputChange('website', e.target.value)}
                 className="bg-gray-700 border-gray-600 text-white"
                 placeholder="Website URL"
@@ -216,10 +216,10 @@ const AddBusinessDialog = () => {
           <div className="space-y-2">
             <Label className="text-gray-300">Description</Label>
             <Textarea
-              value={newBusiness.description}
+              value={newBrand.description}
               onChange={(e) => handleInputChange('description', e.target.value)}
               className="bg-gray-700 border-gray-600 text-white"
-              placeholder="Business description"
+              placeholder="Brand description"
             />
           </div>
         </div>
@@ -228,8 +228,8 @@ const AddBusinessDialog = () => {
           <Button variant="outline" onClick={() => setIsAddDialogOpen(false)} className="border-gray-600 text-gray-300">
             Cancel
           </Button>
-          <Button onClick={handleAddBusiness} className="bg-green-600 hover:bg-green-700" disabled={addBusinessMutation.isPending}>
-            {addBusinessMutation.isPending ? 'Adding...' : 'Add Business'}
+          <Button onClick={handleAddBrand} className="bg-green-600 hover:bg-green-700" disabled={addBrandMutation.isPending}>
+            {addBrandMutation.isPending ? 'Adding...' : 'Add Brand'}
           </Button>
         </div>
       </DialogContent>
@@ -237,4 +237,4 @@ const AddBusinessDialog = () => {
   );
 };
 
-export default AddBusinessDialog;
+export default AddBrandDialog;

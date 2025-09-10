@@ -46,7 +46,7 @@ const CertificateShareDialog: React.FC<CertificateShareDialogProps> = ({
                 {certification.certifications?.name}
               </h3>
               <p className="text-sm text-gray-600 mb-4">
-                {certification.business_locations?.name || 'Your Business'}
+                {certification.brand_locations?.name || 'Your Brand'}
               </p>
               <p className="text-xs text-gray-500">
                 Share this achievement and inspire others to join the sustainability movement!

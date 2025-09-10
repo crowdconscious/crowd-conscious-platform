@@ -9,15 +9,15 @@ export interface ValidationResult {
   sanitizedData?: any;
 }
 
-export const validateBusinessData = (data: any): ValidationResult => {
+export const validateBrandData = (data: any): ValidationResult => {
   const errors: string[] = [];
   const sanitizedData: any = {};
 
-  // Validate and sanitize business name
+  // Validate and sanitize brand name
   if (!data.name || data.name.trim().length === 0) {
-    errors.push('Business name is required');
-  } else if (data.name.length > securityConfig.validation.maxBusinessNameLength) {
-    errors.push(`Business name must be less than ${securityConfig.validation.maxBusinessNameLength} characters`);
+    errors.push('Brand name is required');
+  } else if (data.name.length > securityConfig.validation.maxBrandNameLength) {
+    errors.push(`Brand name must be less than ${securityConfig.validation.maxBrandNameLength} characters`);
   } else {
     sanitizedData.name = sanitizeText(data.name);
   }

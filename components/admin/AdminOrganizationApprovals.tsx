@@ -29,15 +29,15 @@ const AdminOrganizationApprovals: React.FC = () => {
     queryKey: ['admin-pending-locations'],
     queryFn: async () => {
       const { data, error } = await supabase
-        .from('business_locations')
+        .from('brand_locations')
         .select(`
           *,
           profiles:owner_id (
             full_name,
             email,
             user_type,
-            business_name,
-            business_description
+            brand_name,
+            brand_description
           )
         `)
         .eq('status', 'pending')
@@ -59,7 +59,7 @@ const AdminOrganizationApprovals: React.FC = () => {
       notes?: string;
     }) => {
       const { error } = await supabase
-        .from('business_locations')
+        .from('brand_locations')
         .update({
           status,
           updated_at: new Date().toISOString(),
@@ -72,7 +72,7 @@ const AdminOrganizationApprovals: React.FC = () => {
     },
     onSuccess: (_, variables) => {
       queryClient.invalidateQueries({ queryKey: ['admin-pending-locations'] });
-      queryClient.invalidateQueries({ queryKey: ['admin-businesses'] });
+      queryClient.invalidateQueries({ queryKey: ['admin-brandes'] });
       toast({
         title: 'Success',
         description: `Organization ${variables.status} successfully.`
@@ -154,19 +154,19 @@ const AdminOrganizationApprovals: React.FC = () => {
               </div>
             </CardHeader>
             <CardContent className="space-y-4">
-              {/* Business Information */}
+              {/* Brand Information */}
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div className="space-y-2">
-                  <h4 className="font-medium text-gray-900">Business Details</h4>
+                  <h4 className="font-medium text-gray-900">Brand Details</h4>
                   <div className="space-y-1 text-sm">
-                    {location.profiles?.business_name && (
-                      <p><strong>Business Name:</strong> {location.profiles.business_name}</p>
+                    {location.profiles?.brand_name && (
+                      <p><strong>Brand Name:</strong> {location.profiles.brand_name}</p>
                     )}
                     {location.description && (
                       <p><strong>Description:</strong> {location.description}</p>
                     )}
-                    {location.profiles?.business_description && (
-                      <p><strong>Profile Description:</strong> {location.profiles.business_description}</p>
+                    {location.profiles?.brand_description && (
+                      <p><strong>Profile Description:</strong> {location.profiles.brand_description}</p>
                     )}
                   </div>
                 </div>

@@ -12,10 +12,10 @@ const LandingMapSection = () => {
       <div className="max-w-7xl mx-auto">
         <div className={`text-center ${isMobile ? 'mb-8' : 'mb-16'}`}>
           <h2 className={`font-light text-foreground tracking-wide ${isMobile ? 'text-3xl mb-4' : 'text-5xl mb-6'}`}>
-            Discover Conscious Businesses Near You
+            Discover Conscious Brandes Near You
           </h2>
           <p className={`text-muted-foreground max-w-3xl mx-auto font-light ${isMobile ? 'text-lg mb-6' : 'text-xl mb-8'}`}>
-            Explore our interactive map to find ethical, sustainable, and conscious businesses in your area. 
+            Explore our interactive map to find ethical, sustainable, and conscious brandes in your area. 
             Each location has been verified and rated by our community.
           </p>
           <div className={`flex justify-center items-center ${isMobile ? 'flex-col gap-3 mb-8' : 'flex-col sm:flex-row gap-4 mb-12'}`}>
@@ -26,7 +26,7 @@ const LandingMapSection = () => {
             </Link>
             {!isMobile && (
               <p className="text-muted-foreground text-sm">
-                Create an account to rate businesses, join the community, and more
+                Create an account to rate brandes, join the community, and more
               </p>
             )}
           </div>
@@ -40,7 +40,7 @@ const LandingMapSection = () => {
         
         {isMobile && (
           <p className="text-muted-foreground text-sm text-center mt-4">
-            Create an account to rate businesses, join the community, and more
+            Create an account to rate brandes, join the community, and more
           </p>
         )}
       </div>

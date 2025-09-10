@@ -50,7 +50,7 @@ export default async function AdminBrandsPage() {
     created_at: brand.created_at,
     verification_status: 'pending', // Would be from brand verification table
     verification_documents: [
-      'Business Registration Certificate',
+      'Brand Registration Certificate',
       'Tax ID Documentation',
       'Company Profile'
     ],

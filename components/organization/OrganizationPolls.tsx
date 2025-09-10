@@ -8,17 +8,17 @@ import PollCard from '../PollCard';
 import CreateOrganizationPoll from './CreateOrganizationPoll';
 
 interface OrganizationPollsProps {
-  businessId: string;
-  businessName: string;
+  brandId: string;
+  brandName: string;
   canCreatePolls: boolean;
 }
 
 const OrganizationPolls: React.FC<OrganizationPollsProps> = ({ 
-  businessId, 
-  businessName, 
+  brandId, 
+  brandName, 
   canCreatePolls 
 }) => {
-  const { organizationPolls, isLoading } = usePolls(businessId);
+  const { organizationPolls, isLoading } = usePolls(brandId);
   const [showCreatePoll, setShowCreatePoll] = useState(false);
 
   return (
@@ -27,7 +27,7 @@ const OrganizationPolls: React.FC<OrganizationPollsProps> = ({
         <div className="flex items-center justify-between">
           <CardTitle className="text-white flex items-center">
             <Building className="w-5 h-5 mr-2 text-teal-400" />
-            {businessName} Internal Polls
+            {brandName} Internal Polls
           </CardTitle>
           {canCreatePolls && !showCreatePoll && (
             <Button 
@@ -45,7 +45,7 @@ const OrganizationPolls: React.FC<OrganizationPollsProps> = ({
         {showCreatePoll && (
           <div className="mb-6">
             <CreateOrganizationPoll 
-              businessId={businessId}
+              brandId={brandId}
               onClose={() => setShowCreatePoll(false)} 
             />
           </div>

@@ -11,11 +11,11 @@ interface UserProfile {
   user_type?: string;
   created_at: string;
   user_roles?: Array<{ role: string }>;
-  business_members?: {
+  brand_members?: {
     id: string;
     role: 'owner' | 'admin' | 'member';
     status: 'pending' | 'accepted' | 'declined';
-    business_locations: {
+    brand_locations: {
       id: string;
       name: string;
     } | null;
@@ -42,8 +42,8 @@ const UserCard: React.FC<UserCardProps> = ({
   isDeleteUserLoading,
 }) => {
   const currentRole = user.user_roles?.[0]?.role;
-  const acceptedMemberships = user.business_members?.filter(
-    (member) => member.status === 'accepted' && member.business_locations
+  const acceptedMemberships = user.brand_members?.filter(
+    (member) => member.status === 'accepted' && member.brand_locations
   );
 
   return (
@@ -102,7 +102,7 @@ const UserCard: React.FC<UserCardProps> = ({
                   variant="secondary" 
                   className="bg-gray-700 text-gray-300 capitalize text-xs sm:text-sm px-2 py-1"
                 >
-                  {membership.business_locations?.name} ({membership.role})
+                  {membership.brand_locations?.name} ({membership.role})
                 </Badge>
               ))}
             </div>

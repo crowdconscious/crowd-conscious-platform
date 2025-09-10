@@ -52,7 +52,7 @@ const NewProfile = () => {
         setUserProfile(profile);
         setFullName(profile.full_name || '');
         setUsername(profile.full_name || '');
-        setBio(profile.business_description || '');
+        setBio(profile.brand_description || '');
         setEmail(profile.email || user.email || '');
 
         // If it's a brand, fetch brand data too
@@ -95,7 +95,7 @@ const NewProfile = () => {
         .from('profiles')
         .update({
           full_name: fullName,
-          business_description: bio,
+          brand_description: bio,
           email,
         })
         .eq('id', user.id);
@@ -304,7 +304,7 @@ const NewProfile = () => {
                           id="address"
                           value={address}
                           onChange={(e) => setAddress(e.target.value)}
-                          placeholder="Your business address"
+                          placeholder="Your brand address"
                           className="pl-10 bg-gray-800/50 border-gray-700 text-white placeholder-gray-400 focus:border-teal-400"
                         />
                       </div>

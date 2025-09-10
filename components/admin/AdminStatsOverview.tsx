@@ -19,7 +19,7 @@ import { getAdminStats, AdminStats } from '@/lib/supabase/admin-api';
 interface StatsData extends AdminStats {
   activeUsers: number;
   completedActions: number;
-  businessGrowth: number;
+  brandGrowth: number;
   revenueGrowth: number;
   certificationGrowth: number;
 }
@@ -27,7 +27,7 @@ interface StatsData extends AdminStats {
 const AdminStatsOverview = () => {
   const [stats, setStats] = useState<StatsData>({
     total_users: 0,
-    total_businesses: 0,
+    total_brandes: 0,
     total_communities: 0,
     pending_approvals: 0,
     flagged_content: 0,
@@ -35,7 +35,7 @@ const AdminStatsOverview = () => {
     user_growth: 0,
     activeUsers: 0,
     completedActions: 0,
-    businessGrowth: 0,
+    brandGrowth: 0,
     revenueGrowth: 0,
     certificationGrowth: 0
   });
@@ -50,7 +50,7 @@ const AdminStatsOverview = () => {
           // Calculate derived metrics
           activeUsers: Math.floor(adminStats.total_users * 0.65),
           completedActions: Math.floor(Math.random() * 200) + 100,
-          businessGrowth: Math.random() * 15 + 5,
+          brandGrowth: Math.random() * 15 + 5,
           revenueGrowth: Math.random() * 20 + 10,
           certificationGrowth: Math.random() * 25 + 15
         });
@@ -59,7 +59,7 @@ const AdminStatsOverview = () => {
         // Fallback to demo data if database is not available
         setStats({
           total_users: 2847,
-          total_businesses: 456,
+          total_brandes: 456,
           total_communities: 89,
           pending_approvals: 23,
           flagged_content: 7,
@@ -67,7 +67,7 @@ const AdminStatsOverview = () => {
           user_growth: 12.5,
           activeUsers: 1892,
           completedActions: 156,
-          businessGrowth: 8.3,
+          brandGrowth: 8.3,
           revenueGrowth: 15.2,
           certificationGrowth: 22.1
         });
@@ -89,11 +89,11 @@ const AdminStatsOverview = () => {
       color: 'text-blue-600'
     },
     {
-      title: 'Businesses',
-      value: stats.total_businesses.toLocaleString(),
+      title: 'Brandes',
+      value: stats.total_brandes.toLocaleString(),
       icon: Building,
-      description: 'Registered businesses',
-      growth: stats.businessGrowth,
+      description: 'Registered brandes',
+      growth: stats.brandGrowth,
       color: 'text-green-600'
     },
     {

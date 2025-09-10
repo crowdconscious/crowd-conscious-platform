@@ -2,37 +2,37 @@
 import React from 'react';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { MapPin, Building } from 'lucide-react';
-import { BusinessLocation } from '@/types/business';
+import { BrandLocation } from '@/types/brand';
 
-interface BusinessFiltersProps {
-  businesses: BusinessLocation[];
+interface BrandFiltersProps {
+  brandes: BrandLocation[];
   selectedCity: string;
-  selectedBusiness: string;
+  selectedBrand: string;
   onCityChange: (city: string) => void;
-  onBusinessChange: (businessId: string) => void;
+  onBrandChange: (brandId: string) => void;
 }
 
-const BusinessFilters: React.FC<BusinessFiltersProps> = ({
-  businesses,
+const BrandFilters: React.FC<BrandFiltersProps> = ({
+  brandes,
   selectedCity,
-  selectedBusiness,
+  selectedBrand,
   onCityChange,
-  onBusinessChange
+  onBrandChange
 }) => {
-  // Extract unique cities from business addresses with business counts
+  // Extract unique cities from brand addresses with brand counts
   const citiesWithCounts = React.useMemo(() => {
-    console.log('Extracting cities from businesses:', businesses.map(b => ({ name: b.name, address: b.address })));
+    console.log('Extracting cities from brandes:', brandes.map(b => ({ name: b.name, address: b.address })));
     
     const cityMap = new Map<string, number>();
     
-    businesses.forEach(business => {
-      if (business.address) {
+    brandes.forEach(brand => {
+      if (brand.address) {
         // More flexible city extraction - try multiple approaches
         let city = '';
         
         // Split by comma and look for city patterns
-        const addressParts = business.address.split(',').map(part => part.trim());
-        console.log('Address parts for', business.name, ':', addressParts);
+        const addressParts = brand.address.split(',').map(part => part.trim());
+        console.log('Address parts for', brand.name, ':', addressParts);
         
         if (addressParts.length >= 2) {
           // Try the second to last part (common format: street, city, state/country)
@@ -58,10 +58,10 @@ const BusinessFilters: React.FC<BusinessFiltersProps> = ({
                    .trim();
         
         if (city && city.length > 0) {
-          console.log('Extracted city for', business.name, ':', city);
+          console.log('Extracted city for', brand.name, ':', city);
           cityMap.set(city, (cityMap.get(city) || 0) + 1);
         } else {
-          console.log('Could not extract city for', business.name, 'from address:', business.address);
+          console.log('Could not extract city for', brand.name, 'from address:', brand.address);
         }
       }
     });
@@ -72,16 +72,16 @@ const BusinessFilters: React.FC<BusinessFiltersProps> = ({
     
     console.log('Final cities with counts:', result);
     return result;
-  }, [businesses]);
+  }, [brandes]);
 
-  // Filter businesses by selected city - use more flexible matching
-  const filteredBusinesses = React.useMemo(() => {
-    if (!selectedCity || selectedCity === 'all') return businesses;
+  // Filter brandes by selected city - use more flexible matching
+  const filteredBrandes = React.useMemo(() => {
+    if (!selectedCity || selectedCity === 'all') return brandes;
     
-    const filtered = businesses.filter(business => {
-      if (!business.address) return false;
+    const filtered = brandes.filter(brand => {
+      if (!brand.address) return false;
       
-      const address = business.address.toLowerCase();
+      const address = brand.address.toLowerCase();
       const searchCity = selectedCity.toLowerCase();
       
       // Try multiple matching strategies
@@ -91,16 +91,16 @@ const BusinessFilters: React.FC<BusinessFiltersProps> = ({
              (searchCity === 'cdmx' && address.includes('mexico city'));
     });
     
-    console.log('Filtered businesses for city', selectedCity, ':', filtered.map(b => b.name));
+    console.log('Filtered brandes for city', selectedCity, ':', filtered.map(b => b.name));
     return filtered;
-  }, [businesses, selectedCity]);
+  }, [brandes, selectedCity]);
 
   const handleCityChange = (value: string) => {
     onCityChange(value === 'all' ? '' : value);
   };
 
-  const handleBusinessChange = (value: string) => {
-    onBusinessChange(value === 'all' ? '' : value);
+  const handleBrandChange = (value: string) => {
+    onBrandChange(value === 'all' ? '' : value);
   };
 
   return (
@@ -121,11 +121,11 @@ const BusinessFilters: React.FC<BusinessFiltersProps> = ({
             </SelectTrigger>
             <SelectContent className="bg-white border border-gray-200 shadow-lg z-50">
               <SelectItem value="all" className="text-black">
-                All Cities ({businesses.length} businesses)
+                All Cities ({brandes.length} brandes)
               </SelectItem>
               {citiesWithCounts.map(({ city, count }) => (
                 <SelectItem key={city} value={city} className="text-black">
-                  {city} ({count} business{count !== 1 ? 'es' : ''})
+                  {city} ({count} brand{count !== 1 ? 'es' : ''})
                 </SelectItem>
               ))}
             </SelectContent>
@@ -135,21 +135,21 @@ const BusinessFilters: React.FC<BusinessFiltersProps> = ({
         {selectedCity && (
           <div>
             <label className="block text-sm font-medium text-gray-700 mb-2">
-              Select Business ({filteredBusinesses.length} available)
+              Select Brand ({filteredBrandes.length} available)
             </label>
-            <Select value={selectedBusiness || 'all'} onValueChange={handleBusinessChange}>
+            <Select value={selectedBrand || 'all'} onValueChange={handleBrandChange}>
               <SelectTrigger className="w-full text-black">
-                <SelectValue placeholder="Choose a business..." />
+                <SelectValue placeholder="Choose a brand..." />
               </SelectTrigger>
               <SelectContent className="bg-white border border-gray-200 shadow-lg z-50">
                 <SelectItem value="all" className="text-black">
-                  All Businesses ({filteredBusinesses.length})
+                  All Brandes ({filteredBrandes.length})
                 </SelectItem>
-                {filteredBusinesses.map(business => (
-                  <SelectItem key={business.id} value={business.id} className="text-black">
+                {filteredBrandes.map(brand => (
+                  <SelectItem key={brand.id} value={brand.id} className="text-black">
                     <div className="flex items-center space-x-2">
                       <Building className="w-3 h-3" />
-                      <span>{business.name}</span>
+                      <span>{brand.name}</span>
                     </div>
                   </SelectItem>
                 ))}
@@ -160,14 +160,14 @@ const BusinessFilters: React.FC<BusinessFiltersProps> = ({
 
         {citiesWithCounts.length === 0 && (
           <div className="text-center p-4 bg-gray-50 dark:bg-gray-800 rounded-lg">
-            <p className="text-sm text-gray-500">No registered businesses found</p>
+            <p className="text-sm text-gray-500">No registered brandes found</p>
           </div>
         )}
 
-        {selectedCity && filteredBusinesses.length === 0 && (
+        {selectedCity && filteredBrandes.length === 0 && (
           <div className="text-center p-4 bg-orange-50 rounded-lg">
             <p className="text-sm text-orange-600">
-              No businesses found in {selectedCity}
+              No brandes found in {selectedCity}
             </p>
           </div>
         )}
@@ -176,4 +176,4 @@ const BusinessFilters: React.FC<BusinessFiltersProps> = ({
   );
 };
 
-export default BusinessFilters;
+export default BrandFilters;

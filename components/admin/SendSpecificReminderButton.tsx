@@ -12,7 +12,7 @@ import {
   DialogDescription,
 } from "@/components/ui/dialog";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { useBusinesses } from '@/hooks/useBusinesses';
+import { useBrandes } from '@/hooks/useBrandes';
 import { useCertificationReminder } from '@/hooks/useCertificationReminder';
 import { useToast } from '@/hooks/use-toast';
 import { useQuery } from '@tanstack/react-query';
@@ -21,9 +21,9 @@ import { Certification } from '@/types/certification';
 
 const SendSpecificReminderButton = () => {
   const [isOpen, setIsOpen] = useState(false);
-  const [selectedBusinessId, setSelectedBusinessId] = useState<string | null>(null);
+  const [selectedBrandId, setSelectedBrandId] = useState<string | null>(null);
   const [selectedCertificationId, setSelectedCertificationId] = useState<string | null>(null);
-  const { data: businesses, isLoading: isLoadingBusinesses } = useBusinesses();
+  const { data: brandes, isLoading: isLoadingBrandes } = useBrandes();
   
   const { data: certifications, isLoading: isLoadingCertifications } = useQuery({
     queryKey: ['admin-certifications'],
@@ -38,17 +38,17 @@ const SendSpecificReminderButton = () => {
   const { toast } = useToast();
 
   const handleSendReminder = async () => {
-    if (!selectedBusinessId) {
-        toast({ title: "Error", description: "Please select a business.", variant: "destructive" });
+    if (!selectedBrandId) {
+        toast({ title: "Error", description: "Please select a brand.", variant: "destructive" });
         return;
     }
     if (!selectedCertificationId) {
         toast({ title: "Error", description: "Please select a certification.", variant: "destructive" });
         return;
     }
-    await sendReminders(selectedBusinessId, selectedCertificationId);
+    await sendReminders(selectedBrandId, selectedCertificationId);
     setIsOpen(false);
-    setSelectedBusinessId(null);
+    setSelectedBrandId(null);
     setSelectedCertificationId(null);
   };
 
@@ -56,7 +56,7 @@ const SendSpecificReminderButton = () => {
     <Dialog open={isOpen} onOpenChange={(open) => {
       setIsOpen(open);
       if (!open) {
-        setSelectedBusinessId(null);
+        setSelectedBrandId(null);
         setSelectedCertificationId(null);
       }
     }}>
@@ -68,30 +68,30 @@ const SendSpecificReminderButton = () => {
       </DialogTrigger>
       <DialogContent className="sm:max-w-[425px] bg-gray-800 border-gray-700 text-white">
         <DialogHeader>
-          <DialogTitle className="text-white">Send Reminder to a Business</DialogTitle>
+          <DialogTitle className="text-white">Send Reminder to a Brand</DialogTitle>
           <DialogDescription className="text-gray-400">
-            Select a business and a certification to send a challenge reminder email.
+            Select a brand and a certification to send a challenge reminder email.
           </DialogDescription>
         </DialogHeader>
         <div className="py-4 space-y-4">
-          <Select onValueChange={setSelectedBusinessId} value={selectedBusinessId || ''}>
+          <Select onValueChange={setSelectedBrandId} value={selectedBrandId || ''}>
             <SelectTrigger className="w-full bg-gray-700 border-gray-600 text-white">
-              <SelectValue placeholder="Select a business" />
+              <SelectValue placeholder="Select a brand" />
             </SelectTrigger>
             <SelectContent className="bg-gray-800 border-gray-700 text-white">
-              {isLoadingBusinesses ? (
-                <SelectItem value="loading" disabled>Loading businesses...</SelectItem>
+              {isLoadingBrandes ? (
+                <SelectItem value="loading" disabled>Loading brandes...</SelectItem>
               ) : (
-                businesses?.map((business) => (
-                  <SelectItem key={business.id} value={business.id} className="hover:bg-gray-700 focus:bg-gray-700">
-                    {business.name}
+                brandes?.map((brand) => (
+                  <SelectItem key={brand.id} value={brand.id} className="hover:bg-gray-700 focus:bg-gray-700">
+                    {brand.name}
                   </SelectItem>
                 ))
               )}
             </SelectContent>
           </Select>
-          <Select onValueChange={setSelectedCertificationId} value={selectedCertificationId || ''} disabled={!selectedBusinessId || isLoadingCertifications}>
-            <SelectTrigger className="w-full bg-gray-700 border-gray-600 text-white" disabled={!selectedBusinessId || isLoadingCertifications}>
+          <Select onValueChange={setSelectedCertificationId} value={selectedCertificationId || ''} disabled={!selectedBrandId || isLoadingCertifications}>
+            <SelectTrigger className="w-full bg-gray-700 border-gray-600 text-white" disabled={!selectedBrandId || isLoadingCertifications}>
               <SelectValue placeholder="Select a certification" />
             </SelectTrigger>
             <SelectContent className="bg-gray-800 border-gray-700 text-white">
@@ -110,7 +110,7 @@ const SendSpecificReminderButton = () => {
         <DialogFooter>
           <Button
             onClick={handleSendReminder}
-            disabled={isSending || !selectedBusinessId || !selectedCertificationId}
+            disabled={isSending || !selectedBrandId || !selectedCertificationId}
             className="bg-blue-600 hover:bg-blue-700 text-white"
           >
             {isSending ? (

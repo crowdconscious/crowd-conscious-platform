@@ -18,7 +18,7 @@ const AdminEvents = () => {
       } = await supabase.from('community_events').select(`
           *,
           profiles(full_name, email),
-          business_locations(name)
+          brand_locations(name)
         `).order('event_date', {
         ascending: false
       });
@@ -90,8 +90,8 @@ const AdminEvents = () => {
                 <TableCell className="text-gray-200">
                   <div>
                     <div>{event.location || 'TBD'}</div>
-                    {event.business_locations?.name && (
-                      <div className="text-sm text-gray-300">at {event.business_locations.name}</div>
+                    {event.brand_locations?.name && (
+                      <div className="text-sm text-gray-300">at {event.brand_locations.name}</div>
                     )}
                   </div>
                 </TableCell>

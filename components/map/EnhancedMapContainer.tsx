@@ -8,11 +8,11 @@ interface EnhancedMapContainerProps {
   mapContainer: React.RefObject<HTMLDivElement>;
   isMapLoading: boolean;
   mapError: string | null;
-  isBusinessesLoading: boolean;
+  isBrandesLoading: boolean;
   markersCount: number;
-  filteredBusinessesCount: number;
+  filteredBrandesCount: number;
   map: google.maps.Map | null;
-  filteredBusinesses: any[];
+  filteredBrandes: any[];
   onRetryMapLoad?: () => void;
 }
 
@@ -20,11 +20,11 @@ const EnhancedMapContainer: React.FC<EnhancedMapContainerProps> = ({
   mapContainer,
   isMapLoading,
   mapError,
-  isBusinessesLoading,
+  isBrandesLoading,
   markersCount,
-  filteredBusinessesCount,
+  filteredBrandesCount,
   map,
-  filteredBusinesses,
+  filteredBrandes,
   onRetryMapLoad
 }) => {
   return (
@@ -68,8 +68,8 @@ const EnhancedMapContainer: React.FC<EnhancedMapContainerProps> = ({
         </div>
       )}
       
-      {/* Business loading indicator */}
-      {isBusinessesLoading && !isMapLoading && (
+      {/* Brand loading indicator */}
+      {isBrandesLoading && !isMapLoading && (
         <div className="absolute top-4 left-4 bg-white/95 backdrop-blur-sm rounded-lg p-3 shadow-lg z-20 border border-green-200">
           <div className="flex items-center space-x-2">
             <Loader2 className="w-4 h-4 text-green-500 animate-spin" />
@@ -79,7 +79,7 @@ const EnhancedMapContainer: React.FC<EnhancedMapContainerProps> = ({
       )}
 
       {/* Enhanced status display */}
-      {!isMapLoading && !isBusinessesLoading && map && (
+      {!isMapLoading && !isBrandesLoading && map && (
         <div className="absolute bottom-4 left-4 bg-black/80 text-white rounded-lg p-3 shadow-lg z-20 text-xs">
           <div className="grid grid-cols-2 gap-2">
             <div>
@@ -88,13 +88,13 @@ const EnhancedMapContainer: React.FC<EnhancedMapContainerProps> = ({
             </div>
             <div>
               <div className="text-blue-400 font-medium">Locations</div>
-              <div>{markersCount} of {filteredBusinessesCount} shown</div>
+              <div>{markersCount} of {filteredBrandesCount} shown</div>
             </div>
           </div>
-          {filteredBusinesses.length > 0 && (
+          {filteredBrandes.length > 0 && (
             <div className="mt-2 pt-2 border-t border-gray-600">
               <div className="text-yellow-400 text-xs">
-                Sample: {filteredBusinesses[0].name}
+                Sample: {filteredBrandes[0].name}
               </div>
             </div>
           )}
@@ -102,7 +102,7 @@ const EnhancedMapContainer: React.FC<EnhancedMapContainerProps> = ({
       )}
 
       {/* No locations message */}
-      {!isMapLoading && !isBusinessesLoading && filteredBusinessesCount === 0 && (
+      {!isMapLoading && !isBrandesLoading && filteredBrandesCount === 0 && (
         <div className="absolute inset-0 bg-white/90 flex items-center justify-center z-10">
           <div className="text-center text-gray-500">
             <MapPin className="w-12 h-12 mx-auto mb-2 text-gray-400" />

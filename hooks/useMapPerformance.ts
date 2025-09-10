@@ -12,7 +12,7 @@ interface MapPerformanceMetrics {
 export const useMapPerformance = (
   isMapLoading: boolean,
   markersCount: number,
-  businessesCount: number
+  brandesCount: number
 ) => {
   const [metrics, setMetrics] = useState<MapPerformanceMetrics>({
     loadTime: null,
@@ -96,6 +96,6 @@ export const useMapPerformance = (
     metrics,
     getPerformanceColor,
     getPerformanceMessage,
-    shouldOptimize: metrics.performanceScore === 'poor' && businessesCount > 50
+    shouldOptimize: metrics.performanceScore === 'poor' && brandesCount > 50
   };
 };

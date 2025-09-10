@@ -36,7 +36,7 @@ const AdminSystemSettings = () => {
   const [settings, setSettings] = useState({
     // Platform Settings
     platformName: 'Crowd Conscious',
-    platformDescription: 'Building sustainable communities and conscious businesses',
+    platformDescription: 'Building sustainable communities and conscious brandes',
     maintenanceMode: false,
     registrationOpen: true,
     
@@ -57,7 +57,7 @@ const AdminSystemSettings = () => {
     // Content Moderation
     autoModerationEnabled: true,
     flagThreshold: 3,
-    requireBusinessVerification: true,
+    requireBrandVerification: true,
     
     // API Settings
     rateLimitEnabled: true,
@@ -351,14 +351,14 @@ const AdminSystemSettings = () => {
 
           <div className="flex items-center justify-between">
             <div className="space-y-0.5">
-              <Label>Business Verification Required</Label>
+              <Label>Brand Verification Required</Label>
               <p className="text-sm text-medium-contrast">
-                Require manual verification for business accounts
+                Require manual verification for brand accounts
               </p>
             </div>
             <Switch
-              checked={settings.requireBusinessVerification}
-              onCheckedChange={(checked) => handleSettingChange('requireBusinessVerification', checked)}
+              checked={settings.requireBrandVerification}
+              onCheckedChange={(checked) => handleSettingChange('requireBrandVerification', checked)}
             />
           </div>
         </CardContent>

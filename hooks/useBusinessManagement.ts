@@ -1,17 +1,17 @@
 
 import { useAuth } from '@/contexts/AuthContext';
-import { useBusinessMembers } from './useBusinessMembers';
+import { useBrandMembers } from './useBrandMembers';
 
-export const useBusinessManagement = () => {
+export const useBrandManagement = () => {
   const { user } = useAuth();
-  const { data: businessData, refetch } = useBusinessMembers();
+  const { data: brandData, refetch } = useBrandMembers();
 
-  const businessStatus = {
-    hasProfile: !!businessData?.business,
+  const brandStatus = {
+    hasProfile: !!brandData?.brand,
     isPro: user?.user_metadata?.user_type === 'pro' || false,
-    isOwner: businessData?.membership?.role === 'owner',
-    hasLocation: !!(businessData?.business && 'address' in businessData.business && businessData.business.address),
-    canApplyForCertifications: !!businessData?.business && businessData?.membership?.role !== 'member',
+    isOwner: brandData?.membership?.role === 'owner',
+    hasLocation: !!(brandData?.brand && 'address' in brandData.brand && brandData.brand.address),
+    canApplyForCertifications: !!brandData?.brand && brandData?.membership?.role !== 'member',
   };
 
   const refreshStatus = async () => {
@@ -19,8 +19,8 @@ export const useBusinessManagement = () => {
   };
 
   return {
-    businessStatus,
-    businessData,
+    brandStatus,
+    brandData,
     refreshStatus,
   };
 };
