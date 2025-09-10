@@ -1,0 +1,10 @@
+var R=require("../../../../../chunks/[turbopack]_runtime.js")("server/app/api/actions/[id]/participate/route.js")
+R.c("server/chunks/[root-of-the-server]__117c8d33._.js")
+R.c("server/chunks/node_modules_ae5569c2._.js")
+R.c("server/chunks/node_modules_next_92aaecbe._.js")
+R.c("server/chunks/node_modules_next_70c4563c._.js")
+R.c("server/chunks/[root-of-the-server]__98d6514a._.js")
+R.c("server/chunks/_11b2add7._.js")
+R.m(48556)
+R.m(29302)
+module.exports=R.m(29302).exports

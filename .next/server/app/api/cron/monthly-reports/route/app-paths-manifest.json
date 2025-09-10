@@ -1,0 +1,3 @@
+{
+  "/api/cron/monthly-reports/route": "app/api/cron/monthly-reports/route.js"
+}

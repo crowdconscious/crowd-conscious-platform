@@ -1,0 +1,3 @@
+{
+  "/api/communities/[id]/polls/[pollId]/route": "app/api/communities/[id]/polls/[pollId]/route.js"
+}

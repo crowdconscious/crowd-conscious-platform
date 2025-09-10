@@ -1,0 +1,3 @@
+{
+  "/api/communities/[id]/challenges/route": "app/api/communities/[id]/challenges/route.js"
+}

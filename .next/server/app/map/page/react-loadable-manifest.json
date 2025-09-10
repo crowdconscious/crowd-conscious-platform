@@ -1,0 +1,10 @@
+{
+  "[project]/components/map/CommunityMapClient.tsx [app-client] (ecmascript, next/dynamic entry)": {
+    "id": "[project]/components/map/CommunityMapClient.tsx [app-client] (ecmascript, next/dynamic entry)",
+    "files": [
+      "static/chunks/_945a8cea._.js",
+      "static/chunks/node_modules_30a1ff85._.js",
+      "static/chunks/components_map_CommunityMapClient_tsx_a8f3d81e._.js"
+    ]
+  }
+}

@@ -1,0 +1,3 @@
+{
+  "/api/sponsorships/confirm-payment/route": "app/api/sponsorships/confirm-payment/route.js"
+}

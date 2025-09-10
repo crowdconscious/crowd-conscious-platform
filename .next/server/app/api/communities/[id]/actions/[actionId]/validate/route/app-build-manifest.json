@@ -1,0 +1,12 @@
+{
+  "pages": {
+    "/api/communities/[id]/actions/[actionId]/validate/route": [
+      "static/chunks/be0181a504c3dd6f.js",
+      "static/chunks/5daf9879421e1556.js",
+      "static/chunks/c19da6693934fea1.js",
+      "static/chunks/63d7abdc8f2020d3.js",
+      "static/chunks/8de370c3cbabf345.js",
+      "static/chunks/turbopack-44f4992887feaaf0.js"
+    ]
+  }
+}

@@ -1,0 +1,3 @@
+{
+  "/api/communities/membership-status/route": "app/api/communities/membership-status/route.js"
+}

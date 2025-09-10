@@ -1,0 +1,3 @@
+{
+  "/api/sponsorships/create-payment-intent/route": "app/api/sponsorships/create-payment-intent/route.js"
+}
