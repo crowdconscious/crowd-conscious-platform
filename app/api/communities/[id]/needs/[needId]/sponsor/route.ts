@@ -74,28 +74,43 @@ export async function POST(
     return NextResponse.json({ error: 'Only brand accounts can sponsor community needs' }, { status: 403 });
   }
 
-  // For now, we'll log the sponsorship request and return success
-  // In a real implementation, this would go to a sponsorship management system
-  console.log('Sponsorship request submitted:', {
+  // Store the sponsorship request in the database
+  const { data: requestData, error: requestError } = await supabase
+    .from('sponsorship_requests')
+    .insert({
+      community_id: id,
+      need_id: needId,
+      brand_user_id: user.id,
+      sponsor_name: sponsor_name,
+      sponsor_email: sponsor_email,
+      message: message,
+      proposed_amount: sponsoredAmount,
+      platform_commission: platformCommission,
+      net_amount: netAmount,
+      currency,
+      status: 'pending'
+    })
+    .select('id')
+    .single();
+
+  if (requestError) {
+    console.error('Failed to create sponsorship request:', requestError);
+    return NextResponse.json({ 
+      error: 'Failed to submit sponsorship request. Please try again.' 
+    }, { status: 500 });
+  }
+
+  console.log('Sponsorship request created successfully:', {
+    request_id: requestData.id,
     brand_user_id: user.id,
     brand_name: data.full_name,
     community_id: id,
     need_id: needId,
-    sponsored_amount: sponsoredAmount,
-    platform_commission: platformCommission,
-    net_amount: netAmount,
-    currency,
-    sponsor_name: sponsor_name,
-    sponsor_email: sponsor_email,
-    message: message,
-    timestamp: new Date().toISOString()
+    amount: sponsoredAmount
   });
 
-  // Return success with a generated ID
-  const requestId = `req_${Date.now()}_${Math.random().toString(36).substr(2, 9)}`;
-
   return NextResponse.json({ 
-    id: requestId,
+    id: requestData.id,
     message: 'Sponsorship request submitted successfully! The community will review your proposal.',
     details: {
       sponsored_amount: sponsoredAmount,

@@ -359,6 +359,12 @@ type RouteHandlerConfig<Route extends AppRouteHandlerRoutes = AppRouteHandlerRou
   handler satisfies RouteHandlerConfig<"/api/communities/[id]/sponsors">
 }
 
+// Validate ../../app/api/communities/[id]/sponsorship-requests/route.ts
+{
+  const handler = {} as typeof import("../../app/api/communities/[id]/sponsorship-requests/route.js")
+  handler satisfies RouteHandlerConfig<"/api/communities/[id]/sponsorship-requests">
+}
+
 // Validate ../../app/api/communities/actions/route.ts
 {
   const handler = {} as typeof import("../../app/api/communities/actions/route.js")

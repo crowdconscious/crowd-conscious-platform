@@ -1,6 +1,7 @@
 'use client'
 
 import { useState, useEffect } from 'react'
+import { useSearchParams } from 'next/navigation'
 import CommunityMediaPanel from '@/components/community/CommunityMediaPanel'
 import JoinCommunityButton from '@/components/community/communities/JoinCommunityButton'
 import SponsorsPanel from '@/components/community/SponsorsPanel'
@@ -9,6 +10,7 @@ import CommunityEventsPanel from '@/components/community/CommunityEventsPanel'
 import CommunityChallengesPanel from '@/components/community/CommunityChallengesPanel'
 import CommunityMembersPanel from '@/components/community/CommunityMembersPanel'
 import CommunityNeedsPanel from '@/components/community/CommunityNeedsPanel'
+import SponsorshipRequestsTab from '@/components/community/SponsorshipRequestsTab'
 
 type Community = {
   id: string
@@ -19,9 +21,15 @@ type Community = {
   member_count: number
 }
 
+type UserRole = {
+  role: 'founder' | 'admin' | 'validator' | 'member'
+  voting_power: number
+}
+
 const tabs = [
   { key: 'overview', label: 'Overview' },
   { key: 'needs', label: 'Needs' },
+  { key: 'sponsorship-requests', label: 'Sponsorship Requests' },
   { key: 'media', label: 'Media' },
   { key: 'polls', label: 'Polls' },
   { key: 'events', label: 'Events' },
@@ -31,9 +39,11 @@ const tabs = [
 ]
 
 export default function CommunityTabs({ community }: { community: Community }) {
-  const [active, setActive] = useState<'overview'|'needs'|'media'|'polls'|'events'|'challenges'|'members'|'sponsors'>('overview')
+  const searchParams = useSearchParams()
+  const defaultTab = searchParams.get('tab') as 'overview'|'needs'|'sponsorship-requests'|'media'|'polls'|'events'|'challenges'|'members'|'sponsors' || 'overview'
+  const [active, setActive] = useState<'overview'|'needs'|'sponsorship-requests'|'media'|'polls'|'events'|'challenges'|'members'|'sponsors'>(defaultTab)
   const [isMember, setIsMember] = useState<boolean | null>(null)
-  const [userRole, setUserRole] = useState<{role: string, voting_power: number} | null>(null)
+  const [userRole, setUserRole] = useState<UserRole | null>(null)
 
   useEffect(() => {
     fetch(`/api/communities/membership-status?communityId=${community.id}`)
@@ -44,7 +54,7 @@ export default function CommunityTabs({ community }: { community: Community }) {
       .then((data) => {
         setIsMember(typeof data?.isMember === 'boolean' ? data.isMember : null)
         if (data?.role) {
-          setUserRole({ role: data.role, voting_power: data.voting_power || 1 })
+          setUserRole({ role: data.role as 'founder' | 'admin' | 'validator' | 'member', voting_power: data.voting_power || 1 })
         }
       })
       .catch(() => setIsMember(null))
@@ -98,6 +108,7 @@ export default function CommunityTabs({ community }: { community: Community }) {
           <div className="text-sm text-foreground">Welcome to {community.name}. This is the overview tab.</div>
         )}
         {active === 'needs' && <CommunityNeedsPanel communityId={community.id} isMember={!!isMember} userRole={userRole} />}
+        {active === 'sponsorship-requests' && <SponsorshipRequestsTab communityId={community.id} userRole={userRole?.role} />}
         {active === 'media' && <CommunityMediaPanel communityId={community.id} />}
         {active === 'polls' && <CommunityPollsPanel communityId={community.id} isMember={!!isMember} userRole={userRole} />}
         {active === 'events' && <CommunityEventsPanel communityId={community.id} isMember={!!isMember} />}

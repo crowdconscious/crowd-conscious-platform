@@ -1,9 +1,12 @@
 {
   "/_not-found/page": "app/_not-found/page.js",
   "/actions/page": "app/actions/page.js",
+  "/admin/brands/page": "app/admin/brands/page.js",
   "/admin/communities/page": "app/admin/communities/page.js",
+  "/admin/page": "app/admin/page.js",
   "/api/communities/[id]/needs/[needId]/sponsor/route": "app/api/communities/[id]/needs/[needId]/sponsor/route.js",
   "/api/communities/[id]/needs/route": "app/api/communities/[id]/needs/route.js",
+  "/api/communities/[id]/sponsors/route": "app/api/communities/[id]/sponsors/route.js",
   "/api/communities/map/route": "app/api/communities/map/route.js",
   "/api/communities/membership-status/route": "app/api/communities/membership-status/route.js",
   "/auth/login/page": "app/auth/login/page.js",

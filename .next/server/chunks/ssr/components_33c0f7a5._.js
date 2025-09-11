@@ -5241,6 +5241,10 @@ const tabs = [
         label: 'Needs'
     },
     {
+        key: 'sponsorship-requests',
+        label: 'Sponsorship Requests'
+    },
+    {
         key: 'media',
         label: 'Media'
     },
@@ -5302,7 +5306,7 @@ function CommunityTabs({ community }) {
                                     children: community.name
                                 }, void 0, false, {
                                     fileName: "[project]/components/community/CommunityTabs.tsx",
-                                    lineNumber: 59,
+                                    lineNumber: 61,
                                     columnNumber: 13
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -5310,7 +5314,7 @@ function CommunityTabs({ community }) {
                                     children: community.description
                                 }, void 0, false, {
                                     fileName: "[project]/components/community/CommunityTabs.tsx",
-                                    lineNumber: 60,
+                                    lineNumber: 62,
                                     columnNumber: 13
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -5320,18 +5324,18 @@ function CommunityTabs({ community }) {
                                             children: cv
                                         }, cv, false, {
                                             fileName: "[project]/components/community/CommunityTabs.tsx",
-                                            lineNumber: 63,
+                                            lineNumber: 65,
                                             columnNumber: 17
                                         }, this))
                                 }, void 0, false, {
                                     fileName: "[project]/components/community/CommunityTabs.tsx",
-                                    lineNumber: 61,
+                                    lineNumber: 63,
                                     columnNumber: 13
                                 }, this)
                             ]
                         }, void 0, true, {
                             fileName: "[project]/components/community/CommunityTabs.tsx",
-                            lineNumber: 58,
+                            lineNumber: 60,
                             columnNumber: 11
                         }, this),
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -5345,7 +5349,7 @@ function CommunityTabs({ community }) {
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/components/community/CommunityTabs.tsx",
-                                    lineNumber: 68,
+                                    lineNumber: 70,
                                     columnNumber: 13
                                 }, this),
                                 userRole && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -5357,7 +5361,7 @@ function CommunityTabs({ community }) {
                                             children: userRole.role
                                         }, void 0, false, {
                                             fileName: "[project]/components/community/CommunityTabs.tsx",
-                                            lineNumber: 71,
+                                            lineNumber: 73,
                                             columnNumber: 28
                                         }, this),
                                         " •",
@@ -5367,7 +5371,7 @@ function CommunityTabs({ community }) {
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/components/community/CommunityTabs.tsx",
-                                    lineNumber: 70,
+                                    lineNumber: 72,
                                     columnNumber: 15
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$components$2f$community$2f$communities$2f$JoinCommunityButton$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["default"], {
@@ -5375,24 +5379,24 @@ function CommunityTabs({ community }) {
                                     membershipType: community.membership_type
                                 }, void 0, false, {
                                     fileName: "[project]/components/community/CommunityTabs.tsx",
-                                    lineNumber: 75,
+                                    lineNumber: 77,
                                     columnNumber: 13
                                 }, this)
                             ]
                         }, void 0, true, {
                             fileName: "[project]/components/community/CommunityTabs.tsx",
-                            lineNumber: 67,
+                            lineNumber: 69,
                             columnNumber: 11
                         }, this)
                     ]
                 }, void 0, true, {
                     fileName: "[project]/components/community/CommunityTabs.tsx",
-                    lineNumber: 57,
+                    lineNumber: 59,
                     columnNumber: 9
                 }, this)
             }, void 0, false, {
                 fileName: "[project]/components/community/CommunityTabs.tsx",
-                lineNumber: 56,
+                lineNumber: 58,
                 columnNumber: 7
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -5405,17 +5409,17 @@ function CommunityTabs({ community }) {
                             children: t.label
                         }, t.key, false, {
                             fileName: "[project]/components/community/CommunityTabs.tsx",
-                            lineNumber: 84,
+                            lineNumber: 86,
                             columnNumber: 13
                         }, this))
                 }, void 0, false, {
                     fileName: "[project]/components/community/CommunityTabs.tsx",
-                    lineNumber: 82,
+                    lineNumber: 84,
                     columnNumber: 9
                 }, this)
             }, void 0, false, {
                 fileName: "[project]/components/community/CommunityTabs.tsx",
-                lineNumber: 81,
+                lineNumber: 83,
                 columnNumber: 7
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -5430,7 +5434,7 @@ function CommunityTabs({ community }) {
                         ]
                     }, void 0, true, {
                         fileName: "[project]/components/community/CommunityTabs.tsx",
-                        lineNumber: 98,
+                        lineNumber: 100,
                         columnNumber: 11
                     }, this),
                     active === 'needs' && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$components$2f$community$2f$CommunityNeedsPanel$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["default"], {
@@ -5439,14 +5443,14 @@ function CommunityTabs({ community }) {
                         userRole: userRole
                     }, void 0, false, {
                         fileName: "[project]/components/community/CommunityTabs.tsx",
-                        lineNumber: 100,
+                        lineNumber: 102,
                         columnNumber: 32
                     }, this),
                     active === 'media' && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$components$2f$community$2f$CommunityMediaPanel$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["default"], {
                         communityId: community.id
                     }, void 0, false, {
                         fileName: "[project]/components/community/CommunityTabs.tsx",
-                        lineNumber: 101,
+                        lineNumber: 103,
                         columnNumber: 32
                     }, this),
                     active === 'polls' && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$components$2f$community$2f$CommunityPollsPanel$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["default"], {
@@ -5455,7 +5459,7 @@ function CommunityTabs({ community }) {
                         userRole: userRole
                     }, void 0, false, {
                         fileName: "[project]/components/community/CommunityTabs.tsx",
-                        lineNumber: 102,
+                        lineNumber: 104,
                         columnNumber: 32
                     }, this),
                     active === 'events' && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$components$2f$community$2f$CommunityEventsPanel$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["default"], {
@@ -5463,7 +5467,7 @@ function CommunityTabs({ community }) {
                         isMember: !!isMember
                     }, void 0, false, {
                         fileName: "[project]/components/community/CommunityTabs.tsx",
-                        lineNumber: 103,
+                        lineNumber: 105,
                         columnNumber: 33
                     }, this),
                     active === 'challenges' && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$components$2f$community$2f$CommunityChallengesPanel$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["default"], {
@@ -5471,7 +5475,7 @@ function CommunityTabs({ community }) {
                         isMember: !!isMember
                     }, void 0, false, {
                         fileName: "[project]/components/community/CommunityTabs.tsx",
-                        lineNumber: 104,
+                        lineNumber: 106,
                         columnNumber: 37
                     }, this),
                     active === 'members' && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$components$2f$community$2f$CommunityMembersPanel$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["default"], {
@@ -5479,7 +5483,7 @@ function CommunityTabs({ community }) {
                         userRole: userRole
                     }, void 0, false, {
                         fileName: "[project]/components/community/CommunityTabs.tsx",
-                        lineNumber: 105,
+                        lineNumber: 107,
                         columnNumber: 34
                     }, this),
                     active === 'sponsors' && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$components$2f$community$2f$SponsorsPanel$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["default"], {
@@ -5487,19 +5491,19 @@ function CommunityTabs({ community }) {
                         isMember: !!isMember
                     }, void 0, false, {
                         fileName: "[project]/components/community/CommunityTabs.tsx",
-                        lineNumber: 106,
+                        lineNumber: 108,
                         columnNumber: 35
                     }, this)
                 ]
             }, void 0, true, {
                 fileName: "[project]/components/community/CommunityTabs.tsx",
-                lineNumber: 96,
+                lineNumber: 98,
                 columnNumber: 7
             }, this)
         ]
     }, void 0, true, {
         fileName: "[project]/components/community/CommunityTabs.tsx",
-        lineNumber: 54,
+        lineNumber: 56,
         columnNumber: 5
     }, this);
 } // Panels handle their own empty state and create modals
