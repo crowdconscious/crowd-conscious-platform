@@ -1,6 +1,12 @@
 'use client'
 
 import React from 'react'
+import { 
+  HeartIcon, 
+  CheckCircleIcon, 
+  ExclamationTriangleIcon,
+  XMarkIcon 
+} from '@heroicons/react/24/outline'
 
 type CommunityNeed = {
   id: string
@@ -26,9 +32,10 @@ export default function SponsorshipModal({
   const [currency, setCurrency] = React.useState(need?.currency || 'USD')
   const [sponsorName, setSponsorName] = React.useState('')
   const [sponsorEmail, setSponsorEmail] = React.useState('')
-  const [sponsorType, setSponsorType] = React.useState('brand')
   const [message, setMessage] = React.useState('')
   const [submitting, setSubmitting] = React.useState(false)
+  const [errors, setErrors] = React.useState<{[key: string]: string}>({})
+  const [success, setSuccess] = React.useState(false)
 
   const remainingAmount = need ? need.funding_goal - need.current_funding : 0
   const suggestedAmounts = need ? [
@@ -43,8 +50,36 @@ export default function SponsorshipModal({
     setCurrency(need?.currency || 'USD')
     setSponsorName('')
     setSponsorEmail('')
-    setSponsorType('brand')
     setMessage('')
+    setErrors({})
+    setSuccess(false)
+  }
+
+  function validateForm() {
+    const newErrors: {[key: string]: string} = {}
+
+    if (!sponsorName.trim()) {
+      newErrors.sponsorName = 'Organization name is required'
+    }
+
+    if (!sponsorEmail.trim()) {
+      newErrors.sponsorEmail = 'Email is required'
+    } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(sponsorEmail.trim())) {
+      newErrors.sponsorEmail = 'Please enter a valid email address'
+    }
+
+    const numAmount = Number(amount)
+    if (!amount || numAmount <= 0) {
+      newErrors.amount = 'Please enter a valid amount'
+    } else if (numAmount > remainingAmount * 1.1) {
+      newErrors.amount = `Maximum amount is ${new Intl.NumberFormat('en-US', { 
+        style: 'currency', 
+        currency: need?.currency || 'USD' 
+      }).format(remainingAmount * 1.1)}`
+    }
+
+    setErrors(newErrors)
+    return Object.keys(newErrors).length === 0
   }
 
   React.useEffect(() => {
@@ -54,19 +89,15 @@ export default function SponsorshipModal({
   }, [need])
 
   async function handleSubmit() {
-    if (!need || !amount || !sponsorName.trim() || !sponsorEmail.trim()) {
-      alert('Please fill in all required fields')
-      return
-    }
-
-    const numAmount = Number(amount)
-    if (numAmount <= 0 || numAmount > remainingAmount * 1.1) {
-      alert(`Amount must be between $1 and $${Math.round(remainingAmount * 1.1)}`)
+    if (!need || !validateForm()) {
       return
     }
 
     setSubmitting(true)
+    setErrors({})
+
     try {
+      const numAmount = Number(amount)
       const res = await fetch(`/api/communities/${communityId}/needs/${need.id}/sponsor`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -75,19 +106,24 @@ export default function SponsorshipModal({
           currency,
           sponsor_name: sponsorName.trim(),
           sponsor_email: sponsorEmail.trim(),
-          sponsor_type: sponsorType,
           message: message.trim() || null
         })
       })
 
       const data = await res.json()
-      if (!res.ok) throw new Error(data?.error || 'Failed to submit sponsorship')
+      if (!res.ok) {
+        throw new Error(data?.error || 'Failed to submit sponsorship')
+      }
 
-      alert('Sponsorship submitted successfully! The community will review your request.')
-      resetForm()
-      onClose()
+      setSuccess(true)
+      // Auto-close after showing success message
+      setTimeout(() => {
+        resetForm()
+        onClose()
+      }, 2000)
     } catch (e: any) {
-      alert(e?.message || 'Failed to submit sponsorship')
+      console.error('Sponsorship submission error:', e)
+      setErrors({ submit: e?.message || 'Failed to submit sponsorship. Please try again.' })
     } finally {
       setSubmitting(false)
     }
@@ -95,160 +131,289 @@ export default function SponsorshipModal({
 
   if (!open || !need) return null
 
-  return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4" onClick={onClose}>
-      <div className="card w-full max-w-md max-h-[90vh] overflow-y-auto" onClick={(e) => e.stopPropagation()}>
-        <h3 className="text-lg font-semibold mb-4">Sponsor Community Need</h3>
-        
-        {/* Need Summary */}
-        <div className="card p-4 mb-6 bg-gray-50 dark:bg-gray-800 dark:bg-gray-800">
-          <h4 className="font-medium mb-2">{need.title}</h4>
-          <div className="flex items-center justify-between text-sm mb-2">
-            <span>Goal: {new Intl.NumberFormat('en-US', { 
-              style: 'currency', 
-              currency: need.currency 
-            }).format(need.funding_goal)}</span>
-            <span>{need.funding_percentage}% funded</span>
-          </div>
-          <div className="w-full bg-gray-200 rounded-full h-2">
-            <div 
-              className="bg-teal-600 h-2 rounded-full"
-              style={{ width: `${Math.min(need.funding_percentage, 100)}%` }}
-            />
-          </div>
-          <div className="text-xs text-gray-600 mt-2">
-            Remaining: {new Intl.NumberFormat('en-US', { 
-              style: 'currency', 
-              currency: need.currency 
-            }).format(remainingAmount)}
+  if (success) {
+    return (
+      <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4">
+        <div className="bg-white dark:bg-gray-800 rounded-lg p-8 max-w-md w-full text-center">
+          <CheckCircleIcon className="h-16 w-16 text-green-500 mx-auto mb-4" />
+          <h3 className="text-xl font-semibold text-green-700 dark:text-green-400 mb-2">
+            Sponsorship Submitted!
+          </h3>
+          <p className="text-gray-600 dark:text-gray-300 mb-4">
+            Thank you for your generous offer! The community will review your sponsorship request and get back to you soon.
+          </p>
+          <div className="text-sm text-gray-500 dark:text-gray-400">
+            This window will close automatically...
           </div>
         </div>
+      </div>
+    )
+  }
 
-        <div className="space-y-4">
-          {/* Sponsor Details */}
-          <div>
-            <label className="block text-sm font-medium text-high-contrast mb-2">
-              Organization/Brand Name *
-            </label>
-            <input 
-              className="input w-full" 
-              value={sponsorName} 
-              onChange={(e) => setSponsorName(e.target.value)}
-              placeholder="Your Company Name"
-            />
+  return (
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4" onClick={onClose}>
+      <div className="bg-white dark:bg-gray-800 rounded-lg w-full max-w-2xl max-h-[90vh] overflow-y-auto" onClick={(e) => e.stopPropagation()}>
+        {/* Header */}
+        <div className="flex items-center justify-between p-6 border-b border-gray-200 dark:border-gray-700">
+          <div className="flex items-center gap-3">
+            <HeartIcon className="h-6 w-6 text-primary" />
+            <h3 className="text-xl font-semibold text-high-contrast">Sponsor Community Need</h3>
+          </div>
+          <button 
+            onClick={onClose}
+            className="p-2 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-full transition-colors"
+          >
+            <XMarkIcon className="h-5 w-5 text-medium-contrast" />
+          </button>
+        </div>
+
+        <div className="p-6 space-y-6">
+          {/* Error Display */}
+          {errors.submit && (
+            <div className="bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 rounded-lg p-4 flex items-start gap-3">
+              <ExclamationTriangleIcon className="h-5 w-5 text-red-500 flex-shrink-0 mt-0.5" />
+              <div>
+                <h4 className="font-medium text-red-800 dark:text-red-400">Submission Failed</h4>
+                <p className="text-sm text-red-700 dark:text-red-300 mt-1">{errors.submit}</p>
+              </div>
+            </div>
+          )}
+
+          {/* Need Summary */}
+          <div className="bg-primary/5 border border-primary/20 rounded-lg p-6">
+            <h4 className="font-semibold text-lg text-high-contrast mb-3">{need.title}</h4>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+              <div>
+                <div className="text-sm text-medium-contrast mb-1">Funding Goal</div>
+                <div className="text-2xl font-bold text-primary">
+                  {new Intl.NumberFormat('en-US', { 
+                    style: 'currency', 
+                    currency: need.currency 
+                  }).format(need.funding_goal)}
+                </div>
+              </div>
+              <div>
+                <div className="text-sm text-medium-contrast mb-1">Progress</div>
+                <div className="text-2xl font-bold text-high-contrast">{need.funding_percentage}%</div>
+              </div>
+            </div>
+            <div className="w-full bg-gray-200 dark:bg-gray-700 rounded-full h-3 mb-3">
+              <div 
+                className="bg-primary h-3 rounded-full transition-all duration-300"
+                style={{ width: `${Math.min(need.funding_percentage, 100)}%` }}
+              />
+            </div>
+            <div className="text-sm text-medium-contrast">
+              <span className="font-medium text-high-contrast">
+                {new Intl.NumberFormat('en-US', { 
+                  style: 'currency', 
+                  currency: need.currency 
+                }).format(remainingAmount)}
+              </span> remaining to reach the goal
+            </div>
           </div>
 
-          <div>
-            <label className="block text-sm font-medium text-high-contrast mb-2">
-              Contact Email *
-            </label>
-            <input 
-              type="email"
-              className="input w-full" 
-              value={sponsorEmail} 
-              onChange={(e) => setSponsorEmail(e.target.value)}
-              placeholder="contact@company.com"
-            />
-          </div>
+          {/* Sponsor Information */}
+          <div className="space-y-4">
+            <h5 className="text-lg font-semibold text-high-contrast border-b border-gray-200 dark:border-gray-700 pb-2">
+              Your Information
+            </h5>
+            
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div>
+                <label className="block text-sm font-semibold text-high-contrast mb-2">
+                  Organization/Brand Name *
+                </label>
+                <input 
+                  className={`w-full px-4 py-3 border rounded-lg bg-white dark:bg-gray-700 text-high-contrast placeholder-medium-contrast focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-colors ${
+                    errors.sponsorName ? 'border-red-500' : 'border-gray-300 dark:border-gray-600'
+                  }`}
+                  value={sponsorName} 
+                  onChange={(e) => setSponsorName(e.target.value)}
+                  placeholder="Your Company Name"
+                />
+                {errors.sponsorName && (
+                  <p className="mt-1 text-sm text-red-600 dark:text-red-400">{errors.sponsorName}</p>
+                )}
+              </div>
 
-          <div>
-            <label className="block text-sm font-medium text-high-contrast mb-2">
-              Sponsor Type
-            </label>
-            <select 
-              className="input w-full" 
-              value={sponsorType} 
-              onChange={(e) => setSponsorType(e.target.value)}
-            >
-              <option value="brand">Brand</option>
-              <option value="organization">Non-profit Organization</option>
-              <option value="individual">Individual Donor</option>
-            </select>
+              <div>
+                <label className="block text-sm font-semibold text-high-contrast mb-2">
+                  Contact Email *
+                </label>
+                <input 
+                  type="email"
+                  className={`w-full px-4 py-3 border rounded-lg bg-white dark:bg-gray-700 text-high-contrast placeholder-medium-contrast focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-colors ${
+                    errors.sponsorEmail ? 'border-red-500' : 'border-gray-300 dark:border-gray-600'
+                  }`}
+                  value={sponsorEmail} 
+                  onChange={(e) => setSponsorEmail(e.target.value)}
+                  placeholder="contact@company.com"
+                />
+                {errors.sponsorEmail && (
+                  <p className="mt-1 text-sm text-red-600 dark:text-red-400">{errors.sponsorEmail}</p>
+                )}
+              </div>
+            </div>
           </div>
 
           {/* Sponsorship Amount */}
-          <div>
-            <label className="block text-sm font-medium text-high-contrast mb-2">
-              Sponsorship Amount *
-            </label>
-            <div className="flex gap-2 mb-3">
-              <input 
-                type="number"
-                className="input flex-1" 
-                value={amount} 
-                onChange={(e) => setAmount(e.target.value)}
-                placeholder="0"
-                min="1"
-                max={remainingAmount * 1.1}
-              />
-              <select 
-                className="input w-20" 
-                value={currency} 
-                onChange={(e) => setCurrency(e.target.value)}
-              >
-                <option value="USD">USD</option>
-                <option value="MXN">MXN</option>
-              </select>
-            </div>
-
+          <div className="space-y-4">
+            <h5 className="text-lg font-semibold text-high-contrast border-b border-gray-200 dark:border-gray-700 pb-2">
+              Sponsorship Amount
+            </h5>
+            
             {/* Quick Amount Buttons */}
             {suggestedAmounts.length > 0 && (
-              <div className="flex gap-2 flex-wrap">
-                {suggestedAmounts.map((amt) => (
-                  <button
-                    key={amt}
-                    type="button"
-                    className="btn btn-outline text-xs"
-                    onClick={() => setAmount(amt.toString())}
-                  >
-                    {new Intl.NumberFormat('en-US', { 
-                      style: 'currency', 
-                      currency: need.currency,
-                      minimumFractionDigits: 0 
-                    }).format(amt)}
-                  </button>
-                ))}
+              <div>
+                <label className="block text-sm font-medium text-medium-contrast mb-3">
+                  Quick Select (or enter custom amount below):
+                </label>
+                <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
+                  {suggestedAmounts.map((amt) => (
+                    <button
+                      key={amt}
+                      type="button"
+                      className={`p-3 rounded-lg border-2 transition-all text-center hover:border-primary hover:bg-primary/5 ${
+                        Number(amount) === amt 
+                          ? 'border-primary bg-primary/10 text-primary' 
+                          : 'border-gray-300 dark:border-gray-600 text-medium-contrast'
+                      }`}
+                      onClick={() => setAmount(amt.toString())}
+                    >
+                      <div className="font-semibold">
+                        {new Intl.NumberFormat('en-US', { 
+                          style: 'currency', 
+                          currency: need.currency,
+                          minimumFractionDigits: 0 
+                        }).format(amt)}
+                      </div>
+                      <div className="text-xs mt-1">
+                        {amt === suggestedAmounts[0] && '25%'}
+                        {amt === suggestedAmounts[1] && '50%'}
+                        {amt === suggestedAmounts[2] && '75%'}
+                        {amt === suggestedAmounts[3] && '100%'}
+                      </div>
+                    </button>
+                  ))}
+                </div>
               </div>
             )}
+
+            <div>
+              <label className="block text-sm font-semibold text-high-contrast mb-2">
+                Custom Amount *
+              </label>
+              <div className="flex gap-3">
+                <div className="flex-1">
+                  <div className="relative">
+                    <span className="absolute left-3 top-1/2 transform -translate-y-1/2 text-medium-contrast font-medium">
+                      {need.currency === 'USD' ? '$' : '$'}
+                    </span>
+                    <input 
+                      type="number"
+                      className={`w-full pl-8 pr-4 py-4 text-lg border rounded-lg bg-white dark:bg-gray-700 text-high-contrast placeholder-medium-contrast focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-colors ${
+                        errors.amount ? 'border-red-500' : 'border-gray-300 dark:border-gray-600'
+                      }`}
+                      value={amount} 
+                      onChange={(e) => setAmount(e.target.value)}
+                      placeholder="0"
+                      min="1"
+                      max={remainingAmount * 1.1}
+                    />
+                  </div>
+                  {errors.amount && (
+                    <p className="mt-1 text-sm text-red-600 dark:text-red-400">{errors.amount}</p>
+                  )}
+                </div>
+                <div className="w-24">
+                  <select 
+                    className="w-full px-3 py-4 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-high-contrast focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-colors"
+                    value={currency} 
+                    onChange={(e) => setCurrency(e.target.value)}
+                  >
+                    <option value={need.currency}>{need.currency}</option>
+                  </select>
+                </div>
+              </div>
+            </div>
           </div>
 
           {/* Optional Message */}
           <div>
-            <label className="block text-sm font-medium text-high-contrast mb-2">
-              Message (Optional)
-            </label>
+            <h5 className="text-lg font-semibold text-high-contrast border-b border-gray-200 dark:border-gray-700 pb-2 mb-4">
+              Additional Message (Optional)
+            </h5>
             <textarea 
-              className="input w-full" 
-              rows={3} 
+              className="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-high-contrast placeholder-medium-contrast focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-colors resize-none"
+              rows={4} 
               value={message} 
               onChange={(e) => setMessage(e.target.value)}
-              placeholder="Why do you want to sponsor this initiative?"
+              placeholder="Tell the community why you want to support this initiative... (optional)"
               maxLength={300}
             />
+            <div className="mt-1 text-xs text-medium-contrast text-right">
+              {message.length}/300 characters
+            </div>
+          </div>
+
+          {/* Info Box */}
+          <div className="bg-primary/5 border border-primary/20 rounded-lg p-6">
+            <div className="flex items-start gap-3">
+              <HeartIcon className="h-6 w-6 text-primary flex-shrink-0 mt-1" />
+              <div>
+                <h6 className="font-semibold text-high-contrast mb-2">How Sponsorship Works</h6>
+                <ol className="text-medium-contrast text-sm space-y-2">
+                  <li className="flex items-start gap-2">
+                    <span className="inline-flex items-center justify-center w-5 h-5 text-xs font-medium bg-primary text-white rounded-full flex-shrink-0 mt-0.5">1</span>
+                    Your sponsorship request will be reviewed by community leaders
+                  </li>
+                  <li className="flex items-start gap-2">
+                    <span className="inline-flex items-center justify-center w-5 h-5 text-xs font-medium bg-primary text-white rounded-full flex-shrink-0 mt-0.5">2</span>
+                    Once approved, you'll receive secure payment instructions
+                  </li>
+                  <li className="flex items-start gap-2">
+                    <span className="inline-flex items-center justify-center w-5 h-5 text-xs font-medium bg-primary text-white rounded-full flex-shrink-0 mt-0.5">3</span>
+                    Funding progress updates automatically when payment is confirmed
+                  </li>
+                  <li className="flex items-start gap-2">
+                    <span className="inline-flex items-center justify-center w-5 h-5 text-xs font-medium bg-primary text-white rounded-full flex-shrink-0 mt-0.5">4</span>
+                    Track impact and get recognition for your contribution
+                  </li>
+                </ol>
+              </div>
+            </div>
           </div>
         </div>
 
-        {/* Info Box */}
-        <div className="card p-3 mt-4 bg-teal-50 dark:bg-teal-900/20 text-sm">
-          <div className="font-medium text-high-contrast mb-1">How it works:</div>
-          <ol className="text-medium-contrast text-xs space-y-1">
-            <li>1. Your sponsorship request will be reviewed by community leaders</li>
-            <li>2. Once approved, you'll receive payment instructions</li>
-            <li>3. Funding progress updates automatically when payment is confirmed</li>
-            <li>4. Track impact and get recognition for your contribution</li>
-          </ol>
-        </div>
-
-        {/* Actions */}
-        <div className="mt-6 flex justify-end gap-3">
-          <button className="btn btn-outline" onClick={onClose}>Cancel</button>
-          <button 
-            className="btn btn-primary" 
-            onClick={handleSubmit}
-            disabled={submitting || !amount || !sponsorName.trim() || !sponsorEmail.trim()}
-          >
-            {submitting ? 'Submitting…' : 'Submit Sponsorship'}
-          </button>
+        {/* Footer Actions */}
+        <div className="border-t border-gray-200 dark:border-gray-700 p-6">
+          <div className="flex flex-col sm:flex-row gap-3 sm:justify-end">
+            <button 
+              className="px-6 py-3 border border-gray-300 dark:border-gray-600 text-medium-contrast bg-white dark:bg-gray-700 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-600 transition-colors"
+              onClick={onClose}
+              disabled={submitting}
+            >
+              Cancel
+            </button>
+            <button 
+              className="px-8 py-3 bg-primary text-white rounded-lg hover:bg-primary/90 disabled:opacity-50 disabled:cursor-not-allowed transition-colors flex items-center justify-center gap-2 font-semibold"
+              onClick={handleSubmit}
+              disabled={submitting || !amount || !sponsorName.trim() || !sponsorEmail.trim()}
+            >
+              {submitting ? (
+                <>
+                  <div className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin"></div>
+                  Submitting...
+                </>
+              ) : (
+                <>
+                  <HeartIcon className="h-5 w-5" />
+                  Submit Sponsorship
+                </>
+              )}
+            </button>
+          </div>
         </div>
       </div>
     </div>
