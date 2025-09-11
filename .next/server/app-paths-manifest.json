@@ -4,10 +4,12 @@
   "/admin/communities/page": "app/admin/communities/page.js",
   "/api/communities/[id]/needs/[needId]/sponsor/route": "app/api/communities/[id]/needs/[needId]/sponsor/route.js",
   "/api/communities/[id]/needs/route": "app/api/communities/[id]/needs/route.js",
+  "/api/communities/map/route": "app/api/communities/map/route.js",
   "/api/communities/membership-status/route": "app/api/communities/membership-status/route.js",
   "/auth/login/page": "app/auth/login/page.js",
   "/auth/setup/page": "app/auth/setup/page.js",
   "/auth/signup/page": "app/auth/signup/page.js",
+  "/brand-portal/impact/page": "app/brand-portal/impact/page.js",
   "/brand-portal/page": "app/brand-portal/page.js",
   "/communities/[id]/page": "app/communities/[id]/page.js",
   "/communities/page": "app/communities/page.js",
@@ -16,5 +18,8 @@
   "/dashboard/individual/page": "app/dashboard/individual/page.js",
   "/dashboard/page": "app/dashboard/page.js",
   "/favicon.ico/route": "app/favicon.ico/route.js",
-  "/page": "app/page.js"
+  "/map/page": "app/map/page.js",
+  "/page": "app/page.js",
+  "/settings/page": "app/settings/page.js",
+  "/sponsor-demo/page": "app/sponsor-demo/page.js"
 }

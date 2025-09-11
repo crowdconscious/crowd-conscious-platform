@@ -132,28 +132,28 @@ const getIndividualNavigation = (t)=>[
 // Secondary navigation for BRANDS (sponsorship focus)
 const getBrandNavigation = (t)=>[
         {
-            name: t('brandPortal'),
-            href: '/brand-portal',
+            name: t('dashboard'),
+            href: '/dashboard/brand',
             icon: __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f40$heroicons$2f$react$2f$24$2f$outline$2f$esm$2f$HomeIcon$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__HomeIcon$3e$__["HomeIcon"],
-            key: 'brandPortal'
+            key: 'dashboard'
         },
         {
             name: 'Community Needs',
-            href: '/brand-portal/needs',
+            href: '/brand-portal',
             icon: __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f40$heroicons$2f$react$2f$24$2f$outline$2f$esm$2f$UsersIcon$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__UsersIcon$3e$__["UsersIcon"],
             key: 'communityNeeds'
         },
         {
             name: t('sponsorships'),
-            href: '/brand-portal/sponsorships',
+            href: '/map',
             icon: __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f40$heroicons$2f$react$2f$24$2f$outline$2f$esm$2f$MapIcon$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__MapIcon$3e$__["MapIcon"],
             key: 'sponsorships'
         },
         {
-            name: 'Certification',
-            href: '/brand-portal/certification',
-            icon: __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f40$heroicons$2f$react$2f$24$2f$outline$2f$esm$2f$CogIcon$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__CogIcon$3e$__["CogIcon"],
-            key: 'certification'
+            name: t('impact'),
+            href: '/brand-portal/impact',
+            icon: __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f40$heroicons$2f$react$2f$24$2f$outline$2f$esm$2f$TrophyIcon$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__TrophyIcon$3e$__["TrophyIcon"],
+            key: 'impact'
         }
     ];
 // Admin navigation for PLATFORM ADMINISTRATORS

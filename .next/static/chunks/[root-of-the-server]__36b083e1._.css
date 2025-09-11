@@ -3483,6 +3483,10 @@
     border-top-color: rgba(0, 0, 0, 0);
   }
 
+  .border-t-white {
+    border-top-color: var(--color-white);
+  }
+
   .border-l-blue-500 {
     border-left-color: var(--color-blue-500);
   }

@@ -123,7 +123,7 @@ export default function SponsorshipModal({
       }, 2000)
     } catch (e: any) {
       console.error('Sponsorship submission error:', e)
-      setErrors({ submit: e?.message || 'Failed to submit sponsorship. Please try again.' })
+      setErrors({ submit: e?.message || 'Failed to submit sponsorship request. Please try again.' })
     } finally {
       setSubmitting(false)
     }
@@ -137,7 +137,7 @@ export default function SponsorshipModal({
         <div className="bg-white dark:bg-gray-800 rounded-lg p-8 max-w-md w-full text-center">
           <CheckCircleIcon className="h-16 w-16 text-green-500 mx-auto mb-4" />
           <h3 className="text-xl font-semibold text-green-700 dark:text-green-400 mb-2">
-            Sponsorship Submitted!
+            Sponsorship Request Submitted!
           </h3>
           <p className="text-gray-600 dark:text-gray-300 mb-4">
             Thank you for your generous offer! The community will review your sponsorship request and get back to you soon.
@@ -157,7 +157,7 @@ export default function SponsorshipModal({
         <div className="flex items-center justify-between p-6 border-b border-gray-200 dark:border-gray-700">
           <div className="flex items-center gap-3">
             <HeartIcon className="h-6 w-6 text-primary" />
-            <h3 className="text-xl font-semibold text-high-contrast">Sponsor Community Need</h3>
+            <h3 className="text-xl font-semibold text-high-contrast">Submit Sponsorship Request</h3>
           </div>
           <button 
             onClick={onClose}
@@ -173,7 +173,7 @@ export default function SponsorshipModal({
             <div className="bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 rounded-lg p-4 flex items-start gap-3">
               <ExclamationTriangleIcon className="h-5 w-5 text-red-500 flex-shrink-0 mt-0.5" />
               <div>
-                <h4 className="font-medium text-red-800 dark:text-red-400">Submission Failed</h4>
+                <h4 className="font-medium text-red-800 dark:text-red-400">Request Submission Failed</h4>
                 <p className="text-sm text-red-700 dark:text-red-300 mt-1">{errors.submit}</p>
               </div>
             </div>
@@ -260,7 +260,7 @@ export default function SponsorshipModal({
           {/* Sponsorship Amount */}
           <div className="space-y-4">
             <h5 className="text-lg font-semibold text-high-contrast border-b border-gray-200 dark:border-gray-700 pb-2">
-              Sponsorship Amount
+              Sponsorship Request Amount
             </h5>
             
             {/* Quick Amount Buttons */}
@@ -362,7 +362,7 @@ export default function SponsorshipModal({
             <div className="flex items-start gap-3">
               <HeartIcon className="h-6 w-6 text-primary flex-shrink-0 mt-1" />
               <div>
-                <h6 className="font-semibold text-high-contrast mb-2">How Sponsorship Works</h6>
+                <h6 className="font-semibold text-high-contrast mb-2">How Sponsorship Requests Work</h6>
                 <ol className="text-medium-contrast text-sm space-y-2">
                   <li className="flex items-start gap-2">
                     <span className="inline-flex items-center justify-center w-5 h-5 text-xs font-medium bg-primary text-white rounded-full flex-shrink-0 mt-0.5">1</span>
@@ -409,7 +409,7 @@ export default function SponsorshipModal({
               ) : (
                 <>
                   <HeartIcon className="h-5 w-5" />
-                  Submit Sponsorship
+                  Submit Sponsorship Request
                 </>
               )}
             </button>

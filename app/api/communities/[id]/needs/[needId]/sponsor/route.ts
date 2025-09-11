@@ -53,25 +53,55 @@ export async function POST(
     }, { status: 400 })
   }
 
-  // Calculate platform fee (15%)
-  const amountInCents = Math.round(Number(amount) * 100);
-  const platformFee = Math.round(amountInCents * 0.15);
-  const netAmount = amountInCents - platformFee;
+  // Calculate platform commission (15%)
+  const sponsoredAmount = Number(amount);
+  const platformCommission = Math.round(sponsoredAmount * 0.15 * 100) / 100; // Round to 2 decimal places
+  const netAmount = Math.round((sponsoredAmount - platformCommission) * 100) / 100;
 
-  const { data, error } = await supabase
+  // Try the newer sponsorships table first, fallback to brand_sponsorships
+  let data, error;
+  
+  // Try simpler sponsorships table structure first
+  const { data: sponsorshipData, error: sponsorshipError } = await supabase
     .from('sponsorships')
     .insert({
       need_id: needId,
       brand_id: user.id,
       community_id: id,
-      amount: amountInCents,
-      platform_fee: platformFee,
-      net_amount: netAmount,
+      amount: Math.round(sponsoredAmount * 100), // Amount in cents
+      platform_fee: Math.round(platformCommission * 100),
+      net_amount: Math.round(netAmount * 100),
       currency,
       payment_status: 'pending'
     })
     .select('id')
-    .single()
+    .single();
+
+  if (sponsorshipError) {
+    console.log('Sponsorships table not available, trying brand_sponsorships...', sponsorshipError);
+    
+    // Fallback to brand_sponsorships table
+    const { data: brandSponsorshipData, error: brandSponsorshipError } = await supabase
+      .from('brand_sponsorships')
+      .insert({
+        brand_user_id: user.id,
+        community_need_id: needId,
+        sponsored_amount: sponsoredAmount,
+        platform_commission: platformCommission,
+        net_amount: netAmount,
+        currency,
+        sponsorship_status: 'pending',
+        message_from_brand: message
+      })
+      .select('id')
+      .single();
+    
+    data = brandSponsorshipData;
+    error = brandSponsorshipError;
+  } else {
+    data = sponsorshipData;
+    error = sponsorshipError;
+  }
 
   if (error) {
     console.error('POST /sponsor error:', error)
@@ -80,7 +110,13 @@ export async function POST(
 
   return NextResponse.json({ 
     id: data?.id,
-    message: 'Sponsorship request submitted successfully! The community will review your proposal.'
+    message: 'Sponsorship request submitted successfully! The community will review your proposal.',
+    details: {
+      sponsored_amount: sponsoredAmount,
+      platform_commission: platformCommission,
+      net_amount: netAmount,
+      currency
+    }
   })
 }
 
