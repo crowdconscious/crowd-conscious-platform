@@ -4,8 +4,8 @@ import { supabase } from '@/integrations/supabase/client';
 import { Label } from '@/components/ui/label';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { useToast } from '@/hooks/use-toast';
-import AddBrandDialog from './brandes/AddBrandDialog';
-import BrandesTable from './brandes/BrandesTable';
+import AddBrandDialog from './brands/AddBrandDialog';
+import BrandsTable from './brands/BrandsTable';
 const AdminBrandes = () => {
   const {
     toast
@@ -207,7 +207,7 @@ const AdminBrandes = () => {
           {statusFilter !== 'all' && <button onClick={() => setStatusFilter('all')} className="px-4 py-2 bg-gray-600 text-white rounded hover:bg-gray-50 dark:bg-gray-8000">
               Show All Brandes
             </button>}
-        </div> : <BrandesTable brandes={brandes} updateStatusMutation={updateStatusMutation} deleteBrandMutation={deleteBrandMutation} />}
+        </div> : <BrandsTable brands={brandes} updateStatusMutation={updateStatusMutation} deleteBrandMutation={deleteBrandMutation} />}
     </div>;
 };
 export default AdminBrandes;

@@ -3,18 +3,18 @@
     "/auth/setup/page": [
       "static/chunks/ff1a16fafef87110.js",
       "static/chunks/92157fe582df7543.js",
-      "static/chunks/e40700b560255345.css",
-      "static/chunks/cf901e6c1b0043e5.css",
-      "static/chunks/d154bb16c4a2cb8e.js",
+      "static/chunks/4e20891f2fd03463.css",
+      "static/chunks/2b7af3555610b201.css",
+      "static/chunks/c336ae240cb6f7c7.js",
       "static/chunks/7ce050c6136569f5.js",
       "static/chunks/e9a0ebe7e897419d.js",
-      "static/chunks/42c4254874d351fd.js",
-      "static/chunks/be0181a504c3dd6f.js",
+      "static/chunks/d0c1104c9c240790.js",
+      "static/chunks/da196a692a833e40.js",
       "static/chunks/5daf9879421e1556.js",
-      "static/chunks/c19da6693934fea1.js",
       "static/chunks/63d7abdc8f2020d3.js",
-      "static/chunks/8de370c3cbabf345.js",
-      "static/chunks/turbopack-44f4992887feaaf0.js"
+      "static/chunks/c19da6693934fea1.js",
+      "static/chunks/2008ffcf9e5b170c.js",
+      "static/chunks/turbopack-2c0abb9604a01ad3.js"
     ]
   }
 }

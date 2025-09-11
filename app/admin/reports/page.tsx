@@ -8,7 +8,7 @@ export const metadata = {
 }
 
 async function getReportsData() {
-  const supabase = createClient()
+  const supabase = await createClient()
   
   // Check if user is authenticated and is admin
   const { data: { user }, error: authError } = await supabase.auth.getUser()
@@ -76,7 +76,7 @@ async function getReportsData() {
       .order('member_count', { ascending: false })
 
     // Recent flagged content (we'll need to add this to schema later)
-    const flaggedContent = []
+    const flaggedContent: any[] = []
 
     return {
       userGrowth: userGrowth || [],
@@ -99,7 +99,7 @@ async function getReportsData() {
       membershipData: [],
       communitiesBySize: [],
       flaggedContent: [],
-      error: error.message
+      error: (error as Error).message
     }
   }
 }

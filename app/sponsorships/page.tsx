@@ -1,6 +1,6 @@
 import { createClient } from '@/lib/supabase/server'
 import { redirect } from 'next/navigation'
-import SponsorshipsClient from '@/components/sponsorships/SponsorshipsClient'
+import SponsorshipsClient from '@/components/shared/sponsorships/SponsorshipsClient'
 import NavigationHeader from '@/components/shared/NavigationHeader'
 
 export default async function SponsorshipsPage() {

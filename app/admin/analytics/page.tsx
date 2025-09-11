@@ -121,8 +121,8 @@ async function getAnalyticsData(supabase: any) {
         totalBrands: totalBrands || 0,
         totalAdmins: totalAdmins || 0,
         totalNeeds: communityNeeds?.length || 0,
-        totalFundingGoal: communityNeeds?.reduce((sum, need) => sum + (need.funding_goal || 0), 0) || 0,
-        totalFundingRaised: communityNeeds?.reduce((sum, need) => sum + (need.current_funding || 0), 0) || 0
+        totalFundingGoal: communityNeeds?.reduce((sum: number, need: any) => sum + (need.funding_goal || 0), 0) || 0,
+        totalFundingRaised: communityNeeds?.reduce((sum: number, need: any) => sum + (need.current_funding || 0), 0) || 0
       },
       growth: {
         users: userGrowthByMonth,
@@ -151,8 +151,8 @@ async function getAnalyticsData(supabase: any) {
   }
 }
 
-function processGrowthData(data: any[], period: 'month' | 'week') {
-  const grouped = data.reduce((acc, item) => {
+function processGrowthData(data: any[], period: 'month' | 'week'): { period: string; count: number; }[] {
+  const grouped = data.reduce((acc: { [key: string]: number }, item) => {
     const date = new Date(item.created_at);
     const key = period === 'month' 
       ? `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}`
@@ -163,12 +163,12 @@ function processGrowthData(data: any[], period: 'month' | 'week') {
   }, {});
 
   return Object.entries(grouped)
-    .map(([period, count]) => ({ period, count }))
+    .map(([period, count]) => ({ period, count: count as number }))
     .sort((a, b) => a.period.localeCompare(b.period));
 }
 
-function processUserTypes(users: any[]) {
-  const distribution = users.reduce((acc, user) => {
+function processUserTypes(users: any[]): { type: string; count: number; percentage: number; }[] {
+  const distribution = users.reduce((acc: { [key: string]: number }, user) => {
     const type = user.user_type || 'individual';
     acc[type] = (acc[type] || 0) + 1;
     return acc;
@@ -176,13 +176,13 @@ function processUserTypes(users: any[]) {
 
   return Object.entries(distribution).map(([type, count]) => ({
     type: type.charAt(0).toUpperCase() + type.slice(1),
-    count,
+    count: count as number,
     percentage: users.length > 0 ? Math.round((count as number / users.length) * 100) : 0
   }));
 }
 
-function processFundingData(needs: any[]) {
-  const statusDistribution = needs.reduce((acc, need) => {
+function processFundingData(needs: any[]): { status: string; count: number; percentage: number; }[] {
+  const statusDistribution = needs.reduce((acc: { [key: string]: number }, need) => {
     const status = need.status || 'proposed';
     acc[status] = (acc[status] || 0) + 1;
     return acc;
@@ -190,7 +190,7 @@ function processFundingData(needs: any[]) {
 
   return Object.entries(statusDistribution).map(([status, count]) => ({
     status: status.charAt(0).toUpperCase() + status.slice(1),
-    count,
+    count: count as number,
     percentage: needs.length > 0 ? Math.round((count as number / needs.length) * 100) : 0
   }));
 }

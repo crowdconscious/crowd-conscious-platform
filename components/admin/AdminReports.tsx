@@ -6,13 +6,13 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { 
-  TrendingUpIcon, 
+  ArrowTrendingUpIcon, 
   UsersIcon, 
-  BuildingOfficeIcon,
+  BuildingOffice2Icon,
   ExclamationTriangleIcon,
   ChartBarIcon,
   CalendarIcon,
-  DownloadIcon,
+  ArrowDownTrayIcon,
   EyeIcon
 } from '@heroicons/react/24/outline'
 
@@ -161,7 +161,7 @@ export default function AdminReports({ reportsData }: AdminReportsProps) {
         </div>
         
         <Button onClick={exportReport} variant="outline" size="sm">
-          <DownloadIcon className="h-4 w-4 mr-2" />
+          <ArrowDownTrayIcon className="h-4 w-4 mr-2" />
           Export Report
         </Button>
       </div>
@@ -184,7 +184,7 @@ export default function AdminReports({ reportsData }: AdminReportsProps) {
         <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium">Community Growth (7d)</CardTitle>
-            <BuildingOfficeIcon className="h-4 w-4 text-muted-foreground" />
+            <BuildingOffice2Icon className="h-4 w-4 text-muted-foreground" />
           </CardHeader>
           <CardContent>
             <div className="text-2xl font-bold">{metrics.communityGrowthRate}</div>
@@ -197,7 +197,7 @@ export default function AdminReports({ reportsData }: AdminReportsProps) {
         <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium">Funding Progress</CardTitle>
-            <TrendingUpIcon className="h-4 w-4 text-muted-foreground" />
+            <ArrowTrendingUpIcon className="h-4 w-4 text-muted-foreground" />
           </CardHeader>
           <CardContent>
             <div className="text-2xl font-bold">{metrics.fundingRatio.toFixed(1)}%</div>

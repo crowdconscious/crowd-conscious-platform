@@ -1,6 +1,6 @@
 import { createClient } from '@/lib/supabase/server'
 import { redirect } from 'next/navigation'
-import CreateCommunityForm from '@/components/communities/CreateCommunityForm'
+import CreateCommunityForm from '@/components/community/communities/CreateCommunityForm'
 import Sidebar from '@/components/shared/Sidebar'
 import Header from '@/components/shared/Header'
 

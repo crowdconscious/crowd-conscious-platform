@@ -50,7 +50,7 @@ export default async function AdminCommunitiesPage() {
     id: `del_${community.id}`,
     community_id: community.id,
     community_name: community.name,
-    requester_name: community.profiles?.full_name || 'Unknown User',
+    requester_name: (community.profiles as any)?.full_name || 'Unknown User',
     reason: 'Community goals have been achieved',
     requested_at: new Date(Date.now() - Math.random() * 7 * 24 * 60 * 60 * 1000).toISOString(),
     status: 'pending'
@@ -83,7 +83,7 @@ export default async function AdminCommunitiesPage() {
 
           {/* Community Management Component */}
           <AdminCommunityManagement 
-            communities={communities || []}
+            communities={communities as any || []}
             deletionRequests={deletionRequests}
           />
         </main>

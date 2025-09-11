@@ -1,6 +1,6 @@
 var R=require("../../../../chunks/[turbopack]_runtime.js")("server/app/api/sponsorships/create-payment-intent/route.js")
 R.c("server/chunks/[root-of-the-server]__800702ef._.js")
-R.c("server/chunks/[root-of-the-server]__b40b1d14._.js")
+R.c("server/chunks/[root-of-the-server]__799d115f._.js")
 R.c("server/chunks/node_modules_next_92aaecbe._.js")
 R.c("server/chunks/node_modules_ae5569c2._.js")
 R.c("server/chunks/[root-of-the-server]__7ee415fb._.js")

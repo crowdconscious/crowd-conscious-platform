@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from 'react'
 import CommunityMediaPanel from '@/components/community/CommunityMediaPanel'
-import JoinCommunityButton from '@/components/communities/JoinCommunityButton'
+import JoinCommunityButton from '@/components/community/communities/JoinCommunityButton'
 import SponsorsPanel from '@/components/community/SponsorsPanel'
 import CommunityPollsPanel from '@/components/community/CommunityPollsPanel'
 import CommunityEventsPanel from '@/components/community/CommunityEventsPanel'

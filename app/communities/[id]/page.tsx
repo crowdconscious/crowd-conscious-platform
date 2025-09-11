@@ -2,7 +2,7 @@ import { createClient } from '@/lib/supabase/server'
 import Sidebar from '@/components/shared/Sidebar'
 import Header from '@/components/shared/Header'
 import Link from 'next/link'
-import JoinCommunityButton from '@/components/communities/JoinCommunityButton'
+import JoinCommunityButton from '@/components/community/communities/JoinCommunityButton'
 import CommunityTabs from '@/components/community/CommunityTabs'
 
 export default async function CommunityDetailPage({ params }: { params: Promise<{ id: string }> }) {

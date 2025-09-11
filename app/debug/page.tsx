@@ -1,8 +1,8 @@
 'use client';
 
 import { useEffect } from 'react';
-import TestProfileCreation from '@/components/debug/TestProfileCreation';
-import ProfileDebug from '@/components/debug/ProfileDebug';
+import TestProfileCreation from '@/components/shared/debug/TestProfileCreation';
+import ProfileDebug from '@/components/shared/debug/ProfileDebug';
 
 export default function DebugPage() {
   useEffect(() => {

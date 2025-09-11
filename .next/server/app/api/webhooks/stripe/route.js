@@ -1,5 +1,5 @@
 var R=require("../../../../chunks/[turbopack]_runtime.js")("server/app/api/webhooks/stripe/route.js")
-R.c("server/chunks/[root-of-the-server]__93e799f6._.js")
+R.c("server/chunks/[root-of-the-server]__e46880ce._.js")
 R.c("server/chunks/[root-of-the-server]__800702ef._.js")
 R.c("server/chunks/node_modules_ae5569c2._.js")
 R.c("server/chunks/node_modules_next_92aaecbe._.js")
