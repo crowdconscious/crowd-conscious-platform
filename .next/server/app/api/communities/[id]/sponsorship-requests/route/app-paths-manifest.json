@@ -1,0 +1,3 @@
+{
+  "/api/communities/[id]/sponsorship-requests/route": "app/api/communities/[id]/sponsorship-requests/route.js"
+}

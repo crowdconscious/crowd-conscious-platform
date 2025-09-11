@@ -5215,6 +5215,7 @@ var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist
 var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f40$heroicons$2f$react$2f$24$2f$outline$2f$esm$2f$HeartIcon$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$export__default__as__HeartIcon$3e$__ = __turbopack_context__.i("[project]/node_modules/@heroicons/react/24/outline/esm/HeartIcon.js [app-ssr] (ecmascript) <export default as HeartIcon>");
 var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f40$heroicons$2f$react$2f$24$2f$outline$2f$esm$2f$CheckCircleIcon$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$export__default__as__CheckCircleIcon$3e$__ = __turbopack_context__.i("[project]/node_modules/@heroicons/react/24/outline/esm/CheckCircleIcon.js [app-ssr] (ecmascript) <export default as CheckCircleIcon>");
 var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f40$heroicons$2f$react$2f$24$2f$outline$2f$esm$2f$XCircleIcon$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$export__default__as__XCircleIcon$3e$__ = __turbopack_context__.i("[project]/node_modules/@heroicons/react/24/outline/esm/XCircleIcon.js [app-ssr] (ecmascript) <export default as XCircleIcon>");
+var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f40$heroicons$2f$react$2f$24$2f$outline$2f$esm$2f$ClockIcon$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$export__default__as__ClockIcon$3e$__ = __turbopack_context__.i("[project]/node_modules/@heroicons/react/24/outline/esm/ClockIcon.js [app-ssr] (ecmascript) <export default as ClockIcon>");
 var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f40$heroicons$2f$react$2f$24$2f$outline$2f$esm$2f$CurrencyDollarIcon$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$export__default__as__CurrencyDollarIcon$3e$__ = __turbopack_context__.i("[project]/node_modules/@heroicons/react/24/outline/esm/CurrencyDollarIcon.js [app-ssr] (ecmascript) <export default as CurrencyDollarIcon>");
 var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f40$heroicons$2f$react$2f$24$2f$outline$2f$esm$2f$UsersIcon$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$export__default__as__UsersIcon$3e$__ = __turbopack_context__.i("[project]/node_modules/@heroicons/react/24/outline/esm/UsersIcon.js [app-ssr] (ecmascript) <export default as UsersIcon>");
 var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f40$heroicons$2f$react$2f$24$2f$outline$2f$esm$2f$CalendarDaysIcon$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$export__default__as__CalendarDaysIcon$3e$__ = __turbopack_context__.i("[project]/node_modules/@heroicons/react/24/outline/esm/CalendarDaysIcon.js [app-ssr] (ecmascript) <export default as CalendarDaysIcon>");
@@ -5240,6 +5241,12 @@ function SponsorshipRequestsTab({ communityId, userRole }) {
             const response = await fetch(`/api/communities/${communityId}/sponsorship-requests`);
             const data = await response.json();
             if (!response.ok) {
+                // Check if it's a table doesn't exist error
+                if (data.error && (data.error.includes('does not exist') || data.error.includes('relation') || data.error.includes('sponsorship_requests'))) {
+                    console.log('Sponsorship requests table not yet created, showing setup message');
+                    setError('setup_required');
+                    return;
+                }
                 throw new Error(data.error || 'Failed to fetch requests');
             }
             setRequests(data.requests);
@@ -5320,7 +5327,7 @@ function SponsorshipRequestsTab({ communityId, userRole }) {
                     className: "animate-spin rounded-full h-8 w-8 border-b-2 border-primary"
                 }, void 0, false, {
                     fileName: "[project]/components/community/SponsorshipRequestsTab.tsx",
-                    lineNumber: 151,
+                    lineNumber: 161,
                     columnNumber: 9
                 }, this),
                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -5328,13 +5335,120 @@ function SponsorshipRequestsTab({ communityId, userRole }) {
                     children: "Loading sponsorship requests..."
                 }, void 0, false, {
                     fileName: "[project]/components/community/SponsorshipRequestsTab.tsx",
-                    lineNumber: 152,
+                    lineNumber: 162,
                     columnNumber: 9
                 }, this)
             ]
         }, void 0, true, {
             fileName: "[project]/components/community/SponsorshipRequestsTab.tsx",
-            lineNumber: 150,
+            lineNumber: 160,
+            columnNumber: 7
+        }, this);
+    }
+    if (error === 'setup_required') {
+        return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+            className: "bg-blue-50 dark:bg-blue-900/20 border border-blue-200 dark:border-blue-800 rounded-lg p-8",
+            children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                className: "text-center",
+                children: [
+                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f40$heroicons$2f$react$2f$24$2f$outline$2f$esm$2f$ClockIcon$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$export__default__as__ClockIcon$3e$__["ClockIcon"], {
+                        className: "h-16 w-16 text-blue-500 mx-auto mb-4"
+                    }, void 0, false, {
+                        fileName: "[project]/components/community/SponsorshipRequestsTab.tsx",
+                        lineNumber: 171,
+                        columnNumber: 11
+                    }, this),
+                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("h3", {
+                        className: "text-xl font-semibold text-blue-800 dark:text-blue-400 mb-2",
+                        children: "Sponsorship System Setup Required"
+                    }, void 0, false, {
+                        fileName: "[project]/components/community/SponsorshipRequestsTab.tsx",
+                        lineNumber: 172,
+                        columnNumber: 11
+                    }, this),
+                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
+                        className: "text-blue-700 dark:text-blue-300 mb-6",
+                        children: "The sponsorship request system needs to be set up in your database. This is a one-time setup process."
+                    }, void 0, false, {
+                        fileName: "[project]/components/community/SponsorshipRequestsTab.tsx",
+                        lineNumber: 173,
+                        columnNumber: 11
+                    }, this),
+                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                        className: "bg-blue-100 dark:bg-blue-800 rounded-lg p-4 text-left",
+                        children: [
+                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
+                                className: "text-sm font-semibold text-blue-800 dark:text-blue-200 mb-2",
+                                children: "Admin Setup Instructions:"
+                            }, void 0, false, {
+                                fileName: "[project]/components/community/SponsorshipRequestsTab.tsx",
+                                lineNumber: 177,
+                                columnNumber: 13
+                            }, this),
+                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("ol", {
+                                className: "text-sm text-blue-700 dark:text-blue-300 space-y-1",
+                                children: [
+                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("li", {
+                                        children: "1. Go to your Supabase Dashboard → SQL Editor"
+                                    }, void 0, false, {
+                                        fileName: "[project]/components/community/SponsorshipRequestsTab.tsx",
+                                        lineNumber: 179,
+                                        columnNumber: 15
+                                    }, this),
+                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("li", {
+                                        children: [
+                                            "2. Run the migration file: ",
+                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("code", {
+                                                className: "bg-blue-200 dark:bg-blue-700 px-1 rounded",
+                                                children: "supabase/migrations/20250911000000_create_sponsorship_requests.sql"
+                                            }, void 0, false, {
+                                                fileName: "[project]/components/community/SponsorshipRequestsTab.tsx",
+                                                lineNumber: 180,
+                                                columnNumber: 46
+                                            }, this)
+                                        ]
+                                    }, void 0, true, {
+                                        fileName: "[project]/components/community/SponsorshipRequestsTab.tsx",
+                                        lineNumber: 180,
+                                        columnNumber: 15
+                                    }, this),
+                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("li", {
+                                        children: "3. Refresh this page to start receiving sponsorship requests"
+                                    }, void 0, false, {
+                                        fileName: "[project]/components/community/SponsorshipRequestsTab.tsx",
+                                        lineNumber: 181,
+                                        columnNumber: 15
+                                    }, this)
+                                ]
+                            }, void 0, true, {
+                                fileName: "[project]/components/community/SponsorshipRequestsTab.tsx",
+                                lineNumber: 178,
+                                columnNumber: 13
+                            }, this)
+                        ]
+                    }, void 0, true, {
+                        fileName: "[project]/components/community/SponsorshipRequestsTab.tsx",
+                        lineNumber: 176,
+                        columnNumber: 11
+                    }, this),
+                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
+                        onClick: ()=>window.location.reload(),
+                        className: "mt-4 btn btn-primary",
+                        children: "Refresh Page"
+                    }, void 0, false, {
+                        fileName: "[project]/components/community/SponsorshipRequestsTab.tsx",
+                        lineNumber: 184,
+                        columnNumber: 11
+                    }, this)
+                ]
+            }, void 0, true, {
+                fileName: "[project]/components/community/SponsorshipRequestsTab.tsx",
+                lineNumber: 170,
+                columnNumber: 9
+            }, this)
+        }, void 0, false, {
+            fileName: "[project]/components/community/SponsorshipRequestsTab.tsx",
+            lineNumber: 169,
             columnNumber: 7
         }, this);
     }
@@ -5348,7 +5462,7 @@ function SponsorshipRequestsTab({ communityId, userRole }) {
                         className: "h-6 w-6 text-red-500"
                     }, void 0, false, {
                         fileName: "[project]/components/community/SponsorshipRequestsTab.tsx",
-                        lineNumber: 161,
+                        lineNumber: 199,
                         columnNumber: 11
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -5358,7 +5472,7 @@ function SponsorshipRequestsTab({ communityId, userRole }) {
                                 children: "Error Loading Requests"
                             }, void 0, false, {
                                 fileName: "[project]/components/community/SponsorshipRequestsTab.tsx",
-                                lineNumber: 163,
+                                lineNumber: 201,
                                 columnNumber: 13
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -5366,24 +5480,24 @@ function SponsorshipRequestsTab({ communityId, userRole }) {
                                 children: error
                             }, void 0, false, {
                                 fileName: "[project]/components/community/SponsorshipRequestsTab.tsx",
-                                lineNumber: 164,
+                                lineNumber: 202,
                                 columnNumber: 13
                             }, this)
                         ]
                     }, void 0, true, {
                         fileName: "[project]/components/community/SponsorshipRequestsTab.tsx",
-                        lineNumber: 162,
+                        lineNumber: 200,
                         columnNumber: 11
                     }, this)
                 ]
             }, void 0, true, {
                 fileName: "[project]/components/community/SponsorshipRequestsTab.tsx",
-                lineNumber: 160,
+                lineNumber: 198,
                 columnNumber: 9
             }, this)
         }, void 0, false, {
             fileName: "[project]/components/community/SponsorshipRequestsTab.tsx",
-            lineNumber: 159,
+            lineNumber: 197,
             columnNumber: 7
         }, this);
     }
@@ -5395,7 +5509,7 @@ function SponsorshipRequestsTab({ communityId, userRole }) {
                     className: "h-16 w-16 text-gray-300 mx-auto mb-4"
                 }, void 0, false, {
                     fileName: "[project]/components/community/SponsorshipRequestsTab.tsx",
-                    lineNumber: 174,
+                    lineNumber: 212,
                     columnNumber: 9
                 }, this),
                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("h3", {
@@ -5403,7 +5517,7 @@ function SponsorshipRequestsTab({ communityId, userRole }) {
                     children: "No Sponsorship Requests"
                 }, void 0, false, {
                     fileName: "[project]/components/community/SponsorshipRequestsTab.tsx",
-                    lineNumber: 175,
+                    lineNumber: 213,
                     columnNumber: 9
                 }, this),
                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -5411,13 +5525,13 @@ function SponsorshipRequestsTab({ communityId, userRole }) {
                     children: "When brands submit sponsorship requests for your community needs, they'll appear here for review."
                 }, void 0, false, {
                     fileName: "[project]/components/community/SponsorshipRequestsTab.tsx",
-                    lineNumber: 176,
+                    lineNumber: 214,
                     columnNumber: 9
                 }, this)
             ]
         }, void 0, true, {
             fileName: "[project]/components/community/SponsorshipRequestsTab.tsx",
-            lineNumber: 173,
+            lineNumber: 211,
             columnNumber: 7
         }, this);
     }
@@ -5432,7 +5546,7 @@ function SponsorshipRequestsTab({ communityId, userRole }) {
                         children: "Sponsorship Requests"
                     }, void 0, false, {
                         fileName: "[project]/components/community/SponsorshipRequestsTab.tsx",
-                        lineNumber: 186,
+                        lineNumber: 224,
                         columnNumber: 9
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -5444,13 +5558,13 @@ function SponsorshipRequestsTab({ communityId, userRole }) {
                         ]
                     }, void 0, true, {
                         fileName: "[project]/components/community/SponsorshipRequestsTab.tsx",
-                        lineNumber: 187,
+                        lineNumber: 225,
                         columnNumber: 9
                     }, this)
                 ]
             }, void 0, true, {
                 fileName: "[project]/components/community/SponsorshipRequestsTab.tsx",
-                lineNumber: 185,
+                lineNumber: 223,
                 columnNumber: 7
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -5474,18 +5588,18 @@ function SponsorshipRequestsTab({ communityId, userRole }) {
                                                         className: "w-12 h-12 rounded-full object-cover"
                                                     }, void 0, false, {
                                                         fileName: "[project]/components/community/SponsorshipRequestsTab.tsx",
-                                                        lineNumber: 201,
+                                                        lineNumber: 239,
                                                         columnNumber: 23
                                                     }, this) : /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f40$heroicons$2f$react$2f$24$2f$outline$2f$esm$2f$HeartIcon$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$export__default__as__HeartIcon$3e$__["HeartIcon"], {
                                                         className: "h-6 w-6 text-primary"
                                                     }, void 0, false, {
                                                         fileName: "[project]/components/community/SponsorshipRequestsTab.tsx",
-                                                        lineNumber: 207,
+                                                        lineNumber: 245,
                                                         columnNumber: 23
                                                     }, this)
                                                 }, void 0, false, {
                                                     fileName: "[project]/components/community/SponsorshipRequestsTab.tsx",
-                                                    lineNumber: 199,
+                                                    lineNumber: 237,
                                                     columnNumber: 19
                                                 }, this),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -5496,7 +5610,7 @@ function SponsorshipRequestsTab({ communityId, userRole }) {
                                                             children: request.sponsor_name
                                                         }, void 0, false, {
                                                             fileName: "[project]/components/community/SponsorshipRequestsTab.tsx",
-                                                            lineNumber: 211,
+                                                            lineNumber: 249,
                                                             columnNumber: 21
                                                         }, this),
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -5504,7 +5618,7 @@ function SponsorshipRequestsTab({ communityId, userRole }) {
                                                             children: request.sponsor_email
                                                         }, void 0, false, {
                                                             fileName: "[project]/components/community/SponsorshipRequestsTab.tsx",
-                                                            lineNumber: 212,
+                                                            lineNumber: 250,
                                                             columnNumber: 21
                                                         }, this),
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -5516,25 +5630,25 @@ function SponsorshipRequestsTab({ communityId, userRole }) {
                                                                     children: request.need_title
                                                                 }, void 0, false, {
                                                                     fileName: "[project]/components/community/SponsorshipRequestsTab.tsx",
-                                                                    lineNumber: 214,
+                                                                    lineNumber: 252,
                                                                     columnNumber: 41
                                                                 }, this)
                                                             ]
                                                         }, void 0, true, {
                                                             fileName: "[project]/components/community/SponsorshipRequestsTab.tsx",
-                                                            lineNumber: 213,
+                                                            lineNumber: 251,
                                                             columnNumber: 21
                                                         }, this)
                                                     ]
                                                 }, void 0, true, {
                                                     fileName: "[project]/components/community/SponsorshipRequestsTab.tsx",
-                                                    lineNumber: 210,
+                                                    lineNumber: 248,
                                                     columnNumber: 19
                                                 }, this)
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/components/community/SponsorshipRequestsTab.tsx",
-                                            lineNumber: 198,
+                                            lineNumber: 236,
                                             columnNumber: 17
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -5542,18 +5656,18 @@ function SponsorshipRequestsTab({ communityId, userRole }) {
                                             children: request.status.charAt(0).toUpperCase() + request.status.slice(1).replace('_', ' ')
                                         }, void 0, false, {
                                             fileName: "[project]/components/community/SponsorshipRequestsTab.tsx",
-                                            lineNumber: 218,
+                                            lineNumber: 256,
                                             columnNumber: 17
                                         }, this)
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/components/community/SponsorshipRequestsTab.tsx",
-                                    lineNumber: 197,
+                                    lineNumber: 235,
                                     columnNumber: 15
                                 }, this)
                             }, void 0, false, {
                                 fileName: "[project]/components/community/SponsorshipRequestsTab.tsx",
-                                lineNumber: 196,
+                                lineNumber: 234,
                                 columnNumber: 13
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -5572,14 +5686,14 @@ function SponsorshipRequestsTab({ communityId, userRole }) {
                                                                 className: "h-5 w-5"
                                                             }, void 0, false, {
                                                                 fileName: "[project]/components/community/SponsorshipRequestsTab.tsx",
-                                                                lineNumber: 230,
+                                                                lineNumber: 268,
                                                                 columnNumber: 21
                                                             }, this),
                                                             "Financial Details"
                                                         ]
                                                     }, void 0, true, {
                                                         fileName: "[project]/components/community/SponsorshipRequestsTab.tsx",
-                                                        lineNumber: 229,
+                                                        lineNumber: 267,
                                                         columnNumber: 19
                                                     }, this),
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -5593,7 +5707,7 @@ function SponsorshipRequestsTab({ communityId, userRole }) {
                                                                         children: "Proposed Amount:"
                                                                     }, void 0, false, {
                                                                         fileName: "[project]/components/community/SponsorshipRequestsTab.tsx",
-                                                                        lineNumber: 235,
+                                                                        lineNumber: 273,
                                                                         columnNumber: 23
                                                                     }, this),
                                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -5604,13 +5718,13 @@ function SponsorshipRequestsTab({ communityId, userRole }) {
                                                                         }).format(request.proposed_amount)
                                                                     }, void 0, false, {
                                                                         fileName: "[project]/components/community/SponsorshipRequestsTab.tsx",
-                                                                        lineNumber: 236,
+                                                                        lineNumber: 274,
                                                                         columnNumber: 23
                                                                     }, this)
                                                                 ]
                                                             }, void 0, true, {
                                                                 fileName: "[project]/components/community/SponsorshipRequestsTab.tsx",
-                                                                lineNumber: 234,
+                                                                lineNumber: 272,
                                                                 columnNumber: 21
                                                             }, this),
                                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -5621,7 +5735,7 @@ function SponsorshipRequestsTab({ communityId, userRole }) {
                                                                         children: "Platform Fee (15%):"
                                                                     }, void 0, false, {
                                                                         fileName: "[project]/components/community/SponsorshipRequestsTab.tsx",
-                                                                        lineNumber: 244,
+                                                                        lineNumber: 282,
                                                                         columnNumber: 23
                                                                     }, this),
                                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -5632,13 +5746,13 @@ function SponsorshipRequestsTab({ communityId, userRole }) {
                                                                         }).format(request.platform_commission)
                                                                     }, void 0, false, {
                                                                         fileName: "[project]/components/community/SponsorshipRequestsTab.tsx",
-                                                                        lineNumber: 245,
+                                                                        lineNumber: 283,
                                                                         columnNumber: 23
                                                                     }, this)
                                                                 ]
                                                             }, void 0, true, {
                                                                 fileName: "[project]/components/community/SponsorshipRequestsTab.tsx",
-                                                                lineNumber: 243,
+                                                                lineNumber: 281,
                                                                 columnNumber: 21
                                                             }, this),
                                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -5649,7 +5763,7 @@ function SponsorshipRequestsTab({ communityId, userRole }) {
                                                                         children: "Community Receives:"
                                                                     }, void 0, false, {
                                                                         fileName: "[project]/components/community/SponsorshipRequestsTab.tsx",
-                                                                        lineNumber: 253,
+                                                                        lineNumber: 291,
                                                                         columnNumber: 23
                                                                     }, this),
                                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -5660,25 +5774,25 @@ function SponsorshipRequestsTab({ communityId, userRole }) {
                                                                         }).format(request.net_amount)
                                                                     }, void 0, false, {
                                                                         fileName: "[project]/components/community/SponsorshipRequestsTab.tsx",
-                                                                        lineNumber: 254,
+                                                                        lineNumber: 292,
                                                                         columnNumber: 23
                                                                     }, this)
                                                                 ]
                                                             }, void 0, true, {
                                                                 fileName: "[project]/components/community/SponsorshipRequestsTab.tsx",
-                                                                lineNumber: 252,
+                                                                lineNumber: 290,
                                                                 columnNumber: 21
                                                             }, this)
                                                         ]
                                                     }, void 0, true, {
                                                         fileName: "[project]/components/community/SponsorshipRequestsTab.tsx",
-                                                        lineNumber: 233,
+                                                        lineNumber: 271,
                                                         columnNumber: 19
                                                     }, this)
                                                 ]
                                             }, void 0, true, {
                                                 fileName: "[project]/components/community/SponsorshipRequestsTab.tsx",
-                                                lineNumber: 228,
+                                                lineNumber: 266,
                                                 columnNumber: 17
                                             }, this),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -5691,14 +5805,14 @@ function SponsorshipRequestsTab({ communityId, userRole }) {
                                                                 className: "h-5 w-5"
                                                             }, void 0, false, {
                                                                 fileName: "[project]/components/community/SponsorshipRequestsTab.tsx",
-                                                                lineNumber: 267,
+                                                                lineNumber: 305,
                                                                 columnNumber: 21
                                                             }, this),
                                                             "Community Review"
                                                         ]
                                                     }, void 0, true, {
                                                         fileName: "[project]/components/community/SponsorshipRequestsTab.tsx",
-                                                        lineNumber: 266,
+                                                        lineNumber: 304,
                                                         columnNumber: 19
                                                     }, this),
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -5712,7 +5826,7 @@ function SponsorshipRequestsTab({ communityId, userRole }) {
                                                                         children: "Approve Votes:"
                                                                     }, void 0, false, {
                                                                         fileName: "[project]/components/community/SponsorshipRequestsTab.tsx",
-                                                                        lineNumber: 272,
+                                                                        lineNumber: 310,
                                                                         columnNumber: 23
                                                                     }, this),
                                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -5724,13 +5838,13 @@ function SponsorshipRequestsTab({ communityId, userRole }) {
                                                                         ]
                                                                     }, void 0, true, {
                                                                         fileName: "[project]/components/community/SponsorshipRequestsTab.tsx",
-                                                                        lineNumber: 273,
+                                                                        lineNumber: 311,
                                                                         columnNumber: 23
                                                                     }, this)
                                                                 ]
                                                             }, void 0, true, {
                                                                 fileName: "[project]/components/community/SponsorshipRequestsTab.tsx",
-                                                                lineNumber: 271,
+                                                                lineNumber: 309,
                                                                 columnNumber: 21
                                                             }, this),
                                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -5741,7 +5855,7 @@ function SponsorshipRequestsTab({ communityId, userRole }) {
                                                                         children: "Reject Votes:"
                                                                     }, void 0, false, {
                                                                         fileName: "[project]/components/community/SponsorshipRequestsTab.tsx",
-                                                                        lineNumber: 278,
+                                                                        lineNumber: 316,
                                                                         columnNumber: 23
                                                                     }, this),
                                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -5753,13 +5867,13 @@ function SponsorshipRequestsTab({ communityId, userRole }) {
                                                                         ]
                                                                     }, void 0, true, {
                                                                         fileName: "[project]/components/community/SponsorshipRequestsTab.tsx",
-                                                                        lineNumber: 279,
+                                                                        lineNumber: 317,
                                                                         columnNumber: 23
                                                                     }, this)
                                                                 ]
                                                             }, void 0, true, {
                                                                 fileName: "[project]/components/community/SponsorshipRequestsTab.tsx",
-                                                                lineNumber: 277,
+                                                                lineNumber: 315,
                                                                 columnNumber: 21
                                                             }, this),
                                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -5770,7 +5884,7 @@ function SponsorshipRequestsTab({ communityId, userRole }) {
                                                                         children: "Deadline:"
                                                                     }, void 0, false, {
                                                                         fileName: "[project]/components/community/SponsorshipRequestsTab.tsx",
-                                                                        lineNumber: 284,
+                                                                        lineNumber: 322,
                                                                         columnNumber: 23
                                                                     }, this),
                                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -5778,31 +5892,31 @@ function SponsorshipRequestsTab({ communityId, userRole }) {
                                                                         children: new Date(request.review_deadline).toLocaleDateString()
                                                                     }, void 0, false, {
                                                                         fileName: "[project]/components/community/SponsorshipRequestsTab.tsx",
-                                                                        lineNumber: 285,
+                                                                        lineNumber: 323,
                                                                         columnNumber: 23
                                                                     }, this)
                                                                 ]
                                                             }, void 0, true, {
                                                                 fileName: "[project]/components/community/SponsorshipRequestsTab.tsx",
-                                                                lineNumber: 283,
+                                                                lineNumber: 321,
                                                                 columnNumber: 21
                                                             }, this)
                                                         ]
                                                     }, void 0, true, {
                                                         fileName: "[project]/components/community/SponsorshipRequestsTab.tsx",
-                                                        lineNumber: 270,
+                                                        lineNumber: 308,
                                                         columnNumber: 19
                                                     }, this)
                                                 ]
                                             }, void 0, true, {
                                                 fileName: "[project]/components/community/SponsorshipRequestsTab.tsx",
-                                                lineNumber: 265,
+                                                lineNumber: 303,
                                                 columnNumber: 17
                                             }, this)
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/components/community/SponsorshipRequestsTab.tsx",
-                                        lineNumber: 226,
+                                        lineNumber: 264,
                                         columnNumber: 15
                                     }, this),
                                     request.message && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -5815,14 +5929,14 @@ function SponsorshipRequestsTab({ communityId, userRole }) {
                                                         className: "h-5 w-5"
                                                     }, void 0, false, {
                                                         fileName: "[project]/components/community/SponsorshipRequestsTab.tsx",
-                                                        lineNumber: 297,
+                                                        lineNumber: 335,
                                                         columnNumber: 21
                                                     }, this),
                                                     "Message from Brand"
                                                 ]
                                             }, void 0, true, {
                                                 fileName: "[project]/components/community/SponsorshipRequestsTab.tsx",
-                                                lineNumber: 296,
+                                                lineNumber: 334,
                                                 columnNumber: 19
                                             }, this),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -5832,18 +5946,18 @@ function SponsorshipRequestsTab({ communityId, userRole }) {
                                                     children: request.message
                                                 }, void 0, false, {
                                                     fileName: "[project]/components/community/SponsorshipRequestsTab.tsx",
-                                                    lineNumber: 301,
+                                                    lineNumber: 339,
                                                     columnNumber: 21
                                                 }, this)
                                             }, void 0, false, {
                                                 fileName: "[project]/components/community/SponsorshipRequestsTab.tsx",
-                                                lineNumber: 300,
+                                                lineNumber: 338,
                                                 columnNumber: 19
                                             }, this)
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/components/community/SponsorshipRequestsTab.tsx",
-                                        lineNumber: 295,
+                                        lineNumber: 333,
                                         columnNumber: 17
                                     }, this),
                                     request.status === 'pending' || request.status === 'under_review' ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -5861,14 +5975,14 @@ function SponsorshipRequestsTab({ communityId, userRole }) {
                                                                 className: "h-4 w-4"
                                                             }, void 0, false, {
                                                                 fileName: "[project]/components/community/SponsorshipRequestsTab.tsx",
-                                                                lineNumber: 316,
+                                                                lineNumber: 354,
                                                                 columnNumber: 23
                                                             }, this),
                                                             "Vote Approve"
                                                         ]
                                                     }, void 0, true, {
                                                         fileName: "[project]/components/community/SponsorshipRequestsTab.tsx",
-                                                        lineNumber: 311,
+                                                        lineNumber: 349,
                                                         columnNumber: 21
                                                     }, this),
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
@@ -5880,20 +5994,20 @@ function SponsorshipRequestsTab({ communityId, userRole }) {
                                                                 className: "h-4 w-4"
                                                             }, void 0, false, {
                                                                 fileName: "[project]/components/community/SponsorshipRequestsTab.tsx",
-                                                                lineNumber: 324,
+                                                                lineNumber: 362,
                                                                 columnNumber: 23
                                                             }, this),
                                                             "Vote Reject"
                                                         ]
                                                     }, void 0, true, {
                                                         fileName: "[project]/components/community/SponsorshipRequestsTab.tsx",
-                                                        lineNumber: 319,
+                                                        lineNumber: 357,
                                                         columnNumber: 21
                                                     }, this)
                                                 ]
                                             }, void 0, true, {
                                                 fileName: "[project]/components/community/SponsorshipRequestsTab.tsx",
-                                                lineNumber: 310,
+                                                lineNumber: 348,
                                                 columnNumber: 19
                                             }, this),
                                             (userRole === 'founder' || userRole === 'admin') && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -5908,14 +6022,14 @@ function SponsorshipRequestsTab({ communityId, userRole }) {
                                                                 className: "h-4 w-4"
                                                             }, void 0, false, {
                                                                 fileName: "[project]/components/community/SponsorshipRequestsTab.tsx",
-                                                                lineNumber: 337,
+                                                                lineNumber: 375,
                                                                 columnNumber: 25
                                                             }, this),
                                                             "Leader Approve"
                                                         ]
                                                     }, void 0, true, {
                                                         fileName: "[project]/components/community/SponsorshipRequestsTab.tsx",
-                                                        lineNumber: 332,
+                                                        lineNumber: 370,
                                                         columnNumber: 23
                                                     }, this),
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
@@ -5932,26 +6046,26 @@ function SponsorshipRequestsTab({ communityId, userRole }) {
                                                                 className: "h-4 w-4"
                                                             }, void 0, false, {
                                                                 fileName: "[project]/components/community/SponsorshipRequestsTab.tsx",
-                                                                lineNumber: 350,
+                                                                lineNumber: 388,
                                                                 columnNumber: 25
                                                             }, this),
                                                             "Leader Reject"
                                                         ]
                                                     }, void 0, true, {
                                                         fileName: "[project]/components/community/SponsorshipRequestsTab.tsx",
-                                                        lineNumber: 340,
+                                                        lineNumber: 378,
                                                         columnNumber: 23
                                                     }, this)
                                                 ]
                                             }, void 0, true, {
                                                 fileName: "[project]/components/community/SponsorshipRequestsTab.tsx",
-                                                lineNumber: 331,
+                                                lineNumber: 369,
                                                 columnNumber: 21
                                             }, this)
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/components/community/SponsorshipRequestsTab.tsx",
-                                        lineNumber: 308,
+                                        lineNumber: 346,
                                         columnNumber: 17
                                     }, this) : /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                                         className: "text-center py-4",
@@ -5963,14 +6077,14 @@ function SponsorshipRequestsTab({ communityId, userRole }) {
                                                         className: "h-5 w-5"
                                                     }, void 0, false, {
                                                         fileName: "[project]/components/community/SponsorshipRequestsTab.tsx",
-                                                        lineNumber: 360,
+                                                        lineNumber: 398,
                                                         columnNumber: 23
                                                     }, this),
                                                     "Request approved! Payment processing will begin."
                                                 ]
                                             }, void 0, true, {
                                                 fileName: "[project]/components/community/SponsorshipRequestsTab.tsx",
-                                                lineNumber: 359,
+                                                lineNumber: 397,
                                                 columnNumber: 21
                                             }, this),
                                             request.status === 'rejected' && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -5983,14 +6097,14 @@ function SponsorshipRequestsTab({ communityId, userRole }) {
                                                                 className: "h-5 w-5"
                                                             }, void 0, false, {
                                                                 fileName: "[project]/components/community/SponsorshipRequestsTab.tsx",
-                                                                lineNumber: 367,
+                                                                lineNumber: 405,
                                                                 columnNumber: 25
                                                             }, this),
                                                             "Request rejected"
                                                         ]
                                                     }, void 0, true, {
                                                         fileName: "[project]/components/community/SponsorshipRequestsTab.tsx",
-                                                        lineNumber: 366,
+                                                        lineNumber: 404,
                                                         columnNumber: 23
                                                     }, this),
                                                     request.rejection_reason && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -6001,19 +6115,19 @@ function SponsorshipRequestsTab({ communityId, userRole }) {
                                                         ]
                                                     }, void 0, true, {
                                                         fileName: "[project]/components/community/SponsorshipRequestsTab.tsx",
-                                                        lineNumber: 371,
+                                                        lineNumber: 409,
                                                         columnNumber: 25
                                                     }, this)
                                                 ]
                                             }, void 0, true, {
                                                 fileName: "[project]/components/community/SponsorshipRequestsTab.tsx",
-                                                lineNumber: 365,
+                                                lineNumber: 403,
                                                 columnNumber: 21
                                             }, this)
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/components/community/SponsorshipRequestsTab.tsx",
-                                        lineNumber: 357,
+                                        lineNumber: 395,
                                         columnNumber: 17
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -6026,7 +6140,7 @@ function SponsorshipRequestsTab({ communityId, userRole }) {
                                                         className: "h-4 w-4"
                                                     }, void 0, false, {
                                                         fileName: "[project]/components/community/SponsorshipRequestsTab.tsx",
-                                                        lineNumber: 381,
+                                                        lineNumber: 419,
                                                         columnNumber: 19
                                                     }, this),
                                                     "Submitted ",
@@ -6034,7 +6148,7 @@ function SponsorshipRequestsTab({ communityId, userRole }) {
                                                 ]
                                             }, void 0, true, {
                                                 fileName: "[project]/components/community/SponsorshipRequestsTab.tsx",
-                                                lineNumber: 380,
+                                                lineNumber: 418,
                                                 columnNumber: 17
                                             }, this),
                                             actionLoading === request.id && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -6044,43 +6158,43 @@ function SponsorshipRequestsTab({ communityId, userRole }) {
                                                         className: "w-3 h-3 border border-gray-300 border-t-primary rounded-full animate-spin"
                                                     }, void 0, false, {
                                                         fileName: "[project]/components/community/SponsorshipRequestsTab.tsx",
-                                                        lineNumber: 386,
+                                                        lineNumber: 424,
                                                         columnNumber: 21
                                                     }, this),
                                                     "Processing..."
                                                 ]
                                             }, void 0, true, {
                                                 fileName: "[project]/components/community/SponsorshipRequestsTab.tsx",
-                                                lineNumber: 385,
+                                                lineNumber: 423,
                                                 columnNumber: 19
                                             }, this)
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/components/community/SponsorshipRequestsTab.tsx",
-                                        lineNumber: 379,
+                                        lineNumber: 417,
                                         columnNumber: 15
                                     }, this)
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/components/community/SponsorshipRequestsTab.tsx",
-                                lineNumber: 225,
+                                lineNumber: 263,
                                 columnNumber: 13
                             }, this)
                         ]
                     }, request.id, true, {
                         fileName: "[project]/components/community/SponsorshipRequestsTab.tsx",
-                        lineNumber: 194,
+                        lineNumber: 232,
                         columnNumber: 11
                     }, this))
             }, void 0, false, {
                 fileName: "[project]/components/community/SponsorshipRequestsTab.tsx",
-                lineNumber: 192,
+                lineNumber: 230,
                 columnNumber: 7
             }, this)
         ]
     }, void 0, true, {
         fileName: "[project]/components/community/SponsorshipRequestsTab.tsx",
-        lineNumber: 184,
+        lineNumber: 222,
         columnNumber: 5
     }, this);
 }

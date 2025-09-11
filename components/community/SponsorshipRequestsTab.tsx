@@ -69,6 +69,16 @@ export default function SponsorshipRequestsTab({ communityId, userRole }: Sponso
       const data = await response.json();
       
       if (!response.ok) {
+        // Check if it's a table doesn't exist error
+        if (data.error && (
+          data.error.includes('does not exist') || 
+          data.error.includes('relation') || 
+          data.error.includes('sponsorship_requests')
+        )) {
+          console.log('Sponsorship requests table not yet created, showing setup message');
+          setError('setup_required');
+          return;
+        }
         throw new Error(data.error || 'Failed to fetch requests');
       }
       
@@ -150,6 +160,34 @@ export default function SponsorshipRequestsTab({ communityId, userRole }: Sponso
       <div className="flex items-center justify-center py-12">
         <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-primary"></div>
         <span className="ml-3 text-medium-contrast">Loading sponsorship requests...</span>
+      </div>
+    );
+  }
+
+  if (error === 'setup_required') {
+    return (
+      <div className="bg-blue-50 dark:bg-blue-900/20 border border-blue-200 dark:border-blue-800 rounded-lg p-8">
+        <div className="text-center">
+          <ClockIcon className="h-16 w-16 text-blue-500 mx-auto mb-4" />
+          <h3 className="text-xl font-semibold text-blue-800 dark:text-blue-400 mb-2">Sponsorship System Setup Required</h3>
+          <p className="text-blue-700 dark:text-blue-300 mb-6">
+            The sponsorship request system needs to be set up in your database. This is a one-time setup process.
+          </p>
+          <div className="bg-blue-100 dark:bg-blue-800 rounded-lg p-4 text-left">
+            <p className="text-sm font-semibold text-blue-800 dark:text-blue-200 mb-2">Admin Setup Instructions:</p>
+            <ol className="text-sm text-blue-700 dark:text-blue-300 space-y-1">
+              <li>1. Go to your Supabase Dashboard → SQL Editor</li>
+              <li>2. Run the migration file: <code className="bg-blue-200 dark:bg-blue-700 px-1 rounded">supabase/migrations/20250911000000_create_sponsorship_requests.sql</code></li>
+              <li>3. Refresh this page to start receiving sponsorship requests</li>
+            </ol>
+          </div>
+          <button 
+            onClick={() => window.location.reload()} 
+            className="mt-4 btn btn-primary"
+          >
+            Refresh Page
+          </button>
+        </div>
       </div>
     );
   }

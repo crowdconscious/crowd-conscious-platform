@@ -7,6 +7,7 @@
   "/api/communities/[id]/needs/[needId]/sponsor/route": "app/api/communities/[id]/needs/[needId]/sponsor/route.js",
   "/api/communities/[id]/needs/route": "app/api/communities/[id]/needs/route.js",
   "/api/communities/[id]/sponsors/route": "app/api/communities/[id]/sponsors/route.js",
+  "/api/communities/[id]/sponsorship-requests/route": "app/api/communities/[id]/sponsorship-requests/route.js",
   "/api/communities/map/route": "app/api/communities/map/route.js",
   "/api/communities/membership-status/route": "app/api/communities/membership-status/route.js",
   "/auth/login/page": "app/auth/login/page.js",

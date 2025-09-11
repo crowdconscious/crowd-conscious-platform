@@ -67,6 +67,18 @@ export async function GET(
 
     if (error) {
       console.error('Error fetching sponsorship requests:', error);
+      
+      // Check if it's a table doesn't exist error
+      if (error.message && (
+        error.message.includes('does not exist') ||
+        error.message.includes('relation') ||
+        error.message.includes('sponsorship_requests')
+      )) {
+        return NextResponse.json({ 
+          error: 'Sponsorship requests table does not exist. Please run the database migration.' 
+        }, { status: 500 });
+      }
+      
       return NextResponse.json({ error: 'Failed to fetch sponsorship requests' }, { status: 500 });
     }
 
