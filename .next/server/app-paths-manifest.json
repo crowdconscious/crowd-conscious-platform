@@ -12,6 +12,7 @@
   "/brand-portal/impact/page": "app/brand-portal/impact/page.js",
   "/brand-portal/page": "app/brand-portal/page.js",
   "/communities/[id]/page": "app/communities/[id]/page.js",
+  "/communities/create/page": "app/communities/create/page.js",
   "/communities/page": "app/communities/page.js",
   "/dashboard/admin/page": "app/dashboard/admin/page.js",
   "/dashboard/brand/page": "app/dashboard/brand/page.js",

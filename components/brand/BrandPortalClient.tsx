@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
-import Link from 'next/link';
+import SponsorshipModal from '@/components/community/SponsorshipModal';
 
 type CommunityNeed = {
   id: string;
@@ -49,6 +49,8 @@ export default function BrandPortalClient({ initialNeeds }: BrandPortalClientPro
   const [filterCoreValue, setFilterCoreValue] = useState<string>('');
   const [filterUrgency, setFilterUrgency] = useState<string>('');
   const [sortBy, setSortBy] = useState<'newest' | 'urgent' | 'funding'>('newest');
+  const [selectedNeed, setSelectedNeed] = useState<CommunityNeed | null>(null);
+  const [showSponsorshipModal, setShowSponsorshipModal] = useState(false);
 
   // Filter and sort needs
   const filteredNeeds = initialNeeds
@@ -222,17 +224,38 @@ export default function BrandPortalClient({ initialNeeds }: BrandPortalClientPro
                     <div>{need.location_specific}</div>
                   )}
                 </div>
-                <Link
-                  href={`/communities/${need.community.id}?tab=needs`}
+                <button
+                  onClick={() => {
+                    setSelectedNeed(need);
+                    setShowSponsorshipModal(true);
+                  }}
                   className="btn btn-primary px-6 py-3 font-semibold"
                 >
                   💰 Sponsor Now
-                </Link>
+                </button>
               </div>
             </div>
           ))}
         </div>
       )}
+
+      {/* Sponsorship Modal */}
+      <SponsorshipModal
+        open={showSponsorshipModal}
+        onClose={() => {
+          setShowSponsorshipModal(false);
+          setSelectedNeed(null);
+        }}
+        need={selectedNeed ? {
+          id: selectedNeed.id,
+          title: selectedNeed.title,
+          funding_goal: selectedNeed.funding_goal,
+          current_funding: selectedNeed.current_funding,
+          currency: selectedNeed.currency,
+          funding_percentage: selectedNeed.funding_percentage
+        } : null}
+        communityId={selectedNeed?.community.id || ''}
+      />
     </div>
   );
 }
