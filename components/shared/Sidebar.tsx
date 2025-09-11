@@ -27,10 +27,10 @@ const getIndividualNavigation = (t: (key: string) => string) => [
 
 // Secondary navigation for BRANDS (sponsorship focus)
 const getBrandNavigation = (t: (key: string) => string) => [
-  { name: t('brandPortal'), href: '/brand-portal', icon: HomeIcon, key: 'brandPortal' },
-  { name: 'Community Needs', href: '/brand-portal/needs', icon: UsersIcon, key: 'communityNeeds' },
-  { name: t('sponsorships'), href: '/brand-portal/sponsorships', icon: MapIcon, key: 'sponsorships' },
-  { name: 'Certification', href: '/brand-portal/certification', icon: CogIcon, key: 'certification' },
+  { name: t('dashboard'), href: '/dashboard/brand', icon: HomeIcon, key: 'dashboard' },
+  { name: 'Community Needs', href: '/brand-portal', icon: UsersIcon, key: 'communityNeeds' },
+  { name: t('sponsorships'), href: '/map', icon: MapIcon, key: 'sponsorships' },
+  { name: t('impact'), href: '/brand-portal/impact', icon: TrophyIcon, key: 'impact' },
 ];
 
 // Admin navigation for PLATFORM ADMINISTRATORS

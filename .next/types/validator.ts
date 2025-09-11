@@ -107,6 +107,12 @@ type RouteHandlerConfig<Route extends AppRouteHandlerRoutes = AppRouteHandlerRou
   handler satisfies AppPageConfig<"/auth/signup">
 }
 
+// Validate ../../app/brand-portal/impact/page.tsx
+{
+  const handler = {} as typeof import("../../app/brand-portal/impact/page.js")
+  handler satisfies AppPageConfig<"/brand-portal/impact">
+}
+
 // Validate ../../app/brand-portal/page.tsx
 {
   const handler = {} as typeof import("../../app/brand-portal/page.js")

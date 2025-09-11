@@ -18,7 +18,6 @@ export async function POST(
     currency = 'USD',
     sponsor_name,
     sponsor_email,
-    sponsor_type = 'brand',
     message 
   } = await request.json()
 
@@ -54,17 +53,22 @@ export async function POST(
     }, { status: 400 })
   }
 
+  // Calculate platform fee (15%)
+  const amountInCents = Math.round(Number(amount) * 100);
+  const platformFee = Math.round(amountInCents * 0.15);
+  const netAmount = amountInCents - platformFee;
+
   const { data, error } = await supabase
-    .from('brand_sponsorships')
+    .from('sponsorships')
     .insert({
       need_id: needId,
-      sponsor_user_id: user.id,
-      sponsor_name: sponsor_name.trim(),
-      sponsor_email: sponsor_email.trim(),
-      sponsor_type,
-      amount: Number(amount),
+      brand_id: user.id,
+      community_id: id,
+      amount: amountInCents,
+      platform_fee: platformFee,
+      net_amount: netAmount,
       currency,
-      message: message?.trim() || null
+      payment_status: 'pending'
     })
     .select('id')
     .single()
@@ -76,7 +80,7 @@ export async function POST(
 
   return NextResponse.json({ 
     id: data?.id,
-    message: 'Sponsorship submitted for review'
+    message: 'Sponsorship request submitted successfully! The community will review your proposal.'
   })
 }
 
@@ -89,11 +93,11 @@ export async function GET(
   const { id, needId } = await params
 
   const { data: sponsorships, error } = await supabase
-    .from('brand_sponsorships')
+    .from('sponsorships')
     .select(`
-      id, sponsor_name, sponsor_type, amount, currency, message, status, 
-      created_at, approved_at, paid_at,
-      users!brand_sponsorships_sponsor_user_id_fkey(email)
+      id, amount, platform_fee, net_amount, currency, payment_status, 
+      created_at, completed_at,
+      profiles!sponsorships_brand_id_fkey(full_name, user_type)
     `)
     .eq('need_id', needId)
     .order('created_at', { ascending: false })

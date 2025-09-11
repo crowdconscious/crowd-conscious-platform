@@ -24,191 +24,30 @@ export default async function BrandDashboardPage() {
   }
 
   // Verify user type and get brand profile
-  const { data: profile } = await supabase
+  const { data: profile, error: profileError } = await supabase
     .from('profiles')
-    .select('user_type, full_name, company_name')
+    .select('user_type, full_name')
     .eq('id', user.id)
     .single();
 
   console.log('Brand dashboard - User ID:', user.id);
   console.log('Brand dashboard - Profile:', profile);
+  console.log('Brand dashboard - Profile Error:', profileError);
 
-  // Only redirect non-brands to individual dashboard
-  if (profile?.user_type !== 'brand') {
+  // Handle profile error or missing profile
+  if (profileError) {
+    console.error('Brand dashboard - Profile query error:', profileError);
+    redirect('/dashboard/individual');
+  }
+
+  // Only redirect non-brands to individual dashboard  
+  if (!profile || profile.user_type !== 'brand') {
+    console.log('Brand dashboard - Redirecting non-brand user:', { profile });
     redirect('/dashboard/individual');
   }
 
   // Fetch real brand data from Supabase
   const brandData = await getBrandDashboardData(supabase, user.id);
-
-async function getBrandDashboardData(supabase: any, brandId: string) {
-  // 1. Get sponsorships data (we'll simulate since sponsorships table may not exist yet)
-  let totalSponsored = 0;
-  let communitiesSupported = 0;
-  let activeSponsorships = 0;
-  let recentSponsorships: any[] = [];
-
-  try {
-    const { data: sponsorships, error: sponsorshipError } = await supabase
-      .from('sponsorships')
-      .select(`
-        id,
-        amount,
-        payment_status,
-        created_at,
-        community_id,
-        communities (name),
-        community_needs (title)
-      `)
-      .eq('brand_id', brandId)
-      .order('created_at', { ascending: false });
-
-    console.log('Brand dashboard - Sponsorships query:', { sponsorships, sponsorshipError });
-
-    if (sponsorships && sponsorships.length > 0) {
-      // Calculate total sponsored (completed payments only)
-      totalSponsored = sponsorships
-        .filter((s: any) => s.payment_status === 'completed')
-        .reduce((sum: number, s: any) => sum + (s.amount / 100), 0); // Convert from cents
-
-      // Count unique communities supported
-      const uniqueCommunities = new Set(
-        sponsorships
-          .filter((s: any) => s.payment_status === 'completed')
-          .map((s: any) => s.community_id)
-      );
-      communitiesSupported = uniqueCommunities.size;
-
-      // Count active sponsorships
-      activeSponsorships = sponsorships.filter((s: any) => 
-        s.payment_status === 'pending' || s.payment_status === 'processing'
-      ).length;
-
-      // Format recent sponsorships
-      recentSponsorships = sponsorships.slice(0, 5).map((sponsorship: any) => ({
-        id: sponsorship.id,
-        community: sponsorship.communities?.name || 'Unknown Community',
-        need: sponsorship.community_needs?.title || 'Community Support',
-        amount: sponsorship.amount / 100, // Convert from cents
-        date: new Date(sponsorship.created_at).toISOString().split('T')[0],
-        status: sponsorship.payment_status,
-        impact: generateImpactText(sponsorship.amount / 100, sponsorship.communities?.name)
-      }));
-    }
-  } catch (error) {
-    console.log('Brand dashboard - Sponsorships table not accessible, using estimated data');
-    
-    // Fallback: Get community memberships to estimate brand activity
-    const { data: memberships } = await supabase
-      .from('community_members')
-      .select('community_id, communities (name)')
-      .eq('user_id', brandId);
-
-    if (memberships && memberships.length > 0) {
-      // Estimate based on community involvement
-      communitiesSupported = memberships.length;
-      totalSponsored = memberships.length * 2500; // Estimate $2500 per community
-      activeSponsorships = Math.floor(memberships.length / 2);
-      
-      recentSponsorships = memberships.slice(0, 3).map((membership: any, index: number) => ({
-        id: `estimated_${index + 1}`,
-        community: membership.communities?.name || 'Unknown Community',
-        need: 'Community Support Initiative',
-        amount: 2500,
-        date: new Date(Date.now() - index * 7 * 24 * 60 * 60 * 1000).toISOString().split('T')[0],
-        status: 'completed',
-        impact: `Supporting ${membership.communities?.name || 'community'} initiatives`
-      }));
-    }
-  }
-
-  // 2. Get sponsorship opportunities (active community needs)
-  const { data: opportunities, error: opportunitiesError } = await supabase
-    .from('community_needs')
-    .select(`
-      id,
-      title,
-      funding_goal,
-      current_funding,
-      created_at,
-      status,
-      communities (name, core_values)
-    `)
-    .neq('status', 'completed')
-    .gte('funding_goal', 'current_funding')
-    .order('created_at', { ascending: false })
-    .limit(10);
-
-  console.log('Brand dashboard - Opportunities query:', { opportunities, opportunitiesError });
-
-  const formattedOpportunities = opportunities?.map((opportunity: any) => ({
-    id: opportunity.id,
-    community: opportunity.communities?.name || 'Unknown Community',
-    need: opportunity.title,
-    targetAmount: opportunity.funding_goal,
-    currentFunding: opportunity.current_funding || 0,
-    deadline: new Date(Date.now() + 30 * 24 * 60 * 60 * 1000).toISOString().split('T')[0], // 30 days from now
-    coreValues: opportunity.communities?.core_values || [],
-    status: opportunity.status
-  })) || [];
-
-  // 3. Calculate impact score
-  const impactScore = calculateBrandImpactScore(totalSponsored, communitiesSupported, activeSponsorships);
-
-  // 4. Determine certification level
-  const certificationLevel = determineCertificationLevel(totalSponsored, communitiesSupported);
-
-  return {
-    totalSponsored,
-    communitiesSupported,
-    activeSponsorships,
-    impactScore,
-    certificationLevel,
-    recentSponsorships,
-    opportunities: formattedOpportunities
-  };
-}
-
-function generateImpactText(amount: number, communityName?: string): string {
-  const community = communityName || 'the community';
-  
-  if (amount >= 5000) {
-    return `Significant impact on ${community} - major infrastructure support`;
-  } else if (amount >= 1000) {
-    return `Meaningful contribution to ${community} development`;
-  } else if (amount >= 500) {
-    return `Supporting ${community} initiatives and programs`;
-  } else {
-    return `Contributing to ${community} community needs`;
-  }
-}
-
-function calculateBrandImpactScore(totalSponsored: number, communitiesSupported: number, activeSponsorships: number): number {
-  // Base score from financial contribution
-  let score = Math.floor(totalSponsored / 100); // 1 point per $100 sponsored
-
-  // Community diversity bonus
-  score += communitiesSupported * 50; // 50 points per community supported
-
-  // Active engagement bonus
-  score += activeSponsorships * 25; // 25 points per active sponsorship
-
-  // Tier bonuses
-  if (totalSponsored >= 50000) score += 500; // Major sponsor bonus
-  else if (totalSponsored >= 25000) score += 300; // Major sponsor bonus
-  else if (totalSponsored >= 10000) score += 150; // Significant sponsor bonus
-  else if (totalSponsored >= 5000) score += 75; // Regular sponsor bonus
-
-  return score;
-}
-
-function determineCertificationLevel(totalSponsored: number, communitiesSupported: number): string {
-  if (totalSponsored >= 50000 && communitiesSupported >= 10) return 'Platinum';
-  if (totalSponsored >= 25000 && communitiesSupported >= 5) return 'Gold';
-  if (totalSponsored >= 10000 && communitiesSupported >= 3) return 'Silver';
-  if (totalSponsored >= 1000 && communitiesSupported >= 1) return 'Bronze';
-  return 'Supporter';
-}
 
   return (
     <div className="main-layout">
@@ -219,7 +58,7 @@ function determineCertificationLevel(totalSponsored: number, communitiesSupporte
           {/* Welcome Section */}
           <div className="mb-8">
             <h1 className="text-3xl font-bold text-high-contrast mb-2">
-              Welcome back, {profile?.company_name || profile?.full_name || 'Brand Partner'}!
+              Welcome back, {profile?.full_name || 'Brand Partner'}!
             </h1>
             <p className="text-medium-contrast">
               Track your community impact and discover new sponsorship opportunities.
@@ -395,4 +234,173 @@ function determineCertificationLevel(totalSponsored: number, communitiesSupporte
       </div>
     </div>
   );
+}
+
+async function getBrandDashboardData(supabase: any, brandId: string) {
+  // 1. Get sponsorships data (we'll simulate since sponsorships table may not exist yet)
+  let totalSponsored = 0;
+  let communitiesSupported = 0;
+  let activeSponsorships = 0;
+  let recentSponsorships: any[] = [];
+
+  try {
+    const { data: sponsorships, error: sponsorshipError } = await supabase
+      .from('sponsorships')
+      .select(`
+        id,
+        amount,
+        payment_status,
+        created_at,
+        community_id,
+        communities (name),
+        community_needs (title)
+      `)
+      .eq('brand_id', brandId)
+      .order('created_at', { ascending: false });
+
+    console.log('Brand dashboard - Sponsorships query:', { sponsorships, sponsorshipError });
+
+    if (sponsorships && sponsorships.length > 0) {
+      // Calculate total sponsored (completed payments only)
+      totalSponsored = sponsorships
+        .filter((s: any) => s.payment_status === 'completed')
+        .reduce((sum: number, s: any) => sum + (s.amount / 100), 0); // Convert from cents
+
+      // Count unique communities supported
+      const uniqueCommunities = new Set(
+        sponsorships
+          .filter((s: any) => s.payment_status === 'completed')
+          .map((s: any) => s.community_id)
+      );
+      communitiesSupported = uniqueCommunities.size;
+
+      // Count active sponsorships
+      activeSponsorships = sponsorships.filter((s: any) => 
+        s.payment_status === 'pending' || s.payment_status === 'processing'
+      ).length;
+
+      // Format recent sponsorships
+      recentSponsorships = sponsorships.slice(0, 5).map((sponsorship: any) => ({
+        id: sponsorship.id,
+        community: sponsorship.communities?.name || 'Unknown Community',
+        need: sponsorship.community_needs?.title || 'Community Support',
+        amount: sponsorship.amount / 100, // Convert from cents
+        date: new Date(sponsorship.created_at).toISOString().split('T')[0],
+        status: sponsorship.payment_status,
+        impact: generateImpactText(sponsorship.amount / 100, sponsorship.communities?.name)
+      }));
+    }
+  } catch (error) {
+    console.log('Brand dashboard - Sponsorships table not accessible, using estimated data');
+    
+    // Fallback: Get community memberships to estimate brand activity
+    const { data: memberships } = await supabase
+      .from('community_members')
+      .select('community_id, communities (name)')
+      .eq('user_id', brandId);
+
+    if (memberships && memberships.length > 0) {
+      // Estimate based on community involvement
+      communitiesSupported = memberships.length;
+      totalSponsored = memberships.length * 2500; // Estimate $2500 per community
+      activeSponsorships = Math.floor(memberships.length / 2);
+      
+      recentSponsorships = memberships.slice(0, 3).map((membership: any, index: number) => ({
+        id: `estimated_${index + 1}`,
+        community: membership.communities?.name || 'Unknown Community',
+        need: 'Community Support Initiative',
+        amount: 2500,
+        date: new Date(Date.now() - index * 7 * 24 * 60 * 60 * 1000).toISOString().split('T')[0],
+        status: 'completed',
+        impact: `Supporting ${membership.communities?.name || 'community'} initiatives`
+      }));
+    }
+  }
+
+  // 2. Get sponsorship opportunities (active community needs)
+  const { data: opportunities, error: opportunitiesError } = await supabase
+    .from('community_needs')
+    .select(`
+      id,
+      title,
+      funding_goal,
+      current_funding,
+      created_at,
+      status,
+      communities (name, core_values)
+    `)
+    .neq('status', 'completed')
+    .gte('funding_goal', 'current_funding')
+    .order('created_at', { ascending: false })
+    .limit(10);
+
+  console.log('Brand dashboard - Opportunities query:', { opportunities, opportunitiesError });
+
+  const formattedOpportunities = opportunities?.map((opportunity: any) => ({
+    id: opportunity.id,
+    community: opportunity.communities?.name || 'Unknown Community',
+    need: opportunity.title,
+    targetAmount: opportunity.funding_goal,
+    currentFunding: opportunity.current_funding || 0,
+    deadline: new Date(Date.now() + 30 * 24 * 60 * 60 * 1000).toISOString().split('T')[0], // 30 days from now
+    coreValues: opportunity.communities?.core_values || [],
+    status: opportunity.status
+  })) || [];
+
+  // 3. Calculate impact score
+  const impactScore = calculateBrandImpactScore(totalSponsored, communitiesSupported, activeSponsorships);
+
+  // 4. Determine certification level
+  const certificationLevel = determineCertificationLevel(totalSponsored, communitiesSupported);
+
+  return {
+    totalSponsored,
+    communitiesSupported,
+    activeSponsorships,
+    impactScore,
+    certificationLevel,
+    recentSponsorships,
+    opportunities: formattedOpportunities
+  };
+}
+
+function generateImpactText(amount: number, communityName?: string): string {
+  const community = communityName || 'the community';
+  
+  if (amount >= 5000) {
+    return `Significant impact on ${community} - major infrastructure support`;
+  } else if (amount >= 1000) {
+    return `Meaningful contribution to ${community} development`;
+  } else if (amount >= 500) {
+    return `Supporting ${community} initiatives and programs`;
+  } else {
+    return `Contributing to ${community} community needs`;
+  }
+}
+
+function calculateBrandImpactScore(totalSponsored: number, communitiesSupported: number, activeSponsorships: number): number {
+  // Base score from financial contribution
+  let score = Math.floor(totalSponsored / 100); // 1 point per $100 sponsored
+
+  // Community diversity bonus
+  score += communitiesSupported * 50; // 50 points per community supported
+
+  // Active engagement bonus
+  score += activeSponsorships * 25; // 25 points per active sponsorship
+
+  // Tier bonuses
+  if (totalSponsored >= 50000) score += 500; // Major sponsor bonus
+  else if (totalSponsored >= 25000) score += 300; // Major sponsor bonus
+  else if (totalSponsored >= 10000) score += 150; // Significant sponsor bonus
+  else if (totalSponsored >= 5000) score += 75; // Regular sponsor bonus
+
+  return score;
+}
+
+function determineCertificationLevel(totalSponsored: number, communitiesSupported: number): string {
+  if (totalSponsored >= 50000 && communitiesSupported >= 10) return 'Platinum';
+  if (totalSponsored >= 25000 && communitiesSupported >= 5) return 'Gold';
+  if (totalSponsored >= 10000 && communitiesSupported >= 3) return 'Silver';
+  if (totalSponsored >= 1000 && communitiesSupported >= 1) return 'Bronze';
+  return 'Supporter';
 }

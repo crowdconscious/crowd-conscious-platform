@@ -1,21 +1,26 @@
 {
   "pages": {
     "/dashboard/brand/page": [
-      "static/chunks/ff1a16fafef87110.js",
-      "static/chunks/92157fe582df7543.js",
-      "static/chunks/4e20891f2fd03463.css",
-      "static/chunks/2b7af3555610b201.css",
-      "static/chunks/c336ae240cb6f7c7.js",
-      "static/chunks/7ce050c6136569f5.js",
-      "static/chunks/e9a0ebe7e897419d.js",
-      "static/chunks/7ad47add50010866.js",
-      "static/chunks/d9fbed176312485a.js",
-      "static/chunks/da196a692a833e40.js",
-      "static/chunks/5daf9879421e1556.js",
-      "static/chunks/63d7abdc8f2020d3.js",
-      "static/chunks/c19da6693934fea1.js",
-      "static/chunks/2008ffcf9e5b170c.js",
-      "static/chunks/turbopack-2c0abb9604a01ad3.js"
+      "static/chunks/node_modules_next_dist_8db7fb1f._.js",
+      "static/chunks/app_favicon_ico_mjs_e98bdb63._.js",
+      "static/chunks/[root-of-the-server]__36b083e1._.css",
+      "static/chunks/node_modules_@supabase_node-fetch_browser_ebbd8575.js",
+      "static/chunks/node_modules_20495cea._.js",
+      "static/chunks/_d2634fe9._.js",
+      "static/chunks/app_layout_tsx_0a548d63._.js",
+      "static/chunks/node_modules_next_dist_client_components_builtin_global-error_0c73d514.js",
+      "static/chunks/node_modules_432a1475._.js",
+      "static/chunks/components_de2c1527._.js",
+      "static/chunks/app_dashboard_brand_page_tsx_0c73d514._.js",
+      "static/chunks/[turbopack]_browser_dev_hmr-client_hmr-client_ts_57d40746._.js",
+      "static/chunks/node_modules_next_dist_compiled_react-dom_1e674e59._.js",
+      "static/chunks/node_modules_next_dist_compiled_next-devtools_index_a9cb0712.js",
+      "static/chunks/node_modules_next_dist_compiled_5150ccfd._.js",
+      "static/chunks/node_modules_next_dist_client_cf1d9188._.js",
+      "static/chunks/node_modules_next_dist_b0daae9a._.js",
+      "static/chunks/node_modules_@swc_helpers_cjs_b3dc30d6._.js",
+      "static/chunks/_a0ff3932._.js",
+      "static/chunks/turbopack-_cdba956c._.js"
     ]
   }
 }

@@ -1,3 +1,0 @@
-{
-  "/api/communities/[id]/actions/[actionId]/validate/route": "app/api/communities/[id]/actions/[actionId]/validate/route.js"
-}
