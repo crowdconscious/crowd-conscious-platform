@@ -20,7 +20,7 @@ import { useUserType } from '@/hooks/useUserType';
 const getIndividualNavigation = (t: (key: string) => string) => [
   { name: t('dashboard'), href: '/dashboard', icon: HomeIcon, key: 'dashboard' },
   { name: t('communities'), href: '/communities', icon: UsersIcon, key: 'communities' },
-  { name: t('impact'), href: '/actions', icon: TrophyIcon, key: 'impact' },
+  { name: t('impact'), href: '/impact', icon: TrophyIcon, key: 'impact' },
   { name: t('map'), href: '/map', icon: MapIcon, key: 'map' },
   { name: t('profile'), href: '/profile', icon: CogIcon, key: 'profile' },
 ];
@@ -38,7 +38,7 @@ const getAdminNavigation = (t: (key: string) => string) => [
   { name: 'Admin Dashboard', href: '/admin', icon: ShieldCheckIcon, key: 'adminDashboard' },
   { name: t('dashboard'), href: '/dashboard', icon: HomeIcon, key: 'dashboard' },
   { name: t('communities'), href: '/communities', icon: UsersIcon, key: 'communities' },
-  { name: t('impact'), href: '/actions', icon: TrophyIcon, key: 'impact' },
+  { name: t('impact'), href: '/impact', icon: TrophyIcon, key: 'impact' },
   { name: t('map'), href: '/map', icon: MapIcon, key: 'map' },
   { name: t('profile'), href: '/profile', icon: CogIcon, key: 'profile' },
 ];

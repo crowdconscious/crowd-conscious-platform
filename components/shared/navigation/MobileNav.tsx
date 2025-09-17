@@ -1,7 +1,7 @@
 'use client'
 
 import { useState, useEffect } from "react";
-import { Menu, X, Home, Users, MapPin, User, Settings, Building2, TrendingUp, Shield } from "lucide-react";
+import { Menu, X, Home, Users, MapPin, User, Settings, Building2, TrendingUp, Shield, Trophy } from "lucide-react";
 import { useRouter, usePathname } from "next/navigation";
 import { cn } from "@/lib/utils";
 import { useTheme } from "next-themes";
@@ -59,9 +59,12 @@ export function MobileNav({
     if (userType === "admin") {
       return [
         { icon: Shield, label: "Admin Panel", path: "/admin" },
-        { icon: Users, label: "Communities", path: "/admin/communities" },
+        { icon: Home, label: "Dashboard", path: "/dashboard" },
+        { icon: Users, label: "Communities", path: "/communities" },
+        { icon: Trophy, label: "Impact", path: "/impact" },
         { icon: Building2, label: "Brands", path: "/admin/brands" },
         { icon: TrendingUp, label: "Analytics", path: "/admin/analytics" },
+        { icon: MapPin, label: "Map", path: "/map" },
         { icon: Settings, label: "Settings", path: "/admin/settings" },
       ];
     }
@@ -69,10 +72,17 @@ export function MobileNav({
     const baseItems: NavItem[] = [
       { icon: Home, label: "Dashboard", path: "/dashboard" },
       { icon: Users, label: "Communities", path: "/communities" },
+      { icon: Trophy, label: "Impact", path: "/impact" },
       { icon: MapPin, label: "Map", path: "/map" },
     ];
 
     if (userType === "brand") {
+      // For brands, replace the generic impact with brand-specific impact
+      const impactIndex = baseItems.findIndex(item => item.path === "/impact");
+      if (impactIndex !== -1) {
+        baseItems[impactIndex] = { icon: Trophy, label: "Impact", path: "/brand-portal/impact" };
+      }
+      
       baseItems.push(
         { icon: Building2, label: "Brand Portal", path: "/brand-portal" },
         { icon: TrendingUp, label: "Sponsorships", path: "/brand-portal/sponsorships" },
