@@ -51,7 +51,7 @@ export default function RealtimeDashboardStats({
             },
             (payload) => {
               console.log('🔄 User community membership changed:', payload)
-              refreshCommunityStats()
+              refreshAllStats()
             }
           )
           .on(
@@ -64,7 +64,20 @@ export default function RealtimeDashboardStats({
             },
             (payload) => {
               console.log('🔄 User community needs changed:', payload)
-              refreshImpactPoints()
+              refreshAllStats()
+            }
+          )
+          .on(
+            'postgres_changes',
+            {
+              event: '*',
+              schema: 'public',
+              table: 'sponsorship_requests',
+              filter: `brand_user_id=eq.${userId}`
+            },
+            (payload) => {
+              console.log('🔄 User sponsorship requests changed:', payload)
+              refreshAllStats()
             }
           )
           .subscribe()
@@ -72,11 +85,18 @@ export default function RealtimeDashboardStats({
         console.log('🔄 Real-time user dashboard subscriptions activated')
         
         // Refresh data immediately after setting up subscriptions
-        refreshCommunityStats()
+        refreshAllStats()
+
+        // Set up periodic refresh every 30 seconds
+        const interval = setInterval(() => {
+          console.log('⏰ Periodic refresh triggered')
+          refreshAllStats()
+        }, 30000)
 
         // Cleanup function
         return () => {
           supabase.removeChannel(channel)
+          clearInterval(interval)
           console.log('🔇 Real-time user dashboard subscriptions cleaned up')
         }
       } else {
@@ -88,209 +108,177 @@ export default function RealtimeDashboardStats({
     checkAuth()
   }, [userId, supabase, router])
 
-  const refreshCommunityStats = async () => {
+  const refreshAllStats = async () => {
     setIsUpdating(true)
     try {
-      console.log('🔄 Refreshing community stats for user:', userId)
-      // Get updated community memberships
-      const { data: memberships, error } = await supabase
+      console.log('🔄 Refreshing all dashboard stats for user:', userId)
+      
+      // Get community memberships with detailed role information
+      const { data: memberships, error: membershipError } = await supabase
         .from('community_members')
-        .select('community_id, role, joined_at')
+        .select('role, joined_at, community_id')
         .eq('user_id', userId)
 
-      console.log('🔄 Community memberships query result:', { 
-        count: memberships?.length || 0, 
-        memberships, 
-        error 
-      })
+      console.log('📊 Memberships query result:', { memberships, membershipError })
 
-      if (!error && memberships) {
-        const communityCount = memberships.length
-        
-        // Update stats
-        setStats(prev => ({
-          ...prev,
-          communityCount
-        }))
-        
-        setLastUpdate(new Date())
-        
-        // Also refresh impact points since community membership affects points
-        refreshImpactPoints()
-      } else if (error) {
-        console.error('❌ Error in community memberships query:', error)
+      if (membershipError) {
+        console.error('❌ Error fetching memberships:', membershipError)
+        return
       }
-    } catch (error) {
-      console.error('❌ Error refreshing community stats:', error)
-    } finally {
-      setIsUpdating(false)
-    }
-  }
 
-  const refreshImpactPoints = async () => {
-    try {
-      // Get community memberships for role bonuses
-      const { data: memberships } = await supabase
-        .from('community_members')
-        .select('role')
-        .eq('user_id', userId)
-
-      // Get community needs created
-      const { data: needsCreated } = await supabase
+      // Get community needs created by user
+      const { data: needsCreated, error: needsError } = await supabase
         .from('community_needs')
-        .select('id')
+        .select('id, title, status, created_at')
         .eq('created_by', userId)
+
+      console.log('📊 Needs created query result:', { needsCreated, needsError })
+
+      // Get sponsorship requests submitted by user (if user is a brand)
+      const { data: sponsorshipRequests, error: sponsorshipError } = await supabase
+        .from('sponsorship_requests')
+        .select('id, proposed_amount, status, created_at')
+        .eq('brand_user_id', userId)
+
+      console.log('📊 Sponsorship requests query result:', { sponsorshipRequests, sponsorshipError })
 
       if (memberships) {
         const communityCount = memberships.length
         let impactPoints = 0
+        let founderRoles = 0
+        let adminRoles = 0
+        let moderatorRoles = 0
 
-        // Base points for community membership
+        // Base points for community membership (50 points each)
         impactPoints += communityCount * 50
+        console.log(`📈 Base membership points: ${communityCount} × 50 = ${communityCount * 50}`)
 
         // Role bonuses
         memberships.forEach((membership: any) => {
           switch (membership.role) {
             case 'founder':
+              founderRoles++
               impactPoints += 100
               break
             case 'admin':
+              adminRoles++
               impactPoints += 50
               break
             case 'moderator':
+              moderatorRoles++
               impactPoints += 25
               break
           }
         })
 
-        // Community needs created
-        if (needsCreated) {
-          impactPoints += needsCreated.length * 75
-        }
+        console.log(`📈 Role bonuses: Founders(${founderRoles} × 100), Admins(${adminRoles} × 50), Moderators(${moderatorRoles} × 25)`)
 
-        // Estimated actions participated
+        // Points for community needs created (75 points each)
+        const needsCount = needsCreated?.length || 0
+        impactPoints += needsCount * 75
+        console.log(`📈 Community needs created: ${needsCount} × 75 = ${needsCount * 75}`)
+
+        // Estimate actions participated (2 per community × 25 points)
         const actionsParticipated = communityCount * 2
         impactPoints += actionsParticipated * 25
+        console.log(`📈 Estimated actions: ${actionsParticipated} × 25 = ${actionsParticipated * 25}`)
 
-        // Estimated sponsorships
-        const sponsorshipsGiven = Math.floor(communityCount / 2)
-        if (sponsorshipsGiven > 0) {
-          impactPoints += sponsorshipsGiven * 100
+        // Sponsorship bonuses (100 points per sponsorship request)
+        const sponsorshipCount = sponsorshipRequests?.length || 0
+        impactPoints += sponsorshipCount * 100
+        console.log(`📈 Sponsorship requests: ${sponsorshipCount} × 100 = ${sponsorshipCount * 100}`)
+
+        // Weekly activity bonus (10% if recent activity)
+        const hasRecentActivity = needsCreated?.some((need: any) => {
+          const needDate = new Date(need.created_at)
+          const weekAgo = new Date()
+          weekAgo.setDate(weekAgo.getDate() - 7)
+          return needDate > weekAgo
+        }) || false
+
+        if (hasRecentActivity) {
+          const bonus = Math.floor(impactPoints * 0.1)
+          impactPoints = Math.floor(impactPoints * 1.1)
+          console.log(`📈 Weekly activity bonus applied: +10% (+${bonus} points)`)
         }
 
-        // Check for weekly activity bonus (simplified)
-        const weekAgo = new Date()
-        weekAgo.setDate(weekAgo.getDate() - 7)
-        
-        const { data: recentActivity } = await supabase
-          .from('community_needs')
-          .select('created_at')
-          .eq('created_by', userId)
-          .gte('created_at', weekAgo.toISOString())
+        console.log(`🎯 Total calculated impact points: ${impactPoints}`)
 
-        if (recentActivity && recentActivity.length > 0) {
-          impactPoints = Math.floor(impactPoints * 1.1) // 10% bonus
-        }
-
-        setStats(prev => ({
-          ...prev,
+        // Update all stats at once
+        setStats({
+          communityCount,
           impactPoints,
           actionsParticipated,
-          sponsorshipsGiven
-        }))
+          sponsorshipsGiven: sponsorshipCount
+        })
+        
+        setLastUpdate(new Date())
+        console.log('✅ All dashboard stats updated successfully')
       }
     } catch (error) {
-      console.error('❌ Error refreshing impact points:', error)
+      console.error('❌ Error refreshing dashboard stats:', error)
+    } finally {
+      setIsUpdating(false)
     }
-  }
-
-  const manualRefresh = async () => {
-    setIsUpdating(true)
-    await Promise.all([
-      refreshCommunityStats(),
-      refreshImpactPoints()
-    ])
-    setIsUpdating(false)
   }
 
   return (
     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
       {/* Communities Joined */}
-      <div className="bg-card p-6 rounded-lg border relative">
+      <div className="bg-card p-6 rounded-lg border">
         <div className="flex items-center justify-between">
           <div>
-            <p className="text-sm text-medium-contrast">Communities Joined</p>
+            <p className="text-sm font-medium text-medium-contrast">Communities Joined</p>
             <p className="text-2xl font-bold text-high-contrast">{stats.communityCount}</p>
           </div>
-          <UsersIcon className="h-8 w-8 text-primary" />
-        </div>
-        {isUpdating && (
-          <div className="absolute top-2 right-2">
-            <ArrowPathIcon className="h-4 w-4 text-primary animate-spin" />
+          <div className="bg-blue-100 dark:bg-blue-900 p-3 rounded-full">
+            <UsersIcon className="h-6 w-6 text-blue-600 dark:text-blue-400" />
           </div>
-        )}
+        </div>
       </div>
 
       {/* Impact Points */}
-      <div className="bg-card p-6 rounded-lg border relative">
+      <div className="bg-card p-6 rounded-lg border">
         <div className="flex items-center justify-between">
           <div>
-            <p className="text-sm text-medium-contrast">Impact Points</p>
-            <p className="text-2xl font-bold text-high-contrast">{stats.impactPoints}</p>
+            <p className="text-sm font-medium text-medium-contrast">Impact Points</p>
+            <p className="text-2xl font-bold text-high-contrast">{stats.impactPoints.toLocaleString()}</p>
           </div>
-          <TrophyIcon className="h-8 w-8 text-primary" />
+          <div className="bg-green-100 dark:bg-green-900 p-3 rounded-full">
+            <TrophyIcon className="h-6 w-6 text-green-600 dark:text-green-400" />
+          </div>
         </div>
-        {isUpdating && (
-          <div className="absolute top-2 right-2">
-            <ArrowPathIcon className="h-4 w-4 text-primary animate-spin" />
-          </div>
-        )}
       </div>
 
       {/* Actions Participated */}
       <div className="bg-card p-6 rounded-lg border">
         <div className="flex items-center justify-between">
           <div>
-            <p className="text-sm text-medium-contrast">Actions Participated</p>
+            <p className="text-sm font-medium text-medium-contrast">Actions Taken</p>
             <p className="text-2xl font-bold text-high-contrast">{stats.actionsParticipated}</p>
           </div>
-          <HeartIcon className="h-8 w-8 text-primary" />
+          <div className="bg-purple-100 dark:bg-purple-900 p-3 rounded-full">
+            <HeartIcon className="h-6 w-6 text-purple-600 dark:text-purple-400" />
+          </div>
         </div>
       </div>
 
-      {/* Communities Sponsored */}
+      {/* Sponsorships Given */}
       <div className="bg-card p-6 rounded-lg border">
         <div className="flex items-center justify-between">
           <div>
-            <p className="text-sm text-medium-contrast">Communities Sponsored</p>
+            <p className="text-sm font-medium text-medium-contrast">Sponsorships</p>
             <p className="text-2xl font-bold text-high-contrast">{stats.sponsorshipsGiven}</p>
           </div>
-          <HeartIcon className="h-8 w-8 text-primary" />
-        </div>
-      </div>
-
-      {/* Real-time Status */}
-      <div className="col-span-full">
-        <div className="flex items-center justify-between text-xs text-medium-contrast">
-          <div className="flex items-center gap-2">
-            <div className={`w-2 h-2 rounded-full ${isAuthenticated ? 'bg-green-500 animate-pulse' : 'bg-red-500'}`}></div>
-            <span>{isAuthenticated ? 'Real-time updates active' : 'Connecting...'}</span>
-            {!isAuthenticated && (
-              <span className="text-red-500">(Check authentication)</span>
-            )}
-          </div>
-          <div className="flex items-center gap-2">
-            <span>Last updated: {lastUpdate.toLocaleTimeString()}</span>
-            <button
-              onClick={manualRefresh}
-              disabled={isUpdating || !isAuthenticated}
-              className="p-1 text-primary hover:text-primary/80 disabled:opacity-50"
-              title="Manual refresh"
-            >
-              <ArrowPathIcon className={`h-4 w-4 ${isUpdating ? 'animate-spin' : ''}`} />
-            </button>
+          <div className="bg-orange-100 dark:bg-orange-900 p-3 rounded-full">
+            <ArrowPathIcon className={`h-6 w-6 text-orange-600 dark:text-orange-400 ${isUpdating ? 'animate-spin' : ''}`} />
           </div>
         </div>
+        {isAuthenticated && (
+          <div className="mt-2 text-xs text-medium-contrast">
+            Last updated: {lastUpdate.toLocaleTimeString()}
+          </div>
+        )}
       </div>
     </div>
   )

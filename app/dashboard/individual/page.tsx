@@ -303,7 +303,13 @@ function formatTimeSince(dateString: string): string {
 
           {/* Impact Points Breakdown */}
           <div className="mt-8 bg-card p-6 rounded-lg border">
-            <h2 className="text-xl font-semibold text-high-contrast mb-4">Impact Points Breakdown</h2>
+            <div className="flex items-center justify-between mb-4">
+              <h2 className="text-xl font-semibold text-high-contrast">Impact Points Breakdown</h2>
+              <Link href="/impact" className="text-primary hover:text-primary/80 flex items-center gap-1">
+                View Detailed Impact
+                <ChevronRightIcon className="h-4 w-4" />
+              </Link>
+            </div>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               <div>
                 <h3 className="font-medium text-high-contrast mb-3">Your Contributions</h3>

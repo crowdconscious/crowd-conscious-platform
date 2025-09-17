@@ -132,28 +132,28 @@ const getIndividualNavigation = (t)=>[
 // Secondary navigation for BRANDS (sponsorship focus)
 const getBrandNavigation = (t)=>[
         {
-            name: t('brandPortal'),
-            href: '/brand-portal',
+            name: t('dashboard'),
+            href: '/dashboard/brand',
             icon: __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f40$heroicons$2f$react$2f$24$2f$outline$2f$esm$2f$HomeIcon$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__HomeIcon$3e$__["HomeIcon"],
-            key: 'brandPortal'
+            key: 'dashboard'
         },
         {
             name: 'Community Needs',
-            href: '/brand-portal/needs',
+            href: '/brand-portal',
             icon: __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f40$heroicons$2f$react$2f$24$2f$outline$2f$esm$2f$UsersIcon$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__UsersIcon$3e$__["UsersIcon"],
             key: 'communityNeeds'
         },
         {
             name: t('sponsorships'),
-            href: '/brand-portal/sponsorships',
+            href: '/map',
             icon: __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f40$heroicons$2f$react$2f$24$2f$outline$2f$esm$2f$MapIcon$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__MapIcon$3e$__["MapIcon"],
             key: 'sponsorships'
         },
         {
-            name: 'Certification',
-            href: '/brand-portal/certification',
-            icon: __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f40$heroicons$2f$react$2f$24$2f$outline$2f$esm$2f$CogIcon$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__CogIcon$3e$__["CogIcon"],
-            key: 'certification'
+            name: t('impact'),
+            href: '/brand-portal/impact',
+            icon: __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f40$heroicons$2f$react$2f$24$2f$outline$2f$esm$2f$TrophyIcon$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__TrophyIcon$3e$__["TrophyIcon"],
+            key: 'impact'
         }
     ];
 // Admin navigation for PLATFORM ADMINISTRATORS
@@ -786,7 +786,7 @@ function RealtimeDashboardStats(param) {
                         }, {
                             "RealtimeDashboardStats.useEffect.checkAuth.channel": (payload)=>{
                                 console.log('🔄 User community membership changed:', payload);
-                                refreshCommunityStats();
+                                refreshAllStats();
                             }
                         }["RealtimeDashboardStats.useEffect.checkAuth.channel"]).on('postgres_changes', {
                             event: '*',
@@ -796,16 +796,34 @@ function RealtimeDashboardStats(param) {
                         }, {
                             "RealtimeDashboardStats.useEffect.checkAuth.channel": (payload)=>{
                                 console.log('🔄 User community needs changed:', payload);
-                                refreshImpactPoints();
+                                refreshAllStats();
+                            }
+                        }["RealtimeDashboardStats.useEffect.checkAuth.channel"]).on('postgres_changes', {
+                            event: '*',
+                            schema: 'public',
+                            table: 'sponsorship_requests',
+                            filter: "brand_user_id=eq.".concat(userId)
+                        }, {
+                            "RealtimeDashboardStats.useEffect.checkAuth.channel": (payload)=>{
+                                console.log('🔄 User sponsorship requests changed:', payload);
+                                refreshAllStats();
                             }
                         }["RealtimeDashboardStats.useEffect.checkAuth.channel"]).subscribe();
                         console.log('🔄 Real-time user dashboard subscriptions activated');
                         // Refresh data immediately after setting up subscriptions
-                        refreshCommunityStats();
+                        refreshAllStats();
+                        // Set up periodic refresh every 30 seconds
+                        const interval = setInterval({
+                            "RealtimeDashboardStats.useEffect.checkAuth.interval": ()=>{
+                                console.log('⏰ Periodic refresh triggered');
+                                refreshAllStats();
+                            }
+                        }["RealtimeDashboardStats.useEffect.checkAuth.interval"], 30000);
                         // Cleanup function
                         return ({
                             "RealtimeDashboardStats.useEffect.checkAuth": ()=>{
                                 supabase.removeChannel(channel);
+                                clearInterval(interval);
                                 console.log('🔇 Real-time user dashboard subscriptions cleaned up');
                             }
                         })["RealtimeDashboardStats.useEffect.checkAuth"];
@@ -822,226 +840,155 @@ function RealtimeDashboardStats(param) {
         supabase,
         router
     ]);
-    const refreshCommunityStats = async ()=>{
+    const refreshAllStats = async ()=>{
         setIsUpdating(true);
         try {
-            console.log('🔄 Refreshing community stats for user:', userId);
-            // Get updated community memberships
-            const { data: memberships, error } = await supabase.from('community_members').select('community_id, role, joined_at').eq('user_id', userId);
-            console.log('🔄 Community memberships query result:', {
-                count: (memberships === null || memberships === void 0 ? void 0 : memberships.length) || 0,
+            console.log('🔄 Refreshing all dashboard stats for user:', userId);
+            // Get community memberships with detailed role information
+            const { data: memberships, error: membershipError } = await supabase.from('community_members').select('role, joined_at, community_id').eq('user_id', userId);
+            console.log('📊 Memberships query result:', {
                 memberships,
-                error
+                membershipError
             });
-            if (!error && memberships) {
-                const communityCount = memberships.length;
-                // Update stats
-                setStats((prev)=>({
-                        ...prev,
-                        communityCount
-                    }));
-                setLastUpdate(new Date());
-                // Also refresh impact points since community membership affects points
-                refreshImpactPoints();
-            } else if (error) {
-                console.error('❌ Error in community memberships query:', error);
+            if (membershipError) {
+                console.error('❌ Error fetching memberships:', membershipError);
+                return;
             }
-        } catch (error) {
-            console.error('❌ Error refreshing community stats:', error);
-        } finally{
-            setIsUpdating(false);
-        }
-    };
-    const refreshImpactPoints = async ()=>{
-        try {
-            // Get community memberships for role bonuses
-            const { data: memberships } = await supabase.from('community_members').select('role').eq('user_id', userId);
-            // Get community needs created
-            const { data: needsCreated } = await supabase.from('community_needs').select('id').eq('created_by', userId);
+            // Get community needs created by user
+            const { data: needsCreated, error: needsError } = await supabase.from('community_needs').select('id, title, status, created_at').eq('created_by', userId);
+            console.log('📊 Needs created query result:', {
+                needsCreated,
+                needsError
+            });
+            // Get sponsorship requests submitted by user (if user is a brand)
+            const { data: sponsorshipRequests, error: sponsorshipError } = await supabase.from('sponsorship_requests').select('id, proposed_amount, status, created_at').eq('brand_user_id', userId);
+            console.log('📊 Sponsorship requests query result:', {
+                sponsorshipRequests,
+                sponsorshipError
+            });
             if (memberships) {
                 const communityCount = memberships.length;
                 let impactPoints = 0;
-                // Base points for community membership
+                let founderRoles = 0;
+                let adminRoles = 0;
+                let moderatorRoles = 0;
+                // Base points for community membership (50 points each)
                 impactPoints += communityCount * 50;
+                console.log("📈 Base membership points: ".concat(communityCount, " × 50 = ").concat(communityCount * 50));
                 // Role bonuses
                 memberships.forEach((membership)=>{
                     switch(membership.role){
                         case 'founder':
+                            founderRoles++;
                             impactPoints += 100;
                             break;
                         case 'admin':
+                            adminRoles++;
                             impactPoints += 50;
                             break;
                         case 'moderator':
+                            moderatorRoles++;
                             impactPoints += 25;
                             break;
                     }
                 });
-                // Community needs created
-                if (needsCreated) {
-                    impactPoints += needsCreated.length * 75;
-                }
-                // Estimated actions participated
+                console.log("📈 Role bonuses: Founders(".concat(founderRoles, " × 100), Admins(").concat(adminRoles, " × 50), Moderators(").concat(moderatorRoles, " × 25)"));
+                // Points for community needs created (75 points each)
+                const needsCount = (needsCreated === null || needsCreated === void 0 ? void 0 : needsCreated.length) || 0;
+                impactPoints += needsCount * 75;
+                console.log("📈 Community needs created: ".concat(needsCount, " × 75 = ").concat(needsCount * 75));
+                // Estimate actions participated (2 per community × 25 points)
                 const actionsParticipated = communityCount * 2;
                 impactPoints += actionsParticipated * 25;
-                // Estimated sponsorships
-                const sponsorshipsGiven = Math.floor(communityCount / 2);
-                if (sponsorshipsGiven > 0) {
-                    impactPoints += sponsorshipsGiven * 100;
+                console.log("📈 Estimated actions: ".concat(actionsParticipated, " × 25 = ").concat(actionsParticipated * 25));
+                // Sponsorship bonuses (100 points per sponsorship request)
+                const sponsorshipCount = (sponsorshipRequests === null || sponsorshipRequests === void 0 ? void 0 : sponsorshipRequests.length) || 0;
+                impactPoints += sponsorshipCount * 100;
+                console.log("📈 Sponsorship requests: ".concat(sponsorshipCount, " × 100 = ").concat(sponsorshipCount * 100));
+                // Weekly activity bonus (10% if recent activity)
+                const hasRecentActivity = (needsCreated === null || needsCreated === void 0 ? void 0 : needsCreated.some((need)=>{
+                    const needDate = new Date(need.created_at);
+                    const weekAgo = new Date();
+                    weekAgo.setDate(weekAgo.getDate() - 7);
+                    return needDate > weekAgo;
+                })) || false;
+                if (hasRecentActivity) {
+                    const bonus = Math.floor(impactPoints * 0.1);
+                    impactPoints = Math.floor(impactPoints * 1.1);
+                    console.log("📈 Weekly activity bonus applied: +10% (+".concat(bonus, " points)"));
                 }
-                // Check for weekly activity bonus (simplified)
-                const weekAgo = new Date();
-                weekAgo.setDate(weekAgo.getDate() - 7);
-                const { data: recentActivity } = await supabase.from('community_needs').select('created_at').eq('created_by', userId).gte('created_at', weekAgo.toISOString());
-                if (recentActivity && recentActivity.length > 0) {
-                    impactPoints = Math.floor(impactPoints * 1.1); // 10% bonus
-                }
-                setStats((prev)=>({
-                        ...prev,
-                        impactPoints,
-                        actionsParticipated,
-                        sponsorshipsGiven
-                    }));
+                console.log("🎯 Total calculated impact points: ".concat(impactPoints));
+                // Update all stats at once
+                setStats({
+                    communityCount,
+                    impactPoints,
+                    actionsParticipated,
+                    sponsorshipsGiven: sponsorshipCount
+                });
+                setLastUpdate(new Date());
+                console.log('✅ All dashboard stats updated successfully');
             }
         } catch (error) {
-            console.error('❌ Error refreshing impact points:', error);
+            console.error('❌ Error refreshing dashboard stats:', error);
+        } finally{
+            setIsUpdating(false);
         }
-    };
-    const manualRefresh = async ()=>{
-        setIsUpdating(true);
-        await Promise.all([
-            refreshCommunityStats(),
-            refreshImpactPoints()
-        ]);
-        setIsUpdating(false);
     };
     return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
         className: "grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8",
         children: [
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                className: "bg-card p-6 rounded-lg border relative",
-                children: [
-                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                        className: "flex items-center justify-between",
-                        children: [
-                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                children: [
-                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
-                                        className: "text-sm text-medium-contrast",
-                                        children: "Communities Joined"
-                                    }, void 0, false, {
-                                        fileName: "[project]/components/dashboard/RealtimeDashboardStats.tsx",
-                                        lineNumber: 222,
-                                        columnNumber: 13
-                                    }, this),
-                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
-                                        className: "text-2xl font-bold text-high-contrast",
-                                        children: stats.communityCount
-                                    }, void 0, false, {
-                                        fileName: "[project]/components/dashboard/RealtimeDashboardStats.tsx",
-                                        lineNumber: 223,
-                                        columnNumber: 13
-                                    }, this)
-                                ]
-                            }, void 0, true, {
-                                fileName: "[project]/components/dashboard/RealtimeDashboardStats.tsx",
-                                lineNumber: 221,
-                                columnNumber: 11
-                            }, this),
-                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f40$heroicons$2f$react$2f$24$2f$outline$2f$esm$2f$UsersIcon$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__UsersIcon$3e$__["UsersIcon"], {
-                                className: "h-8 w-8 text-primary"
+                className: "bg-card p-6 rounded-lg border",
+                children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                    className: "flex items-center justify-between",
+                    children: [
+                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                            children: [
+                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
+                                    className: "text-sm font-medium text-medium-contrast",
+                                    children: "Communities Joined"
+                                }, void 0, false, {
+                                    fileName: "[project]/components/dashboard/RealtimeDashboardStats.tsx",
+                                    lineNumber: 231,
+                                    columnNumber: 13
+                                }, this),
+                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
+                                    className: "text-2xl font-bold text-high-contrast",
+                                    children: stats.communityCount
+                                }, void 0, false, {
+                                    fileName: "[project]/components/dashboard/RealtimeDashboardStats.tsx",
+                                    lineNumber: 232,
+                                    columnNumber: 13
+                                }, this)
+                            ]
+                        }, void 0, true, {
+                            fileName: "[project]/components/dashboard/RealtimeDashboardStats.tsx",
+                            lineNumber: 230,
+                            columnNumber: 11
+                        }, this),
+                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                            className: "bg-blue-100 dark:bg-blue-900 p-3 rounded-full",
+                            children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f40$heroicons$2f$react$2f$24$2f$outline$2f$esm$2f$UsersIcon$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__UsersIcon$3e$__["UsersIcon"], {
+                                className: "h-6 w-6 text-blue-600 dark:text-blue-400"
                             }, void 0, false, {
                                 fileName: "[project]/components/dashboard/RealtimeDashboardStats.tsx",
-                                lineNumber: 225,
-                                columnNumber: 11
+                                lineNumber: 235,
+                                columnNumber: 13
                             }, this)
-                        ]
-                    }, void 0, true, {
-                        fileName: "[project]/components/dashboard/RealtimeDashboardStats.tsx",
-                        lineNumber: 220,
-                        columnNumber: 9
-                    }, this),
-                    isUpdating && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                        className: "absolute top-2 right-2",
-                        children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f40$heroicons$2f$react$2f$24$2f$outline$2f$esm$2f$ArrowPathIcon$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__ArrowPathIcon$3e$__["ArrowPathIcon"], {
-                            className: "h-4 w-4 text-primary animate-spin"
                         }, void 0, false, {
                             fileName: "[project]/components/dashboard/RealtimeDashboardStats.tsx",
-                            lineNumber: 229,
-                            columnNumber: 13
+                            lineNumber: 234,
+                            columnNumber: 11
                         }, this)
-                    }, void 0, false, {
-                        fileName: "[project]/components/dashboard/RealtimeDashboardStats.tsx",
-                        lineNumber: 228,
-                        columnNumber: 11
-                    }, this)
-                ]
-            }, void 0, true, {
+                    ]
+                }, void 0, true, {
+                    fileName: "[project]/components/dashboard/RealtimeDashboardStats.tsx",
+                    lineNumber: 229,
+                    columnNumber: 9
+                }, this)
+            }, void 0, false, {
                 fileName: "[project]/components/dashboard/RealtimeDashboardStats.tsx",
-                lineNumber: 219,
-                columnNumber: 7
-            }, this),
-            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                className: "bg-card p-6 rounded-lg border relative",
-                children: [
-                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                        className: "flex items-center justify-between",
-                        children: [
-                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                children: [
-                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
-                                        className: "text-sm text-medium-contrast",
-                                        children: "Impact Points"
-                                    }, void 0, false, {
-                                        fileName: "[project]/components/dashboard/RealtimeDashboardStats.tsx",
-                                        lineNumber: 238,
-                                        columnNumber: 13
-                                    }, this),
-                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
-                                        className: "text-2xl font-bold text-high-contrast",
-                                        children: stats.impactPoints
-                                    }, void 0, false, {
-                                        fileName: "[project]/components/dashboard/RealtimeDashboardStats.tsx",
-                                        lineNumber: 239,
-                                        columnNumber: 13
-                                    }, this)
-                                ]
-                            }, void 0, true, {
-                                fileName: "[project]/components/dashboard/RealtimeDashboardStats.tsx",
-                                lineNumber: 237,
-                                columnNumber: 11
-                            }, this),
-                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f40$heroicons$2f$react$2f$24$2f$outline$2f$esm$2f$TrophyIcon$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__TrophyIcon$3e$__["TrophyIcon"], {
-                                className: "h-8 w-8 text-primary"
-                            }, void 0, false, {
-                                fileName: "[project]/components/dashboard/RealtimeDashboardStats.tsx",
-                                lineNumber: 241,
-                                columnNumber: 11
-                            }, this)
-                        ]
-                    }, void 0, true, {
-                        fileName: "[project]/components/dashboard/RealtimeDashboardStats.tsx",
-                        lineNumber: 236,
-                        columnNumber: 9
-                    }, this),
-                    isUpdating && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                        className: "absolute top-2 right-2",
-                        children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f40$heroicons$2f$react$2f$24$2f$outline$2f$esm$2f$ArrowPathIcon$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__ArrowPathIcon$3e$__["ArrowPathIcon"], {
-                            className: "h-4 w-4 text-primary animate-spin"
-                        }, void 0, false, {
-                            fileName: "[project]/components/dashboard/RealtimeDashboardStats.tsx",
-                            lineNumber: 245,
-                            columnNumber: 13
-                        }, this)
-                    }, void 0, false, {
-                        fileName: "[project]/components/dashboard/RealtimeDashboardStats.tsx",
-                        lineNumber: 244,
-                        columnNumber: 11
-                    }, this)
-                ]
-            }, void 0, true, {
-                fileName: "[project]/components/dashboard/RealtimeDashboardStats.tsx",
-                lineNumber: 235,
+                lineNumber: 228,
                 columnNumber: 7
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1052,11 +999,65 @@ function RealtimeDashboardStats(param) {
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                             children: [
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
-                                    className: "text-sm text-medium-contrast",
-                                    children: "Actions Participated"
+                                    className: "text-sm font-medium text-medium-contrast",
+                                    children: "Impact Points"
                                 }, void 0, false, {
                                     fileName: "[project]/components/dashboard/RealtimeDashboardStats.tsx",
-                                    lineNumber: 254,
+                                    lineNumber: 244,
+                                    columnNumber: 13
+                                }, this),
+                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
+                                    className: "text-2xl font-bold text-high-contrast",
+                                    children: stats.impactPoints.toLocaleString()
+                                }, void 0, false, {
+                                    fileName: "[project]/components/dashboard/RealtimeDashboardStats.tsx",
+                                    lineNumber: 245,
+                                    columnNumber: 13
+                                }, this)
+                            ]
+                        }, void 0, true, {
+                            fileName: "[project]/components/dashboard/RealtimeDashboardStats.tsx",
+                            lineNumber: 243,
+                            columnNumber: 11
+                        }, this),
+                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                            className: "bg-green-100 dark:bg-green-900 p-3 rounded-full",
+                            children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f40$heroicons$2f$react$2f$24$2f$outline$2f$esm$2f$TrophyIcon$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__TrophyIcon$3e$__["TrophyIcon"], {
+                                className: "h-6 w-6 text-green-600 dark:text-green-400"
+                            }, void 0, false, {
+                                fileName: "[project]/components/dashboard/RealtimeDashboardStats.tsx",
+                                lineNumber: 248,
+                                columnNumber: 13
+                            }, this)
+                        }, void 0, false, {
+                            fileName: "[project]/components/dashboard/RealtimeDashboardStats.tsx",
+                            lineNumber: 247,
+                            columnNumber: 11
+                        }, this)
+                    ]
+                }, void 0, true, {
+                    fileName: "[project]/components/dashboard/RealtimeDashboardStats.tsx",
+                    lineNumber: 242,
+                    columnNumber: 9
+                }, this)
+            }, void 0, false, {
+                fileName: "[project]/components/dashboard/RealtimeDashboardStats.tsx",
+                lineNumber: 241,
+                columnNumber: 7
+            }, this),
+            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                className: "bg-card p-6 rounded-lg border",
+                children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                    className: "flex items-center justify-between",
+                    children: [
+                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                            children: [
+                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
+                                    className: "text-sm font-medium text-medium-contrast",
+                                    children: "Actions Taken"
+                                }, void 0, false, {
+                                    fileName: "[project]/components/dashboard/RealtimeDashboardStats.tsx",
+                                    lineNumber: 257,
                                     columnNumber: 13
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -1064,167 +1065,111 @@ function RealtimeDashboardStats(param) {
                                     children: stats.actionsParticipated
                                 }, void 0, false, {
                                     fileName: "[project]/components/dashboard/RealtimeDashboardStats.tsx",
-                                    lineNumber: 255,
+                                    lineNumber: 258,
                                     columnNumber: 13
                                 }, this)
                             ]
                         }, void 0, true, {
                             fileName: "[project]/components/dashboard/RealtimeDashboardStats.tsx",
-                            lineNumber: 253,
+                            lineNumber: 256,
                             columnNumber: 11
                         }, this),
-                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f40$heroicons$2f$react$2f$24$2f$outline$2f$esm$2f$HeartIcon$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__HeartIcon$3e$__["HeartIcon"], {
-                            className: "h-8 w-8 text-primary"
+                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                            className: "bg-purple-100 dark:bg-purple-900 p-3 rounded-full",
+                            children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f40$heroicons$2f$react$2f$24$2f$outline$2f$esm$2f$HeartIcon$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__HeartIcon$3e$__["HeartIcon"], {
+                                className: "h-6 w-6 text-purple-600 dark:text-purple-400"
+                            }, void 0, false, {
+                                fileName: "[project]/components/dashboard/RealtimeDashboardStats.tsx",
+                                lineNumber: 261,
+                                columnNumber: 13
+                            }, this)
                         }, void 0, false, {
                             fileName: "[project]/components/dashboard/RealtimeDashboardStats.tsx",
-                            lineNumber: 257,
+                            lineNumber: 260,
                             columnNumber: 11
                         }, this)
                     ]
                 }, void 0, true, {
                     fileName: "[project]/components/dashboard/RealtimeDashboardStats.tsx",
-                    lineNumber: 252,
+                    lineNumber: 255,
                     columnNumber: 9
                 }, this)
             }, void 0, false, {
                 fileName: "[project]/components/dashboard/RealtimeDashboardStats.tsx",
-                lineNumber: 251,
+                lineNumber: 254,
                 columnNumber: 7
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                 className: "bg-card p-6 rounded-lg border",
-                children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                    className: "flex items-center justify-between",
-                    children: [
-                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                            children: [
-                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
-                                    className: "text-sm text-medium-contrast",
-                                    children: "Communities Sponsored"
-                                }, void 0, false, {
-                                    fileName: "[project]/components/dashboard/RealtimeDashboardStats.tsx",
-                                    lineNumber: 265,
-                                    columnNumber: 13
-                                }, this),
-                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
-                                    className: "text-2xl font-bold text-high-contrast",
-                                    children: stats.sponsorshipsGiven
-                                }, void 0, false, {
-                                    fileName: "[project]/components/dashboard/RealtimeDashboardStats.tsx",
-                                    lineNumber: 266,
-                                    columnNumber: 13
-                                }, this)
-                            ]
-                        }, void 0, true, {
-                            fileName: "[project]/components/dashboard/RealtimeDashboardStats.tsx",
-                            lineNumber: 264,
-                            columnNumber: 11
-                        }, this),
-                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f40$heroicons$2f$react$2f$24$2f$outline$2f$esm$2f$HeartIcon$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__HeartIcon$3e$__["HeartIcon"], {
-                            className: "h-8 w-8 text-primary"
-                        }, void 0, false, {
-                            fileName: "[project]/components/dashboard/RealtimeDashboardStats.tsx",
-                            lineNumber: 268,
-                            columnNumber: 11
-                        }, this)
-                    ]
-                }, void 0, true, {
-                    fileName: "[project]/components/dashboard/RealtimeDashboardStats.tsx",
-                    lineNumber: 263,
-                    columnNumber: 9
-                }, this)
-            }, void 0, false, {
-                fileName: "[project]/components/dashboard/RealtimeDashboardStats.tsx",
-                lineNumber: 262,
-                columnNumber: 7
-            }, this),
-            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                className: "col-span-full",
-                children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                    className: "flex items-center justify-between text-xs text-medium-contrast",
-                    children: [
-                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                            className: "flex items-center gap-2",
-                            children: [
-                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                    className: "w-2 h-2 rounded-full ".concat(isAuthenticated ? 'bg-green-500 animate-pulse' : 'bg-red-500')
-                                }, void 0, false, {
-                                    fileName: "[project]/components/dashboard/RealtimeDashboardStats.tsx",
-                                    lineNumber: 276,
-                                    columnNumber: 13
-                                }, this),
-                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-                                    children: isAuthenticated ? 'Real-time updates active' : 'Connecting...'
-                                }, void 0, false, {
-                                    fileName: "[project]/components/dashboard/RealtimeDashboardStats.tsx",
-                                    lineNumber: 277,
-                                    columnNumber: 13
-                                }, this),
-                                !isAuthenticated && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-                                    className: "text-red-500",
-                                    children: "(Check authentication)"
-                                }, void 0, false, {
-                                    fileName: "[project]/components/dashboard/RealtimeDashboardStats.tsx",
-                                    lineNumber: 279,
-                                    columnNumber: 15
-                                }, this)
-                            ]
-                        }, void 0, true, {
-                            fileName: "[project]/components/dashboard/RealtimeDashboardStats.tsx",
-                            lineNumber: 275,
-                            columnNumber: 11
-                        }, this),
-                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                            className: "flex items-center gap-2",
-                            children: [
-                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-                                    children: [
-                                        "Last updated: ",
-                                        lastUpdate.toLocaleTimeString()
-                                    ]
-                                }, void 0, true, {
-                                    fileName: "[project]/components/dashboard/RealtimeDashboardStats.tsx",
-                                    lineNumber: 283,
-                                    columnNumber: 13
-                                }, this),
-                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
-                                    onClick: manualRefresh,
-                                    disabled: isUpdating || !isAuthenticated,
-                                    className: "p-1 text-primary hover:text-primary/80 disabled:opacity-50",
-                                    title: "Manual refresh",
-                                    children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f40$heroicons$2f$react$2f$24$2f$outline$2f$esm$2f$ArrowPathIcon$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__ArrowPathIcon$3e$__["ArrowPathIcon"], {
-                                        className: "h-4 w-4 ".concat(isUpdating ? 'animate-spin' : '')
+                children: [
+                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                        className: "flex items-center justify-between",
+                        children: [
+                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                children: [
+                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
+                                        className: "text-sm font-medium text-medium-contrast",
+                                        children: "Sponsorships"
                                     }, void 0, false, {
                                         fileName: "[project]/components/dashboard/RealtimeDashboardStats.tsx",
-                                        lineNumber: 290,
-                                        columnNumber: 15
+                                        lineNumber: 270,
+                                        columnNumber: 13
+                                    }, this),
+                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
+                                        className: "text-2xl font-bold text-high-contrast",
+                                        children: stats.sponsorshipsGiven
+                                    }, void 0, false, {
+                                        fileName: "[project]/components/dashboard/RealtimeDashboardStats.tsx",
+                                        lineNumber: 271,
+                                        columnNumber: 13
                                     }, this)
+                                ]
+                            }, void 0, true, {
+                                fileName: "[project]/components/dashboard/RealtimeDashboardStats.tsx",
+                                lineNumber: 269,
+                                columnNumber: 11
+                            }, this),
+                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                className: "bg-orange-100 dark:bg-orange-900 p-3 rounded-full",
+                                children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f40$heroicons$2f$react$2f$24$2f$outline$2f$esm$2f$ArrowPathIcon$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__ArrowPathIcon$3e$__["ArrowPathIcon"], {
+                                    className: "h-6 w-6 text-orange-600 dark:text-orange-400 ".concat(isUpdating ? 'animate-spin' : '')
                                 }, void 0, false, {
                                     fileName: "[project]/components/dashboard/RealtimeDashboardStats.tsx",
-                                    lineNumber: 284,
+                                    lineNumber: 274,
                                     columnNumber: 13
                                 }, this)
-                            ]
-                        }, void 0, true, {
-                            fileName: "[project]/components/dashboard/RealtimeDashboardStats.tsx",
-                            lineNumber: 282,
-                            columnNumber: 11
-                        }, this)
-                    ]
-                }, void 0, true, {
-                    fileName: "[project]/components/dashboard/RealtimeDashboardStats.tsx",
-                    lineNumber: 274,
-                    columnNumber: 9
-                }, this)
-            }, void 0, false, {
+                            }, void 0, false, {
+                                fileName: "[project]/components/dashboard/RealtimeDashboardStats.tsx",
+                                lineNumber: 273,
+                                columnNumber: 11
+                            }, this)
+                        ]
+                    }, void 0, true, {
+                        fileName: "[project]/components/dashboard/RealtimeDashboardStats.tsx",
+                        lineNumber: 268,
+                        columnNumber: 9
+                    }, this),
+                    isAuthenticated && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                        className: "mt-2 text-xs text-medium-contrast",
+                        children: [
+                            "Last updated: ",
+                            lastUpdate.toLocaleTimeString()
+                        ]
+                    }, void 0, true, {
+                        fileName: "[project]/components/dashboard/RealtimeDashboardStats.tsx",
+                        lineNumber: 278,
+                        columnNumber: 11
+                    }, this)
+                ]
+            }, void 0, true, {
                 fileName: "[project]/components/dashboard/RealtimeDashboardStats.tsx",
-                lineNumber: 273,
+                lineNumber: 267,
                 columnNumber: 7
             }, this)
         ]
     }, void 0, true, {
         fileName: "[project]/components/dashboard/RealtimeDashboardStats.tsx",
-        lineNumber: 217,
+        lineNumber: 226,
         columnNumber: 5
     }, this);
 }
