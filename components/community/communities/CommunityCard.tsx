@@ -12,6 +12,9 @@ type Community = {
   core_values: string[];
   member_count: number;
   image_url: string | null;
+  logo_url: string | null;
+  website_url: string | null;
+  location_address: string | null;
   invitation_rules: any;
   created_at: string;
   creator_id: string | null;
@@ -78,11 +81,27 @@ export default function CommunityCard({ community, isJoined, isJoining, onJoin }
       )}
       
       <div className="p-6">
-        {/* Header */}
+        {/* Header with Logo */}
         <div className="mb-4">
-          <h3 className="text-xl font-bold text-white mb-2 line-clamp-2">
-            {community.name}
-          </h3>
+          <div className="flex items-start gap-3 mb-3">
+            {/* Community Logo */}
+            {community.logo_url ? (
+              <img
+                src={community.logo_url}
+                alt={`${community.name} logo`}
+                className="w-12 h-12 rounded-full object-cover border-2 border-white/20 flex-shrink-0"
+              />
+            ) : (
+              <div className="w-12 h-12 rounded-full bg-gradient-to-br from-primary/20 to-primary/10 border-2 border-white/20 flex items-center justify-center flex-shrink-0">
+                <Users size={20} className="text-primary/70" />
+              </div>
+            )}
+            <div className="flex-1 min-w-0">
+              <h3 className="text-xl font-bold text-white mb-1 line-clamp-2">
+                {community.name}
+              </h3>
+            </div>
+          </div>
           <p className="text-gray-400 text-sm line-clamp-3 mb-3">
             {community.description || 'No description provided.'}
           </p>
@@ -111,14 +130,33 @@ export default function CommunityCard({ community, isJoined, isJoining, onJoin }
           </div>
         </div>
 
-        {/* Stats */}
+        {/* Stats and Location */}
         <div className="flex items-center justify-between text-sm text-gray-400 mb-4">
           <div className="flex items-center gap-1">
             <Users className="h-4 w-4" />
             <span>{community.member_count} members</span>
           </div>
-
+          {community.location_address && (
+            <div className="flex items-center gap-1">
+              <MapPin className="h-4 w-4" />
+              <span className="truncate max-w-24">{community.location_address}</span>
+            </div>
+          )}
         </div>
+
+        {/* Website URL */}
+        {community.website_url && (
+          <div className="text-sm mb-4">
+            <a 
+              href={community.website_url.startsWith('http') ? community.website_url : `https://${community.website_url}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-teal-400 hover:text-teal-300 underline"
+            >
+              Visit Website
+            </a>
+          </div>
+        )}
 
         {/* Membership Type */}
         <div className="flex items-center justify-between text-sm mb-4">

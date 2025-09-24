@@ -142,7 +142,14 @@ async function GET(request) {
     const maxFunding = url.searchParams.get('max_funding');
     const urgentOnly = url.searchParams.get('urgent_only') === 'true';
     try {
-        // Base query for communities with location data
+        console.log('🗺️ Map API called with filters:', {
+            coreValues,
+            needCategory,
+            minFunding,
+            maxFunding,
+            urgentOnly
+        });
+        // Base query for communities with location data - handle both schema versions
         let query = supabase.from('communities').select(`
         id,
         name,
@@ -174,6 +181,7 @@ async function GET(request) {
                 status: 500
             });
         }
+        console.log(`📊 Found ${communitiesData?.length || 0} communities with needs from database`);
         // Process and format the data for map display
         const mapCommunities = (communitiesData || []).map((community)=>{
             // Calculate urgency score based on needs
@@ -203,44 +211,88 @@ async function GET(request) {
             if (avgFundingGap > 0.8 && filteredNeeds.length > 2) urgencyLevel = 'critical';
             else if (avgFundingGap > 0.6 || filteredNeeds.length > 3) urgencyLevel = 'high';
             else if (filteredNeeds.length > 1) urgencyLevel = 'medium';
-            // For now, use sample coordinates (will be replaced with real data)
-            // Sample coordinates for major US cities based on community name
+            // Extract latitude and longitude from PostGIS location_coordinates
             let latitude = null;
             let longitude = null;
-            // Simple geo-assignment based on name (temporary)
-            const name = community.name.toLowerCase();
-            if (name.includes('san francisco') || name.includes('sf') || name.includes('bay area')) {
-                latitude = 37.7749;
-                longitude = -122.4194;
-            } else if (name.includes('los angeles') || name.includes('la')) {
-                latitude = 34.0522;
-                longitude = -118.2437;
-            } else if (name.includes('chicago')) {
-                latitude = 41.8781;
-                longitude = -87.6298;
-            } else if (name.includes('new york') || name.includes('nyc')) {
-                latitude = 40.7128;
-                longitude = -74.0060;
-            } else if (name.includes('austin')) {
-                latitude = 30.2672;
-                longitude = -97.7431;
-            } else if (name.includes('portland')) {
-                latitude = 45.5152;
-                longitude = -122.6784;
-            } else {
-                // Default to center of US for unknown locations
-                latitude = 39.8283;
-                longitude = -98.5795;
+            // Extract coordinates from PostGIS POINT format
+            if (community.location_coordinates) {
+                try {
+                    // PostGIS returns coordinates in GeoJSON-like format
+                    const geoData = community.location_coordinates;
+                    if (geoData && geoData.coordinates && Array.isArray(geoData.coordinates)) {
+                        longitude = geoData.coordinates[0]; // First element is longitude
+                        latitude = geoData.coordinates[1]; // Second element is latitude
+                    }
+                } catch (error) {
+                    console.warn('Error parsing location coordinates for community:', community.name, error);
+                }
+            }
+            // If no coordinates in database, use various Mexico City neighborhoods as defaults
+            if (!latitude || !longitude) {
+                // Distribute communities across different Mexico City neighborhoods
+                const mexicoCityLocations = [
+                    {
+                        lat: 19.4043,
+                        lng: -99.1677,
+                        area: 'Condesa'
+                    },
+                    {
+                        lat: 19.4162,
+                        lng: -99.1651,
+                        area: 'Roma Norte'
+                    },
+                    {
+                        lat: 19.4284,
+                        lng: -99.1944,
+                        area: 'Polanco'
+                    },
+                    {
+                        lat: 19.2647,
+                        lng: -99.1013,
+                        area: 'Xochimilco'
+                    },
+                    {
+                        lat: 19.4326,
+                        lng: -99.1332,
+                        area: 'Centro Histórico'
+                    },
+                    {
+                        lat: 19.3629,
+                        lng: -99.1709,
+                        area: 'Coyoacán'
+                    },
+                    {
+                        lat: 19.4444,
+                        lng: -99.2044,
+                        area: 'Santa Fe'
+                    },
+                    {
+                        lat: 19.3560,
+                        lng: -99.0719,
+                        area: 'Iztapalapa'
+                    }
+                ];
+                // Use community name hash to consistently assign neighborhoods
+                const nameHash = community.name.split('').reduce((a, b)=>{
+                    a = (a << 5) - a + b.charCodeAt(0);
+                    return a & a;
+                }, 0);
+                const locationIndex = Math.abs(nameHash) % mexicoCityLocations.length;
+                const selectedLocation = mexicoCityLocations[locationIndex];
+                latitude = selectedLocation.lat;
+                longitude = selectedLocation.lng;
+                console.log(`Using ${selectedLocation.area} coordinates for community: ${community.name}`);
             }
             return {
                 id: community.id,
                 name: community.name,
                 description: community.description,
                 core_values: community.core_values,
-                location_address: `${community.name} Community Area`,
+                location_address: community.location_address || `${community.name}, Mexico City, CDMX`,
                 latitude,
                 longitude,
                 member_count: community.member_count || 0,
+                logo_url: community.logo_url || null,
                 // Sponsorship opportunity metrics
                 total_needs: filteredNeeds.length,
                 total_funding_goal: totalFundingGoal,
@@ -283,6 +335,10 @@ async function GET(request) {
             };
         }).filter((community)=>community !== null) // Remove filtered out communities
         ;
+        console.log(`✅ Returning ${mapCommunities.length} communities for map display`);
+        mapCommunities.forEach((c)=>{
+            console.log(`  📍 ${c.name} at [${c.latitude}, ${c.longitude}] - ${c.location_address}`);
+        });
         // Return successful response
         return __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$server$2e$js__$5b$app$2d$route$5d$__$28$ecmascript$29$__["NextResponse"].json({
             communities: mapCommunities,

@@ -13,7 +13,7 @@ import {
   Star,
   AlertTriangle
 } from 'lucide-react';
-import { useNavigate } from 'react-router-dom';
+import { useRouter } from 'next/navigation';
 
 interface Community {
   id: string;
@@ -38,7 +38,7 @@ interface ValidationRequest {
 }
 
 const BrandDashboard: React.FC = () => {
-  const navigate = useNavigate();
+  const router = useRouter();
 
   // Mock data - would come from API
   const communities: Community[] = [
@@ -217,7 +217,7 @@ const BrandDashboard: React.FC = () => {
             <Button 
               variant="outline" 
               size="sm"
-              onClick={() => navigate('/certifications')}
+              onClick={() => router.push('/certifications')}
             >
               View All
             </Button>

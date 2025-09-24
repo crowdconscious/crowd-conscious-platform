@@ -20,6 +20,7 @@ import {
   ClockIcon,
   CurrencyDollarIcon
 } from '@heroicons/react/24/outline';
+import { AlertTriangle, Eye } from 'lucide-react';
 import Sidebar from '@/components/shared/Sidebar';
 import Header from '@/components/shared/Header';
 import AdminStatsOverview from './AdminStatsOverview';
@@ -202,7 +203,7 @@ const AdminDashboardPage = () => {
 
           {/* Community Management Tab */}
           <TabsContent value="communities">
-            <AdminCommunityManagement />
+            <AdminCommunityManagement communities={[]} deletionRequests={[]} />
           </TabsContent>
 
           {/* Brand Management Tab */}

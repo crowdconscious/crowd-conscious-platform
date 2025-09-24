@@ -1,28 +1,18 @@
-
-export interface BusinessLocation {
+export interface BrandLocation {
   id: string;
   name: string;
-  description: string;
-  address: string;
-  phone: string;
-  website: string;
-  email: string;
-  rating: number;
-  latitude: number;
-  longitude: number;
-  owner_id: string;
-  status: string;
+  phone?: string;
+  email?: string;
+  website?: string;
+  address?: string;
+  description?: string;
   logo_url?: string;
-  business_categories: {
-    name: string;
-  };
-  business_certifications: {
-    certifications: {
-      name: string;
-    };
-  }[];
-  business_offers: {
-    title: string;
-    description: string;
-  }[];
+  brand_certifications?: any[];
+  [key: string]: any; // Allow additional properties
+}
+
+export interface Brand {
+  id: string;
+  name: string;
+  [key: string]: any; // Allow additional properties
 }

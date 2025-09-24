@@ -37,10 +37,11 @@ const JoinCommunityButton: React.FC<JoinCommunityButtonProps> = ({ community, on
     try {
       // Check if user is already a member
       const { data: membership } = await supabase
-        .from('community_members')
+        .from('community_stakeholders')
         .select('*')
         .eq('community_id', community.id)
         .eq('user_id', user?.id)
+        .eq('is_active', true)
         .single();
 
       if (membership) {
@@ -80,11 +81,14 @@ const JoinCommunityButton: React.FC<JoinCommunityButtonProps> = ({ community, on
       if (membershipType === 'open') {
         // Direct join for open communities
         const { error } = await supabase
-          .from('community_members')
+          .from('community_stakeholders')
           .insert({
             community_id: community.id,
             user_id: user.id,
-            role: 'member'
+            role: 'member',
+            voting_power: 1,
+            is_active: true,
+            joined_at: new Date().toISOString()
           });
 
         if (error) throw error;
@@ -126,8 +130,8 @@ const JoinCommunityButton: React.FC<JoinCommunityButtonProps> = ({ community, on
     setLoading(true);
     try {
       const { error } = await supabase
-        .from('community_members')
-        .delete()
+        .from('community_stakeholders')
+        .update({ is_active: false })
         .eq('community_id', community.id)
         .eq('user_id', user.id);
 

@@ -16,7 +16,9 @@ export async function GET(request: Request) {
   const urgentOnly = url.searchParams.get('urgent_only') === 'true'
 
   try {
-    // Base query for communities with location data
+    console.log('🗺️ Map API called with filters:', { coreValues, needCategory, minFunding, maxFunding, urgentOnly })
+    
+    // Base query for communities with location data - handle both schema versions
     let query = supabase
       .from('communities')
       .select(`
@@ -50,6 +52,8 @@ export async function GET(request: Request) {
       console.error('Communities map fetch error:', error)
       return NextResponse.json({ error: error.message }, { status: 500 })
     }
+
+    console.log(`📊 Found ${communitiesData?.length || 0} communities with needs from database`)
 
     // Process and format the data for map display
     const mapCommunities = (communitiesData || [])
@@ -89,28 +93,50 @@ export async function GET(request: Request) {
         else if (avgFundingGap > 0.6 || filteredNeeds.length > 3) urgencyLevel = 'high'
         else if (filteredNeeds.length > 1) urgencyLevel = 'medium'
 
-        // For now, use sample coordinates (will be replaced with real data)
-        // Sample coordinates for major US cities based on community name
+        // Extract latitude and longitude from PostGIS location_coordinates
         let latitude: number | null = null
         let longitude: number | null = null
         
-        // Simple geo-assignment based on name (temporary)
-        const name = community.name.toLowerCase()
-        if (name.includes('san francisco') || name.includes('sf') || name.includes('bay area')) {
-          latitude = 37.7749; longitude = -122.4194
-        } else if (name.includes('los angeles') || name.includes('la')) {
-          latitude = 34.0522; longitude = -118.2437
-        } else if (name.includes('chicago')) {
-          latitude = 41.8781; longitude = -87.6298
-        } else if (name.includes('new york') || name.includes('nyc')) {
-          latitude = 40.7128; longitude = -74.0060
-        } else if (name.includes('austin')) {
-          latitude = 30.2672; longitude = -97.7431
-        } else if (name.includes('portland')) {
-          latitude = 45.5152; longitude = -122.6784
-        } else {
-          // Default to center of US for unknown locations
-          latitude = 39.8283; longitude = -98.5795
+        // Extract coordinates from PostGIS POINT format
+        if (community.location_coordinates) {
+          try {
+            // PostGIS returns coordinates in GeoJSON-like format
+            const geoData = community.location_coordinates as any
+            if (geoData && geoData.coordinates && Array.isArray(geoData.coordinates)) {
+              longitude = geoData.coordinates[0] // First element is longitude
+              latitude = geoData.coordinates[1]  // Second element is latitude
+            }
+          } catch (error) {
+            console.warn('Error parsing location coordinates for community:', community.name, error)
+          }
+        }
+        
+        // If no coordinates in database, use various Mexico City neighborhoods as defaults
+        if (!latitude || !longitude) {
+          // Distribute communities across different Mexico City neighborhoods
+          const mexicoCityLocations = [
+            { lat: 19.4043, lng: -99.1677, area: 'Condesa' },      // Condesa
+            { lat: 19.4162, lng: -99.1651, area: 'Roma Norte' },   // Roma Norte
+            { lat: 19.4284, lng: -99.1944, area: 'Polanco' },      // Polanco
+            { lat: 19.2647, lng: -99.1013, area: 'Xochimilco' },   // Xochimilco
+            { lat: 19.4326, lng: -99.1332, area: 'Centro Histórico' }, // Centro
+            { lat: 19.3629, lng: -99.1709, area: 'Coyoacán' },     // Coyoacán
+            { lat: 19.4444, lng: -99.2044, area: 'Santa Fe' },     // Santa Fe
+            { lat: 19.3560, lng: -99.0719, area: 'Iztapalapa' },   // Iztapalapa
+          ]
+          
+          // Use community name hash to consistently assign neighborhoods
+          const nameHash = community.name.split('').reduce((a: number, b: string) => {
+            a = ((a << 5) - a) + b.charCodeAt(0)
+            return a & a
+          }, 0)
+          
+          const locationIndex = Math.abs(nameHash) % mexicoCityLocations.length
+          const selectedLocation = mexicoCityLocations[locationIndex]
+          
+          latitude = selectedLocation.lat
+          longitude = selectedLocation.lng
+          console.log(`Using ${selectedLocation.area} coordinates for community: ${community.name}`)
         }
 
         return {
@@ -118,10 +144,11 @@ export async function GET(request: Request) {
           name: community.name,
           description: community.description,
           core_values: community.core_values,
-          location_address: `${community.name} Community Area`, // Placeholder address
+          location_address: community.location_address || `${community.name}, Mexico City, CDMX`, // Use actual address or default
           latitude,
           longitude,
           member_count: community.member_count || 0,
+          logo_url: community.logo_url || null,
           
           // Sponsorship opportunity metrics
           total_needs: filteredNeeds.length,
@@ -164,6 +191,11 @@ export async function GET(request: Request) {
         }
       })
       .filter(community => community !== null) // Remove filtered out communities
+
+    console.log(`✅ Returning ${mapCommunities.length} communities for map display`)
+    mapCommunities.forEach(c => {
+      console.log(`  📍 ${c.name} at [${c.latitude}, ${c.longitude}] - ${c.location_address}`)
+    })
 
     // Return successful response
     return NextResponse.json({

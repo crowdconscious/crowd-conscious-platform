@@ -61,7 +61,7 @@ const CommunityJoinFlow: React.FC<CommunityJoinFlowProps> = ({
     try {
       // Check if user is already a member
       const { data: memberData } = await supabase
-        .from('community_members')
+        .from('community_stakeholders')
         .select('*')
         .eq('community_id', communityId)
         .eq('user_id', user.id)
@@ -101,11 +101,14 @@ const CommunityJoinFlow: React.FC<CommunityJoinFlowProps> = ({
     setLoading(true);
     try {
       const { error } = await supabase
-        .from('community_members')
+        .from('community_stakeholders')
         .insert({
           community_id: communityId,
           user_id: user.id,
-          role: 'member'
+          role: 'member',
+          voting_power: 1,
+          is_active: true,
+          joined_at: new Date().toISOString()
         });
 
       if (error) throw error;

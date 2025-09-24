@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Users, Search, Plus, Eye } from 'lucide-react';
-import { useNavigate } from 'react-router-dom';
+import { useRouter } from 'next/navigation';
 import { useCommunityDashboard } from '@/hooks/useCommunityDashboard';
 import CommunityStatsCards from './CommunityStatsCards';
 import MyCommunities from './MyCommunities';
@@ -10,7 +10,7 @@ import RecommendedCommunities from './RecommendedCommunities';
 import CommunityActivity from './CommunityActivity';
 
 const CommunityDashboard: React.FC = () => {
-  const navigate = useNavigate();
+  const router = useRouter();
   const [activeView, setActiveView] = useState<'my' | 'recommended' | 'activity'>('my');
 
   const {
@@ -43,7 +43,7 @@ const CommunityDashboard: React.FC = () => {
               Community Discovery
             </div>
             <Button 
-              onClick={() => navigate('/certifications')}
+              onClick={() => router.push('/certifications')}
               variant="outline"
               size="sm"
               className="bg-transparent border-gray-600 hover:bg-gray-700 text-gray-300 hover:text-white"
@@ -58,13 +58,13 @@ const CommunityDashboard: React.FC = () => {
             stats={stats}
             onCommunitiesClick={() => setActiveView('my')}
             onValidationsClick={() => setActiveView('activity')}
-            onRewardsClick={() => navigate('/profile')}
+            onRewardsClick={() => router.push('/profile')}
             onImpactClick={() => setActiveView('activity')}
           />
 
           <div className="mt-4 flex gap-2">
             <Button 
-              onClick={() => navigate('/certifications')}
+              onClick={() => router.push('/certifications')}
               className="bg-teal-600 hover:bg-teal-700 text-white"
               size="sm"
             >
@@ -72,7 +72,7 @@ const CommunityDashboard: React.FC = () => {
               Explore Communities
             </Button>
             <Button 
-              onClick={() => navigate('/create-certification')}
+              onClick={() => router.push('/create-certification')}
               variant="outline"
               size="sm"
               className="bg-transparent border-gray-600 hover:bg-gray-700 text-gray-300 hover:text-white"

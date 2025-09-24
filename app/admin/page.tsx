@@ -1,7 +1,7 @@
 import { redirect } from 'next/navigation';
 import { createServerClient } from '@supabase/ssr';
 import { cookies } from 'next/headers';
-import AdminDashboardPageNew from '@/components/admin/AdminDashboardPageNew';
+import AdminPlaceholder from '@/components/admin/AdminPlaceholder';
 
 export default async function AdminPage() {
   const cookieStore = await cookies();
@@ -43,7 +43,7 @@ export default async function AdminPage() {
       redirect('/dashboard?error=unauthorized');
     }
 
-    return <AdminDashboardPageNew />;
+    return <AdminPlaceholder title="Admin Dashboard" description="Advanced admin features are being developed. Core platform functionality is fully operational." />;
   } catch (error) {
     console.error('Admin access error:', error);
     redirect('/dashboard?error=admin_access_failed');

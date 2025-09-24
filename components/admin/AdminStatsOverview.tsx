@@ -27,7 +27,7 @@ interface StatsData extends AdminStats {
 const AdminStatsOverview = () => {
   const [stats, setStats] = useState<StatsData>({
     total_users: 0,
-    total_brandes: 0,
+    total_businesses: 0,
     total_communities: 0,
     pending_approvals: 0,
     flagged_content: 0,
@@ -59,7 +59,7 @@ const AdminStatsOverview = () => {
         // Fallback to demo data if database is not available
         setStats({
           total_users: 2847,
-          total_brandes: 456,
+          total_businesses: 456,
           total_communities: 89,
           pending_approvals: 23,
           flagged_content: 7,
@@ -90,7 +90,7 @@ const AdminStatsOverview = () => {
     },
     {
       title: 'Brandes',
-      value: stats.total_brandes.toLocaleString(),
+      value: stats.total_businesses.toLocaleString(),
       icon: Building,
       description: 'Registered brandes',
       growth: stats.brandGrowth,

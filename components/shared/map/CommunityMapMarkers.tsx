@@ -23,6 +23,7 @@ export type CommunityMapData = {
   latitude: number
   longitude: number
   member_count: number
+  logo_url: string | null
   total_needs: number
   total_funding_goal: number
   total_current_funding: number
@@ -213,82 +214,70 @@ interface CommunityMapMarkersProps {
   communities: CommunityMapData[]
   googleMap: google.maps.Map | null
   isMapLoaded: boolean
+  onCommunitySelect?: (community: CommunityMapData) => void
 }
 
 export default function CommunityMapMarkers({ 
   communities, 
   googleMap, 
-  isMapLoaded 
+  isMapLoaded,
+  onCommunitySelect
 }: CommunityMapMarkersProps) {
   const [markers, setMarkers] = React.useState<google.maps.Marker[]>([])
   const [activeInfoWindow, setActiveInfoWindow] = React.useState<google.maps.InfoWindow | null>(null)
 
-  // Create custom marker icon with core value colors and logo
+  // Create custom fingerprint marker icon with core value colors
   const createMarkerIcon = (urgencyLevel: string, coreValues: string[] = []): google.maps.Icon => {
-    // Get core value color
+    // Get core value color - primarily green tones to match brand
     const getCoreValueColor = (coreValues: string[]): string => {
-      if (!coreValues || coreValues.length === 0) return '#14B8A6' // Default teal
+      if (!coreValues || coreValues.length === 0) return '#16a34a' // Default green (green-600)
       
       const primaryValue = coreValues[0]?.toLowerCase().replace(/\s+/g, '_')
       
       const coreValueColors = {
-        'clean_air': '#14B8A6',     // Primary teal
-        'clean_water': '#3B82F6',   // Blue
-        'safe_cities': '#F97316',   // Orange accent
-        'zero_waste': '#10B981',    // Success green
-        'fair_trade': '#8B5CF6',    // Secondary purple
-        'sustainability': '#F59E0B', // Warning yellow
-        'community': '#EC4899',     // Pink
-        'innovation': '#06B6D4'     // Cyan
+        'clean_air': '#10b981',     // Green-500
+        'clean_water': '#0891b2',   // Cyan-600
+        'safe_cities': '#16a34a',   // Green-600
+        'zero_waste': '#15803d',    // Green-700
+        'fair_trade': '#059669',    // Emerald-600
+        'sustainability': '#166534', // Green-800
+        'community': '#22c55e',     // Green-500
+        'innovation': '#14b8a6'     // Teal-500
       }
       
-      return coreValueColors[primaryValue as keyof typeof coreValueColors] || '#14B8A6'
+      return coreValueColors[primaryValue as keyof typeof coreValueColors] || '#16a34a'
     }
 
     const coreValueColor = getCoreValueColor(coreValues)
-    console.log(`Creating SVG marker with color: ${coreValueColor} for values:`, coreValues)
+    console.log(`Creating simple green marker with color: ${coreValueColor} for values:`, coreValues)
     
-    // Create simple SVG marker with logo
-    const gradientId = `pinGrad-${Math.random().toString(36).substr(2, 9)}`
+    // Create a simple, clean green pin marker
     const svgMarker = `
-      <svg width="40" height="48" viewBox="0 0 40 48" xmlns="http://www.w3.org/2000/svg">
+      <svg width="32" height="40" viewBox="0 0 32 40" xmlns="http://www.w3.org/2000/svg">
         <defs>
-          <linearGradient id="${gradientId}" x1="0%" y1="0%" x2="0%" y2="100%">
-            <stop offset="0%" style="stop-color:${coreValueColor};stop-opacity:1" />
-            <stop offset="100%" style="stop-color:${coreValueColor};stop-opacity:0.8" />
-          </linearGradient>
+          <filter id="drop-shadow" x="-50%" y="-50%" width="200%" height="200%">
+            <feDropShadow dx="0" dy="2" stdDeviation="2" flood-opacity="0.3"/>
+          </filter>
         </defs>
         
-        <!-- Drop shadow -->
-        <ellipse cx="20" cy="46" rx="8" ry="2" fill="rgba(0,0,0,0.2)"/>
-        
-        <!-- Pin shape -->
-        <path d="M20 4 C28 4 34 10 34 18 C34 26 20 40 20 40 S6 26 6 18 C6 10 12 4 20 4 Z" 
-              fill="url(#${gradientId})" 
+        <!-- Simple pin shape -->
+        <path d="M16 4 C22 4 27 9 27 16 C27 23 16 36 16 36 S5 23 5 16 C5 9 10 4 16 4 Z" 
+              fill="${coreValueColor}" 
               stroke="white" 
-              stroke-width="2"/>
+              stroke-width="2"
+              filter="url(#drop-shadow)"/>
         
-        <!-- Logo container -->
-        <circle cx="20" cy="18" r="10" fill="white" opacity="0.95"/>
+        <!-- Inner circle -->
+        <circle cx="16" cy="16" r="6" fill="white" opacity="0.9"/>
         
-        <!-- Simplified Crowd Conscious Logo (Fingerprint Pattern) -->
-        <g transform="translate(20, 18)">
-          <!-- Main fingerprint ridges - simplified and scaled for visibility -->
-          <ellipse cx="0" cy="-2" rx="7" ry="4" fill="none" stroke="${coreValueColor}" stroke-width="1.5"/>
-          <ellipse cx="0" cy="-1" rx="5" ry="3" fill="none" stroke="${coreValueColor}" stroke-width="1"/>
-          <ellipse cx="0" cy="0" rx="3" ry="2" fill="none" stroke="${coreValueColor}" stroke-width="1"/>
-          <!-- Center dot -->
-          <circle cx="0" cy="0" r="1" fill="${coreValueColor}"/>
-          <!-- Side ridges for fingerprint pattern -->
-          <path d="M -4,-3 Q -6,-1 -4,1" fill="none" stroke="${coreValueColor}" stroke-width="1"/>
-          <path d="M 4,-3 Q 6,-1 4,1" fill="none" stroke="${coreValueColor}" stroke-width="1"/>
-        </g>
+        <!-- Center dot -->
+        <circle cx="16" cy="16" r="3" fill="${coreValueColor}"/>
         
         <!-- Urgency indicator -->
         ${urgencyLevel === 'critical' || urgencyLevel === 'high' ? `
-          <circle cx="20" cy="18" r="16" fill="none" stroke="${coreValueColor}" stroke-width="2" opacity="0.5">
-            <animate attributeName="r" values="16;22;16" dur="2s" repeatCount="indefinite"/>
-            <animate attributeName="opacity" values="0.5;0;0.5" dur="2s" repeatCount="indefinite"/>
+          <circle cx="16" cy="16" r="14" fill="none" stroke="${coreValueColor}" stroke-width="2" opacity="0.6">
+            <animate attributeName="r" values="14;20;14" dur="2s" repeatCount="indefinite"/>
+            <animate attributeName="opacity" values="0.6;0;0.6" dur="2s" repeatCount="indefinite"/>
           </circle>
         ` : ''}
       </svg>
@@ -296,8 +285,8 @@ export default function CommunityMapMarkers({
     
     return {
       url: `data:image/svg+xml,${encodeURIComponent(svgMarker)}`,
-      scaledSize: new google.maps.Size(40, 48),
-      anchor: new google.maps.Point(20, 40), // Bottom point of pin
+      scaledSize: new google.maps.Size(32, 40),
+      anchor: new google.maps.Point(16, 36), // Bottom point of pin
       origin: new google.maps.Point(0, 0),
     } as google.maps.Icon
   }
@@ -336,93 +325,35 @@ export default function CommunityMapMarkers({
       // Force marker refresh
       marker.setIcon(markerIcon)
 
-      // Add click listener to show info window
+      // Add click listener to show community info below map
       marker.addListener('click', () => {
+        console.log('📍 Marker clicked for community:', community.name)
+        
         // Close any existing info window
         if (activeInfoWindow) {
           activeInfoWindow.close()
+          setActiveInfoWindow(null)
         }
 
-        // Create info window content
+        // Call the community selection callback to show info below map
+        if (onCommunitySelect) {
+          onCommunitySelect(community)
+        }
+
+        // Still show a simple info window on the map for immediate context
         const infoWindow = new google.maps.InfoWindow({
-          content: `<div id="community-info-${community.id}"></div>`,
-          maxWidth: 350
+          content: `
+            <div style="padding: 8px; text-align: center; min-width: 120px;">
+              <h4 style="margin: 0 0 4px 0; font-weight: 600; color: #111827; font-size: 14px;">${community.name}</h4>
+              <p style="color: #6b7280; margin: 0; font-size: 12px;">Click for details below ↓</p>
+            </div>
+          `,
+          maxWidth: 200
         })
 
         // Open info window
         infoWindow.open(googleMap, marker)
         setActiveInfoWindow(infoWindow)
-
-        // Render React component inside info window
-        // Note: In a real implementation, you'd use ReactDOM.render or a portal
-        // For now, we'll use a simplified HTML version
-        const content = `
-          <div style="padding: 12px; min-width: 280px;">
-            <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 8px;">
-              <h3 style="margin: 0; font-weight: 600; color: #111827;">${community.name}</h3>
-              ${community.urgency_level === 'critical' || community.urgency_level === 'high' 
-                ? '<span style="color: #ef4444;">⚠️</span>' 
-                : ''}
-            </div>
-            
-            <p style="margin: 0 0 12px 0; color: #6b7280; font-size: 14px; line-height: 1.4;">
-              ${community.description || 'No description available'}
-            </p>
-            
-            <div style="margin-bottom: 12px;">
-              <div style="display: flex; align-items: center; gap: 8px; font-size: 13px; color: #6b7280; margin-bottom: 4px;">
-                <span>📍</span>
-                <span>${community.location_address}</span>
-              </div>
-              <div style="display: flex; gap: 16px; font-size: 13px;">
-                <span style="color: #111827;">👥 ${community.member_count} members</span>
-                <span style="color: #111827;">💰 ${community.total_needs} needs</span>
-              </div>
-            </div>
-            
-            ${community.featured_need ? `
-              <div style="background: #f9fafb; padding: 8px; border-radius: 6px; margin-bottom: 12px;">
-                <div style="font-weight: 500; font-size: 14px; color: #111827; margin-bottom: 4px;">
-                  ${community.featured_need.title}
-                </div>
-                <div style="font-size: 12px; color: #6b7280; margin-bottom: 6px;">
-                  ${community.featured_need.category} • ${community.featured_need.priority} priority
-                </div>
-                <div style="display: flex; justify-between; font-size: 12px; color: #6b7280; margin-bottom: 4px;">
-                  <span>$${community.featured_need.current_funding.toLocaleString()}</span>
-                  <span>$${community.featured_need.funding_goal.toLocaleString()}</span>
-                </div>
-                <div style="width: 100%; height: 4px; background: #e5e7eb; border-radius: 2px;">
-                  <div style="height: 100%; background: #2563eb; border-radius: 2px; width: ${Math.min((community.featured_need.current_funding / community.featured_need.funding_goal) * 100, 100)}%;"></div>
-                </div>
-              </div>
-            ` : ''}
-            
-            <div style="display: flex; gap: 8px;">
-              <a href="/communities/${community.id}" 
-                 style="flex: 1; padding: 6px 12px; background: #f3f4f6; color: #374151; text-decoration: none; border-radius: 4px; font-size: 13px; text-align: center; border: 1px solid #d1d5db;">
-                View Community
-              </a>
-              ${community.featured_need ? `
-                <a href="/communities/${community.id}?tab=needs&need=${community.featured_need.id}" 
-                   style="flex: 1; padding: 6px 12px; background: #2563eb; color: white; text-decoration: none; border-radius: 4px; font-size: 13px; text-align: center;">
-                  💰 Sponsor
-                </a>
-              ` : ''}
-            </div>
-            
-            ${community.total_needs > 1 ? `
-              <div style="text-align: center; margin-top: 8px;">
-                <a href="/communities/${community.id}?tab=needs" 
-                   style="font-size: 12px; color: #2563eb; text-decoration: none;">
-                  +${community.total_needs - 1} more funding opportunities
-                </a>
-              </div>
-            ` : ''}
-          </div>
-        `
-        
-        infoWindow.setContent(content)
       })
 
       newMarkers.push(marker)

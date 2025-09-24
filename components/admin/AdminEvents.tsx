@@ -90,9 +90,7 @@ const AdminEvents = () => {
                 <TableCell className="text-gray-200">
                   <div>
                     <div>{event.location || 'TBD'}</div>
-                    {event.brand_locations?.name && (
-                      <div className="text-sm text-gray-300">at {event.brand_locations.name}</div>
-                    )}
+                    {/* Brand location info - temporarily disabled */}
                   </div>
                 </TableCell>
                 <TableCell className="text-gray-200 font-medium">
@@ -100,8 +98,8 @@ const AdminEvents = () => {
                   {event.max_attendees && ` / ${event.max_attendees}`}
                 </TableCell>
                 <TableCell>
-                  <Badge className={getStatusColor(event.status)}>
-                    {event.status}
+                  <Badge className={getStatusColor(event.status || 'pending')}>
+                    {event.status || 'pending'}
                   </Badge>
                 </TableCell>
               </TableRow>

@@ -11,7 +11,7 @@ export default async function CommunityDetailPage({ params }: { params: Promise<
 
   const { data: community } = await supabase
     .from('communities')
-    .select('id, name, description, core_values, membership_type, created_by')
+    .select('id, name, description, core_values, membership_type, created_by, image_url')
     .eq('id', id)
     .single()
 

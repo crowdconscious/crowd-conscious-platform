@@ -1,23 +1,23 @@
 import React, { useState } from 'react';
 import { Shield, Users, Building, Calendar, Award, FileText, BarChart3, RefreshCw, CheckCircle, Gavel } from 'lucide-react';
 import AdminUsers from './AdminUsers';
-import AdminBrandes from './AdminBrandes';
+import AdminBrandes from './AdminBusinesses';
 import AdminEvents from './AdminEvents';
-import AdminCertifications from './AdminCertifications';
-import AdminCertificationApplications from './AdminCertificationApplications';
-import AutomatedSystemsPanel from './AutomatedSystemsPanel';
-import SecurityMonitoring from './SecurityMonitoring';
-import SecurityOverviewCards from './SecurityOverviewCards';
-import RecentAdminActions from './RecentAdminActions';
-import SecurityRecommendations from './SecurityRecommendations';
+// import AdminCertifications from './AdminCertifications';
+// import AdminCertificationApplications from './AdminCertificationApplications';
+// import AutomatedSystemsPanel from './AutomatedSystemsPanel';
+// import SecurityMonitoring from './SecurityMonitoring';
+// import SecurityOverviewCards from './SecurityOverviewCards';
+// import RecentAdminActions from './RecentAdminActions';
+// import SecurityRecommendations from './SecurityRecommendations';
 import AdminNotifications from './AdminNotifications';
-import TestEmailButton from '../TestEmailButton';
+// import TestEmailButton from '../TestEmailButton';
 import PlatformStatsOverview from './PlatformStatsOverview';
-import CommissionTracker from './CommissionTracker';
+// import CommissionTracker from './CommissionTracker';
 import ModerationTools from './ModerationTools';
-import { useSecurityMonitoring } from '@/hooks/useSecurityMonitoring';
+// import { useSecurityMonitoring } from '@/hooks/useSecurityMonitoring';
 import { useIsMobile } from '@/hooks/use-mobile';
-import AdminOrganizationApprovals from './AdminOrganizationApprovals';
+// import AdminOrganizationApprovals from './AdminOrganizationApprovals';
 
 interface AdminDashboardProps {
   onNavigateToTab?: (tab: string) => void;
@@ -26,14 +26,14 @@ interface AdminDashboardProps {
 const AdminDashboard: React.FC<AdminDashboardProps> = ({ onNavigateToTab }) => {
   const [activeTab, setActiveTab] = useState('overview');
   const isMobile = useIsMobile();
-  const {
-    auditLogs,
-    sessionTimeRemaining,
-    formatTimeRemaining,
-    getActionBadgeColor,
-    recentLogs,
-    suspiciousActivity
-  } = useSecurityMonitoring();
+  // const {
+  //   auditLogs,
+  //   sessionTimeRemaining,
+  //   formatTimeRemaining,
+  //   getActionBadgeColor,
+  //   recentLogs,
+  //   suspiciousActivity
+  // } = useSecurityMonitoring();
 
   const tabs = [
     { id: 'overview', label: 'Overview', icon: BarChart3 },
@@ -54,20 +54,13 @@ const AdminDashboard: React.FC<AdminDashboardProps> = ({ onNavigateToTab }) => {
         return (
           <div className="space-y-6">
             <PlatformStatsOverview />
-            <CommissionTracker />
+            {/* <CommissionTracker /> */}
+            <div className="text-gray-500 text-center py-8">Commission Tracker - Coming soon</div>
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-              <SecurityOverviewCards
-                auditLogs={auditLogs}
-                suspiciousActivity={suspiciousActivity}
-                sessionTimeRemaining={sessionTimeRemaining}
-                formatTimeRemaining={formatTimeRemaining}
-              />
+              <div className="text-gray-500 text-center py-8">Security Overview - Coming soon</div>
               <div className="space-y-6">
-                <RecentAdminActions
-                  recentLogs={recentLogs}
-                  getActionBadgeColor={getActionBadgeColor}
-                />
-                <SecurityRecommendations />
+                <div className="text-gray-500 text-center py-8">Recent Admin Actions - Coming soon</div>
+                <div className="text-gray-500 text-center py-8">Security Recommendations - Coming soon</div>
               </div>
             </div>
           </div>
@@ -79,17 +72,17 @@ const AdminDashboard: React.FC<AdminDashboardProps> = ({ onNavigateToTab }) => {
       case 'brandes':
         return <AdminBrandes />;
       case 'org-approvals':
-        return <AdminOrganizationApprovals />;
+        return <div className="text-gray-500 text-center py-8">Organization Approvals - Coming soon</div>;
       case 'events':
         return <AdminEvents />;
       case 'certifications':
-        return <AdminCertifications />;
+        return <div className="text-gray-500 text-center py-8">Admin Certifications - Coming soon</div>;
       case 'applications':
-        return <AdminCertificationApplications />;
+        return <div className="text-gray-500 text-center py-8">Admin Certification Applications - Coming soon</div>;
       case 'automated':
-        return <AutomatedSystemsPanel />;
+        return <div className="text-gray-500 text-center py-8">Automated Systems Panel - Coming soon</div>;
       case 'security':
-        return <SecurityMonitoring />;
+        return <div className="text-gray-500 text-center py-8">Security Monitoring - Coming soon</div>;
       default:
         return <div>Select a tab</div>;
     }
@@ -116,7 +109,8 @@ const AdminDashboard: React.FC<AdminDashboardProps> = ({ onNavigateToTab }) => {
               </div>
             </div>
             <div className="flex items-center space-x-2">
-              <TestEmailButton />
+              {/* <TestEmailButton /> */}
+              <div className="text-gray-500 text-center py-4">Email Testing - Coming soon</div>
               <AdminNotifications />
             </div>
           </div>

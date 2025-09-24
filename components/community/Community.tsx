@@ -3,11 +3,11 @@ import React, { useState } from 'react';
 import { useAuth } from '@/contexts/AuthContext';
 import { supabase } from '@/integrations/supabase/client';
 import { useBrandMembers } from '@/hooks/useBrandMembers';
-import PollsSection from './community/PollsSection';
-import ActivityFeed from './community/ActivityFeed';
-import OrganizationPolls from './organization/OrganizationPolls';
+import PollsSection from './PollsSection';
+import ActivityFeed from './ActivityFeed';
+import OrganizationPolls from '../organization/OrganizationPolls';
 import { Tabs, TabsList, TabsTrigger, TabsContent } from '@/components/ui/tabs';
-import RightSidebar from './community/RightSidebar';
+import RightSidebar from './RightSidebar';
 import { useIsMobile } from '@/hooks/use-mobile';
 
 const Community = () => {

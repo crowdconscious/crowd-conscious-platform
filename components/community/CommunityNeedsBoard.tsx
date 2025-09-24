@@ -10,12 +10,12 @@ import { toast } from 'sonner';
 interface CommunityNeed {
   id: string;
   title: string;
-  description: string;
-  funding_goal: number;
-  current_funding: number;
+  description: string | null;
+  funding_goal: number | null;
+  current_funding: number | null;
   impact_metrics: any;
-  status: string;
-  created_at: string;
+  status: string | null;
+  created_at: string | null;
 }
 
 interface CommunityNeedsBoardProps {
@@ -112,20 +112,20 @@ const CommunityNeedsBoard: React.FC<CommunityNeedsBoardProps> = ({ communityId }
       ) : (
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
           {needs.map(need => {
-            const progress = calculateProgress(need.current_funding, need.funding_goal);
-            const remainingAmount = Math.max(need.funding_goal - need.current_funding, 0);
+            const progress = calculateProgress(need.current_funding || 0, need.funding_goal || 0);
+            const remainingAmount = Math.max((need.funding_goal || 0) - (need.current_funding || 0), 0);
             
             return (
               <Card key={need.id} className="hover:shadow-lg transition-shadow">
                 <CardHeader className="pb-3">
                   <div className="flex items-start justify-between">
                     <CardTitle className="text-lg line-clamp-2">{need.title}</CardTitle>
-                    <Badge className={getStatusColor(need.status)}>
-                      {need.status}
+                    <Badge className={getStatusColor(need.status || 'pending')}>
+                      {need.status || 'pending'}
                     </Badge>
                   </div>
                   <p className="text-sm text-muted-foreground line-clamp-3">
-                    {need.description}
+                    {need.description || 'No description provided'}
                   </p>
                 </CardHeader>
                 
@@ -138,11 +138,11 @@ const CommunityNeedsBoard: React.FC<CommunityNeedsBoardProps> = ({ communityId }
                     </div>
                     <Progress value={progress} className="h-2" />
                     <div className="flex items-center justify-between text-sm">
-                      <span className="font-medium text-green-600">
-                        ${need.current_funding.toLocaleString()} raised
-                      </span>
-                      <span className="text-muted-foreground">
-                        of ${need.funding_goal.toLocaleString()}
+                       <span className="font-medium text-green-600">
+                         ${(need.current_funding || 0).toLocaleString()} raised
+                       </span>
+                       <span className="text-muted-foreground">
+                         of ${(need.funding_goal || 0).toLocaleString()}
                       </span>
                     </div>
                   </div>
@@ -188,7 +188,7 @@ const CommunityNeedsBoard: React.FC<CommunityNeedsBoardProps> = ({ communityId }
                   {/* Creation Date */}
                   <div className="flex items-center gap-2 text-xs text-muted-foreground">
                     <Calendar size={12} />
-                    <span>Created {new Date(need.created_at).toLocaleDateString()}</span>
+                    <span>Created {need.created_at ? new Date(need.created_at).toLocaleDateString() : 'Unknown'}</span>
                   </div>
                 </CardContent>
               </Card>

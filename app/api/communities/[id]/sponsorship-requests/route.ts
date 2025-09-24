@@ -18,10 +18,11 @@ export async function GET(
 
     // Verify user is a member of this community
     const { data: membership } = await supabase
-      .from('community_members')
+      .from('community_stakeholders')
       .select('role')
       .eq('community_id', id)
       .eq('user_id', user.id)
+      .eq('is_active', true)
       .single();
 
     if (!membership) {
@@ -110,10 +111,11 @@ export async function POST(
     if (action === 'vote') {
       // Verify user is a member of this community
       const { data: membership } = await supabase
-        .from('community_members')
+        .from('community_stakeholders')
         .select('role')
         .eq('community_id', id)
         .eq('user_id', user.id)
+        .eq('is_active', true)
         .single();
 
       if (!membership) {
@@ -137,10 +139,11 @@ export async function POST(
     if (action === 'approve' || action === 'reject') {
       // Check if user is community founder/admin
       const { data: membership } = await supabase
-        .from('community_members')
+        .from('community_stakeholders')
         .select('role')
         .eq('community_id', id)
         .eq('user_id', user.id)
+        .eq('is_active', true)
         .single();
 
       if (!membership || !['founder', 'admin'].includes(membership.role)) {

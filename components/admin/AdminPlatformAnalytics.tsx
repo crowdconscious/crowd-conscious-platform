@@ -151,12 +151,12 @@ const AdminPlatformAnalytics = () => {
         return acc;
       }, {} as Record<string, number>);
 
-      const totalCoreValueInstances = Object.values(coreValueCounts).reduce((sum, count) => sum + count, 0);
+      const totalCoreValueInstances = (Object.values(coreValueCounts) as number[]).reduce((sum: number, count: number) => sum + count, 0);
       
       const coreValueAnalytics = Object.entries(coreValueCounts).map(([value, count]) => ({
         value: value.replace('_', ' ').toLowerCase().replace(/\b\w/g, l => l.toUpperCase()),
-        count,
-        percentage: Math.round((count / totalCoreValueInstances) * 100)
+        count: count as number,
+        percentage: Math.round(((count as number) / totalCoreValueInstances) * 100)
       })).sort((a, b) => b.count - a.count);
 
       // Calculate monthly growth (simplified - compare with previous period)

@@ -41,7 +41,16 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@/components/ui/select';
-import { getUsers, updateUserStatus, UserProfile } from '@/lib/supabase/admin-api';
+import { getUsers, updateUserStatus } from '@/lib/supabase/admin-api';
+
+interface UserProfile {
+  id: string;
+  full_name: string | null;
+  email: string;
+  role: string;
+  status: string;
+  [key: string]: any; // Allow additional properties for demo data
+}
 import { emailService } from '@/lib/email/email-service';
 
 const AdminUserManagement = () => {
@@ -75,7 +84,7 @@ const AdminUserManagement = () => {
       setUsers([
     {
       id: '1',
-      name: 'Sarah Johnson',
+      full_name: 'Sarah Johnson',
       email: 'sarah@email.com',
       role: 'user',
       status: 'active',
@@ -86,7 +95,7 @@ const AdminUserManagement = () => {
     },
     {
       id: '2',
-      name: 'GreenLeaf Café',
+      full_name: 'GreenLeaf Café',
       email: 'contact@greenleaf.com',
       role: 'brand',
       status: 'active',
@@ -97,7 +106,7 @@ const AdminUserManagement = () => {
     },
     {
       id: '3',
-      name: 'John Admin',
+      full_name: 'John Admin',
       email: 'admin@crowdconscious.com',
       role: 'admin',
       status: 'active',
@@ -108,7 +117,7 @@ const AdminUserManagement = () => {
     },
     {
       id: '4',
-      name: 'Eco Solutions Inc',
+      full_name: 'Eco Solutions Inc',
       email: 'info@ecosolutions.com',
       role: 'brand',
       status: 'pending',
@@ -119,7 +128,7 @@ const AdminUserManagement = () => {
     },
     {
       id: '5',
-      name: 'Mike Wilson',
+      full_name: 'Mike Wilson',
       email: 'mike@email.com',
       role: 'user',
       status: 'suspended',

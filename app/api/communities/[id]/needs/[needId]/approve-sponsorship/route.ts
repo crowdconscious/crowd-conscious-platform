@@ -23,10 +23,11 @@ export async function POST(
 
   // Check if user is admin/founder of the community
   const { data: memberCheck, error: memberError } = await supabase
-    .from('community_members')
+    .from('community_stakeholders')
     .select('role')
     .eq('community_id', id)
     .eq('user_id', user.id)
+    .eq('is_active', true)
     .single()
 
   if (memberError || !memberCheck || !['founder', 'admin'].includes(memberCheck.role)) {

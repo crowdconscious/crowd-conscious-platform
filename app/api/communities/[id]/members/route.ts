@@ -10,11 +10,12 @@ export async function GET(_req: Request, { params }: { params: Promise<{ id: str
   const { data: { user } } = await supabase.auth.getUser()
   
   const { data: members, error } = await supabase
-    .from('community_members')
+    .from('community_stakeholders')
     .select(`
-      user_id, role, voting_power, contributions_count, joined_at
+      user_id, role, voting_power, joined_at
     `)
     .eq('community_id', id)
+    .eq('is_active', true)
     .order('joined_at', { ascending: true })
 
   if (error) {
@@ -27,7 +28,6 @@ export async function GET(_req: Request, { params }: { params: Promise<{ id: str
     user_id: m.user_id,
     role: m.role,
     voting_power: m.voting_power,
-    contributions_count: m.contributions_count,
     joined_at: m.joined_at,
     users: {
       display_name: 'Community Member',
@@ -52,10 +52,11 @@ export async function PATCH(request: Request, { params }: { params: Promise<{ id
 
   // Check if current user is admin or founder
   const { data: currentMember } = await supabase
-    .from('community_members')
+    .from('community_stakeholders')
     .select('role')
     .eq('community_id', id)
     .eq('user_id', user.id)
+    .eq('is_active', true)
     .single()
 
   if (!currentMember || !['admin', 'founder'].includes(currentMember.role)) {
@@ -69,7 +70,7 @@ export async function PATCH(request: Request, { params }: { params: Promise<{ id
   }
 
   const { error } = await supabase
-    .from('community_members')
+    .from('community_stakeholders')
     .update(updateData)
     .eq('id', memberId)
     .eq('community_id', id)

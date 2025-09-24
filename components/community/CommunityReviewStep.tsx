@@ -1,7 +1,7 @@
 import React from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
-import { Users, Lock, Mail, FileText } from 'lucide-react';
+import { Users, Lock, Mail, FileText, MapPin } from 'lucide-react';
 import { CORE_VALUES } from '@/constants/coreValues';
 import { CommunityFormData } from './CreateCommunityWizard';
 
@@ -35,21 +35,37 @@ const CommunityReviewStep: React.FC<CommunityReviewStepProps> = ({ formData }) =
           {formData.imageUrl ? (
             <img
               src={formData.imageUrl}
-              alt="Community"
+              alt="Community cover"
               className="w-full h-48 object-cover"
             />
           ) : (
             <div className="w-full h-48 bg-gradient-to-br from-primary/20 to-primary/10 flex items-center justify-center">
               <div className="text-center">
                 <Users size={48} className="mx-auto text-primary/50 mb-2" />
-                <p className="text-muted-foreground">No image uploaded</p>
+                <p className="text-muted-foreground">No cover image</p>
               </div>
             </div>
           )}
           <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
           <div className="absolute bottom-4 left-4 right-4 text-white">
-            <h2 className="text-2xl font-bold mb-2">{formData.name}</h2>
-            <p className="text-white/90 line-clamp-2">{formData.description}</p>
+            <div className="flex items-center gap-4">
+              {/* Community Logo */}
+              {formData.logoUrl ? (
+                <img
+                  src={formData.logoUrl}
+                  alt="Community logo"
+                  className="w-16 h-16 rounded-full border-2 border-white object-cover bg-white"
+                />
+              ) : (
+                <div className="w-16 h-16 rounded-full border-2 border-white bg-white/10 flex items-center justify-center">
+                  <Users size={24} className="text-white" />
+                </div>
+              )}
+              <div className="flex-1">
+                <h2 className="text-2xl font-bold mb-2">{formData.name}</h2>
+                <p className="text-white/90 line-clamp-2">{formData.description}</p>
+              </div>
+            </div>
           </div>
         </div>
         
@@ -72,6 +88,24 @@ const CommunityReviewStep: React.FC<CommunityReviewStepProps> = ({ formData }) =
               })}
             </div>
           </div>
+
+          {/* Location */}
+          {formData.locationAddress && (
+            <div className="mb-6">
+              <h4 className="font-medium mb-3">Community Location</h4>
+              <div className="flex items-center gap-3 p-3 bg-muted/50 rounded-lg">
+                <MapPin size={20} className="text-muted-foreground" />
+                <div>
+                  <div className="font-medium">{formData.locationAddress}</div>
+                  {formData.locationLatitude && formData.locationLongitude && (
+                    <div className="text-sm text-muted-foreground">
+                      {formData.locationLatitude.toFixed(6)}, {formData.locationLongitude.toFixed(6)}
+                    </div>
+                  )}
+                </div>
+              </div>
+            </div>
+          )}
 
           {/* Membership Rules */}
           <div className="mb-6">

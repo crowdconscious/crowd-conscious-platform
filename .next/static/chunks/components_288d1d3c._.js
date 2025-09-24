@@ -112,7 +112,7 @@ const getIndividualNavigation = (t)=>[
         },
         {
             name: t('impact'),
-            href: '/actions',
+            href: '/impact',
             icon: __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f40$heroicons$2f$react$2f$24$2f$outline$2f$esm$2f$TrophyIcon$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__TrophyIcon$3e$__["TrophyIcon"],
             key: 'impact'
         },
@@ -178,7 +178,7 @@ const getAdminNavigation = (t)=>[
         },
         {
             name: t('impact'),
-            href: '/actions',
+            href: '/impact',
             icon: __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f40$heroicons$2f$react$2f$24$2f$outline$2f$esm$2f$TrophyIcon$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__TrophyIcon$3e$__["TrophyIcon"],
             key: 'impact'
         },

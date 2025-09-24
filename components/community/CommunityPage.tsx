@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { useParams } from 'react-router-dom';
+import { useParams } from 'next/navigation';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
@@ -15,14 +15,15 @@ import JoinCommunityButton from './JoinCommunityButton';
 interface Community {
   id: string;
   name: string;
-  description: string;
-  image_url?: string;
-  core_values: string[];
-  member_count: number;
-  treasury_amount: number;
-  created_at: string;
+  description: string | null;
+  image_url: string | null;
+  core_values: string[] | null;
+  member_count: number | null;
+  treasury_amount: number | null;
+  created_at: string | null;
   creator_id: string;
   invitation_rules: any;
+  is_active: boolean | null;
 }
 
 const CommunityPage: React.FC = () => {
@@ -127,12 +128,12 @@ const CommunityPage: React.FC = () => {
                   </div>
                   <div className="flex items-center gap-2">
                     <Calendar size={16} />
-                    <span>Since {new Date(community.created_at).getFullYear()}</span>
+                    <span>Since {community.created_at ? new Date(community.created_at).getFullYear() : 'Unknown'}</span>
                   </div>
-                  {community.treasury_amount > 0 && (
+                  {(community.treasury_amount || 0) > 0 && (
                     <div className="flex items-center gap-2">
                       <Target size={16} />
-                      <span>${community.treasury_amount.toLocaleString()} raised</span>
+                      <span>${(community.treasury_amount || 0).toLocaleString()} raised</span>
                     </div>
                   )}
                 </div>
@@ -193,11 +194,11 @@ const CommunityPage: React.FC = () => {
                     </div>
                     <div className="flex items-center justify-between">
                       <span className="text-muted-foreground">Funds Raised</span>
-                      <span className="font-semibold">${community.treasury_amount.toLocaleString()}</span>
+                      <span className="font-semibold">${(community.treasury_amount || 0).toLocaleString()}</span>
                     </div>
                     <div className="flex items-center justify-between">
                       <span className="text-muted-foreground">Created</span>
-                      <span className="font-semibold">{new Date(community.created_at).toLocaleDateString()}</span>
+                      <span className="font-semibold">{community.created_at ? new Date(community.created_at).toLocaleDateString() : 'Unknown'}</span>
                     </div>
                   </CardContent>
                 </Card>

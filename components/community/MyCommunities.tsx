@@ -2,13 +2,13 @@ import React from 'react';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Eye, Users, Calendar } from 'lucide-react';
-import { useNavigate } from 'react-router-dom';
+import { useRouter } from 'next/navigation';
 
 interface Community {
   id: string;
   name: string;
-  description?: string;
-  icon_url?: string;
+  description?: string | null;
+  icon_url?: string | null;
   memberCount: number;
   lastActivity?: string;
   status: 'active' | 'completed' | 'pending';
@@ -19,7 +19,7 @@ interface MyCommunitiesProps {
 }
 
 const MyCommunities: React.FC<MyCommunitiesProps> = ({ communities }) => {
-  const navigate = useNavigate();
+  const router = useRouter();
 
   if (communities.length === 0) {
     return (
@@ -30,7 +30,7 @@ const MyCommunities: React.FC<MyCommunitiesProps> = ({ communities }) => {
           Join communities to start making an impact together
         </p>
         <Button 
-          onClick={() => navigate('/certifications')}
+          onClick={() => router.push('/certifications')}
           className="bg-teal-600 hover:bg-teal-700"
         >
           Explore Communities
@@ -96,7 +96,7 @@ const MyCommunities: React.FC<MyCommunitiesProps> = ({ communities }) => {
               <Button
                 size="sm"
                 variant="outline"
-                onClick={() => navigate(`/certifications/${community.id}`)}
+                onClick={() => router.push('/certifications/${community.id}')}
                 className="bg-transparent border-gray-600 hover:bg-gray-600 text-gray-300 hover:text-white"
               >
                 <Eye className="w-3 h-3 mr-1" />
@@ -111,7 +111,7 @@ const MyCommunities: React.FC<MyCommunitiesProps> = ({ communities }) => {
         <div className="text-center pt-2">
           <Button
             variant="ghost"
-            onClick={() => navigate('/certifications')}
+            onClick={() => router.push('/certifications')}
             className="text-teal-400 hover:text-teal-300"
           >
             View all communities →

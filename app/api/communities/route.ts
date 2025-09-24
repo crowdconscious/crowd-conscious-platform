@@ -56,6 +56,13 @@ export async function POST(request: NextRequest) {
       creator_id: user.id
     })
 
+    // Handle location coordinates - we'll use a raw SQL insert for PostGIS
+    let locationPoint = null
+    if (location_coordinates?.latitude && location_coordinates?.longitude) {
+      console.log('📍 Processing location coordinates:', location_coordinates)
+      locationPoint = location_coordinates
+    }
+
     // Create community with minimal schema (matching latest migrations)
     const communityData: any = {
       name,
@@ -64,6 +71,11 @@ export async function POST(request: NextRequest) {
       core_values: finalCoreValues,
       member_count: 1,
       is_active: true
+    }
+
+    // Add location data if provided
+    if (location_address) {
+      communityData.location_address = location_address
     }
 
     // Only add fields that exist in the current schema
@@ -93,6 +105,23 @@ export async function POST(request: NextRequest) {
     }
 
     console.log('Community created successfully:', community.id)
+
+    // Update with location coordinates using PostGIS if provided
+    if (locationPoint) {
+      console.log('📍 Updating community with location coordinates...')
+      const { error: coordsError } = await supabase.rpc('update_community_location', {
+        community_id: community.id,
+        latitude: locationPoint.latitude,
+        longitude: locationPoint.longitude
+      })
+      
+      if (coordsError) {
+        console.warn('⚠️ Could not set location coordinates:', coordsError)
+        // Don't fail the whole operation for this
+      } else {
+        console.log('✅ Location coordinates set successfully')
+      }
+    }
 
     // Add creator as community member/admin
     const { error: memberError } = await supabase
@@ -164,6 +193,8 @@ export async function GET(request: NextRequest) {
         core_values,
         member_count,
         is_active,
+        image_url,
+        logo_url,
         created_at,
         creator_id
       `)

@@ -621,7 +621,7 @@ function CommunityMarkerInfoWindow(param) {
         className: "h-4 w-4 text-red-500"
     }, void 0, false, {
         fileName: "[project]/components/shared/map/CommunityMapMarkers.tsx",
-        lineNumber: 90,
+        lineNumber: 91,
         columnNumber: 7
     }, this) : null;
     return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$components$2f$ui$2f$card$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Card"], {
@@ -642,14 +642,14 @@ function CommunityMarkerInfoWindow(param) {
                                         children: community.name
                                     }, void 0, false, {
                                         fileName: "[project]/components/shared/map/CommunityMapMarkers.tsx",
-                                        lineNumber: 100,
+                                        lineNumber: 101,
                                         columnNumber: 15
                                     }, this),
                                     urgencyIcon
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/components/shared/map/CommunityMapMarkers.tsx",
-                                lineNumber: 99,
+                                lineNumber: 100,
                                 columnNumber: 13
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -657,18 +657,18 @@ function CommunityMarkerInfoWindow(param) {
                                 children: community.description
                             }, void 0, false, {
                                 fileName: "[project]/components/shared/map/CommunityMapMarkers.tsx",
-                                lineNumber: 103,
+                                lineNumber: 104,
                                 columnNumber: 13
                             }, this)
                         ]
                     }, void 0, true, {
                         fileName: "[project]/components/shared/map/CommunityMapMarkers.tsx",
-                        lineNumber: 98,
+                        lineNumber: 99,
                         columnNumber: 11
                     }, this)
                 }, void 0, false, {
                     fileName: "[project]/components/shared/map/CommunityMapMarkers.tsx",
-                    lineNumber: 97,
+                    lineNumber: 98,
                     columnNumber: 9
                 }, this),
                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -678,7 +678,7 @@ function CommunityMarkerInfoWindow(param) {
                             className: "h-4 w-4 flex-shrink-0"
                         }, void 0, false, {
                             fileName: "[project]/components/shared/map/CommunityMapMarkers.tsx",
-                            lineNumber: 109,
+                            lineNumber: 110,
                             columnNumber: 11
                         }, this),
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -686,13 +686,13 @@ function CommunityMarkerInfoWindow(param) {
                             children: community.location_address
                         }, void 0, false, {
                             fileName: "[project]/components/shared/map/CommunityMapMarkers.tsx",
-                            lineNumber: 110,
+                            lineNumber: 111,
                             columnNumber: 11
                         }, this)
                     ]
                 }, void 0, true, {
                     fileName: "[project]/components/shared/map/CommunityMapMarkers.tsx",
-                    lineNumber: 108,
+                    lineNumber: 109,
                     columnNumber: 9
                 }, this),
                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -705,7 +705,7 @@ function CommunityMarkerInfoWindow(param) {
                                     className: "h-4 w-4 text-medium-contrast"
                                 }, void 0, false, {
                                     fileName: "[project]/components/shared/map/CommunityMapMarkers.tsx",
-                                    lineNumber: 116,
+                                    lineNumber: 117,
                                     columnNumber: 13
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -716,13 +716,13 @@ function CommunityMarkerInfoWindow(param) {
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/components/shared/map/CommunityMapMarkers.tsx",
-                                    lineNumber: 117,
+                                    lineNumber: 118,
                                     columnNumber: 13
                                 }, this)
                             ]
                         }, void 0, true, {
                             fileName: "[project]/components/shared/map/CommunityMapMarkers.tsx",
-                            lineNumber: 115,
+                            lineNumber: 116,
                             columnNumber: 11
                         }, this),
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -732,7 +732,7 @@ function CommunityMarkerInfoWindow(param) {
                                     className: "h-4 w-4 text-medium-contrast"
                                 }, void 0, false, {
                                     fileName: "[project]/components/shared/map/CommunityMapMarkers.tsx",
-                                    lineNumber: 120,
+                                    lineNumber: 121,
                                     columnNumber: 13
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -743,19 +743,19 @@ function CommunityMarkerInfoWindow(param) {
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/components/shared/map/CommunityMapMarkers.tsx",
-                                    lineNumber: 121,
+                                    lineNumber: 122,
                                     columnNumber: 13
                                 }, this)
                             ]
                         }, void 0, true, {
                             fileName: "[project]/components/shared/map/CommunityMapMarkers.tsx",
-                            lineNumber: 119,
+                            lineNumber: 120,
                             columnNumber: 11
                         }, this)
                     ]
                 }, void 0, true, {
                     fileName: "[project]/components/shared/map/CommunityMapMarkers.tsx",
-                    lineNumber: 114,
+                    lineNumber: 115,
                     columnNumber: 9
                 }, this),
                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -766,7 +766,7 @@ function CommunityMarkerInfoWindow(param) {
                                 children: value
                             }, value, false, {
                                 fileName: "[project]/components/shared/map/CommunityMapMarkers.tsx",
-                                lineNumber: 128,
+                                lineNumber: 129,
                                 columnNumber: 13
                             }, this)),
                         community.core_values.length > 3 && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$components$2f$ui$2f$badge$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Badge"], {
@@ -777,13 +777,13 @@ function CommunityMarkerInfoWindow(param) {
                             ]
                         }, void 0, true, {
                             fileName: "[project]/components/shared/map/CommunityMapMarkers.tsx",
-                            lineNumber: 136,
+                            lineNumber: 137,
                             columnNumber: 13
                         }, this)
                     ]
                 }, void 0, true, {
                     fileName: "[project]/components/shared/map/CommunityMapMarkers.tsx",
-                    lineNumber: 126,
+                    lineNumber: 127,
                     columnNumber: 9
                 }, this),
                 community.featured_need && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -800,7 +800,7 @@ function CommunityMarkerInfoWindow(param) {
                                             children: community.featured_need.title
                                         }, void 0, false, {
                                             fileName: "[project]/components/shared/map/CommunityMapMarkers.tsx",
-                                            lineNumber: 145,
+                                            lineNumber: 146,
                                             columnNumber: 17
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -808,13 +808,13 @@ function CommunityMarkerInfoWindow(param) {
                                             children: community.featured_need.category
                                         }, void 0, false, {
                                             fileName: "[project]/components/shared/map/CommunityMapMarkers.tsx",
-                                            lineNumber: 148,
+                                            lineNumber: 149,
                                             columnNumber: 17
                                         }, this)
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/components/shared/map/CommunityMapMarkers.tsx",
-                                    lineNumber: 144,
+                                    lineNumber: 145,
                                     columnNumber: 15
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$components$2f$ui$2f$badge$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Badge"], {
@@ -822,13 +822,13 @@ function CommunityMarkerInfoWindow(param) {
                                     children: community.featured_need.priority
                                 }, void 0, false, {
                                     fileName: "[project]/components/shared/map/CommunityMapMarkers.tsx",
-                                    lineNumber: 152,
+                                    lineNumber: 153,
                                     columnNumber: 15
                                 }, this)
                             ]
                         }, void 0, true, {
                             fileName: "[project]/components/shared/map/CommunityMapMarkers.tsx",
-                            lineNumber: 143,
+                            lineNumber: 144,
                             columnNumber: 13
                         }, this),
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -844,7 +844,7 @@ function CommunityMarkerInfoWindow(param) {
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/components/shared/map/CommunityMapMarkers.tsx",
-                                            lineNumber: 162,
+                                            lineNumber: 163,
                                             columnNumber: 17
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -854,13 +854,13 @@ function CommunityMarkerInfoWindow(param) {
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/components/shared/map/CommunityMapMarkers.tsx",
-                                            lineNumber: 163,
+                                            lineNumber: 164,
                                             columnNumber: 17
                                         }, this)
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/components/shared/map/CommunityMapMarkers.tsx",
-                                    lineNumber: 161,
+                                    lineNumber: 162,
                                     columnNumber: 15
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -872,24 +872,24 @@ function CommunityMarkerInfoWindow(param) {
                                         }
                                     }, void 0, false, {
                                         fileName: "[project]/components/shared/map/CommunityMapMarkers.tsx",
-                                        lineNumber: 166,
+                                        lineNumber: 167,
                                         columnNumber: 17
                                     }, this)
                                 }, void 0, false, {
                                     fileName: "[project]/components/shared/map/CommunityMapMarkers.tsx",
-                                    lineNumber: 165,
+                                    lineNumber: 166,
                                     columnNumber: 15
                                 }, this)
                             ]
                         }, void 0, true, {
                             fileName: "[project]/components/shared/map/CommunityMapMarkers.tsx",
-                            lineNumber: 160,
+                            lineNumber: 161,
                             columnNumber: 13
                         }, this)
                     ]
                 }, void 0, true, {
                     fileName: "[project]/components/shared/map/CommunityMapMarkers.tsx",
-                    lineNumber: 142,
+                    lineNumber: 143,
                     columnNumber: 11
                 }, this),
                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -907,25 +907,25 @@ function CommunityMarkerInfoWindow(param) {
                                         children: "View Community"
                                     }, void 0, false, {
                                         fileName: "[project]/components/shared/map/CommunityMapMarkers.tsx",
-                                        lineNumber: 181,
+                                        lineNumber: 182,
                                         columnNumber: 15
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f40$heroicons$2f$react$2f$24$2f$outline$2f$esm$2f$ArrowTopRightOnSquareIcon$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__ArrowTopRightOnSquareIcon$3e$__["ArrowTopRightOnSquareIcon"], {
                                         className: "h-3 w-3 ml-1"
                                     }, void 0, false, {
                                         fileName: "[project]/components/shared/map/CommunityMapMarkers.tsx",
-                                        lineNumber: 182,
+                                        lineNumber: 183,
                                         columnNumber: 15
                                     }, this)
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/components/shared/map/CommunityMapMarkers.tsx",
-                                lineNumber: 180,
+                                lineNumber: 181,
                                 columnNumber: 13
                             }, this)
                         }, void 0, false, {
                             fileName: "[project]/components/shared/map/CommunityMapMarkers.tsx",
-                            lineNumber: 179,
+                            lineNumber: 180,
                             columnNumber: 11
                         }, this),
                         community.featured_need && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$components$2f$ui$2f$button$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Button"], {
@@ -939,31 +939,31 @@ function CommunityMarkerInfoWindow(param) {
                                         className: "h-3 w-3 mr-1"
                                     }, void 0, false, {
                                         fileName: "[project]/components/shared/map/CommunityMapMarkers.tsx",
-                                        lineNumber: 189,
+                                        lineNumber: 190,
                                         columnNumber: 17
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
                                         children: "Sponsor"
                                     }, void 0, false, {
                                         fileName: "[project]/components/shared/map/CommunityMapMarkers.tsx",
-                                        lineNumber: 190,
+                                        lineNumber: 191,
                                         columnNumber: 17
                                     }, this)
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/components/shared/map/CommunityMapMarkers.tsx",
-                                lineNumber: 188,
+                                lineNumber: 189,
                                 columnNumber: 15
                             }, this)
                         }, void 0, false, {
                             fileName: "[project]/components/shared/map/CommunityMapMarkers.tsx",
-                            lineNumber: 187,
+                            lineNumber: 188,
                             columnNumber: 13
                         }, this)
                     ]
                 }, void 0, true, {
                     fileName: "[project]/components/shared/map/CommunityMapMarkers.tsx",
-                    lineNumber: 178,
+                    lineNumber: 179,
                     columnNumber: 9
                 }, this),
                 community.total_needs > 1 && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -978,62 +978,61 @@ function CommunityMarkerInfoWindow(param) {
                         ]
                     }, void 0, true, {
                         fileName: "[project]/components/shared/map/CommunityMapMarkers.tsx",
-                        lineNumber: 199,
+                        lineNumber: 200,
                         columnNumber: 13
                     }, this)
                 }, void 0, false, {
                     fileName: "[project]/components/shared/map/CommunityMapMarkers.tsx",
-                    lineNumber: 198,
+                    lineNumber: 199,
                     columnNumber: 11
                 }, this)
             ]
         }, void 0, true, {
             fileName: "[project]/components/shared/map/CommunityMapMarkers.tsx",
-            lineNumber: 95,
+            lineNumber: 96,
             columnNumber: 7
         }, this)
     }, void 0, false, {
         fileName: "[project]/components/shared/map/CommunityMapMarkers.tsx",
-        lineNumber: 94,
+        lineNumber: 95,
         columnNumber: 5
     }, this);
 }
 _c = CommunityMarkerInfoWindow;
 function CommunityMapMarkers(param) {
-    let { communities, googleMap, isMapLoaded } = param;
+    let { communities, googleMap, isMapLoaded, onCommunitySelect } = param;
     _s();
     const [markers, setMarkers] = __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["default"].useState([]);
     const [activeInfoWindow, setActiveInfoWindow] = __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["default"].useState(null);
-    // Create custom marker icon with core value colors and logo
+    // Create custom fingerprint marker icon with core value colors
     const createMarkerIcon = function(urgencyLevel) {
         let coreValues = arguments.length > 1 && arguments[1] !== void 0 ? arguments[1] : [];
-        // Get core value color
+        // Get core value color - primarily green tones to match brand
         const getCoreValueColor = (coreValues)=>{
             var _coreValues_;
-            if (!coreValues || coreValues.length === 0) return '#14B8A6' // Default teal
+            if (!coreValues || coreValues.length === 0) return '#16a34a' // Default green (green-600)
             ;
             const primaryValue = (_coreValues_ = coreValues[0]) === null || _coreValues_ === void 0 ? void 0 : _coreValues_.toLowerCase().replace(/\s+/g, '_');
             const coreValueColors = {
-                'clean_air': '#14B8A6',
-                'clean_water': '#3B82F6',
-                'safe_cities': '#F97316',
-                'zero_waste': '#10B981',
-                'fair_trade': '#8B5CF6',
-                'sustainability': '#F59E0B',
-                'community': '#EC4899',
-                'innovation': '#06B6D4' // Cyan
+                'clean_air': '#10b981',
+                'clean_water': '#0891b2',
+                'safe_cities': '#16a34a',
+                'zero_waste': '#15803d',
+                'fair_trade': '#059669',
+                'sustainability': '#166534',
+                'community': '#22c55e',
+                'innovation': '#14b8a6' // Teal-500
             };
-            return coreValueColors[primaryValue] || '#14B8A6';
+            return coreValueColors[primaryValue] || '#16a34a';
         };
         const coreValueColor = getCoreValueColor(coreValues);
-        console.log("Creating SVG marker with color: ".concat(coreValueColor, " for values:"), coreValues);
-        // Create simple SVG marker with logo
-        const gradientId = "pinGrad-".concat(Math.random().toString(36).substr(2, 9));
-        const svgMarker = '\n      <svg width="40" height="48" viewBox="0 0 40 48" xmlns="http://www.w3.org/2000/svg">\n        <defs>\n          <linearGradient id="'.concat(gradientId, '" x1="0%" y1="0%" x2="0%" y2="100%">\n            <stop offset="0%" style="stop-color:').concat(coreValueColor, ';stop-opacity:1" />\n            <stop offset="100%" style="stop-color:').concat(coreValueColor, ';stop-opacity:0.8" />\n          </linearGradient>\n        </defs>\n        \n        <!-- Drop shadow -->\n        <ellipse cx="20" cy="46" rx="8" ry="2" fill="rgba(0,0,0,0.2)"/>\n        \n        <!-- Pin shape -->\n        <path d="M20 4 C28 4 34 10 34 18 C34 26 20 40 20 40 S6 26 6 18 C6 10 12 4 20 4 Z" \n              fill="url(#').concat(gradientId, ')" \n              stroke="white" \n              stroke-width="2"/>\n        \n        <!-- Logo container -->\n        <circle cx="20" cy="18" r="10" fill="white" opacity="0.95"/>\n        \n        <!-- Simplified Crowd Conscious Logo (Fingerprint Pattern) -->\n        <g transform="translate(20, 18)">\n          <!-- Main fingerprint ridges - simplified and scaled for visibility -->\n          <ellipse cx="0" cy="-2" rx="7" ry="4" fill="none" stroke="').concat(coreValueColor, '" stroke-width="1.5"/>\n          <ellipse cx="0" cy="-1" rx="5" ry="3" fill="none" stroke="').concat(coreValueColor, '" stroke-width="1"/>\n          <ellipse cx="0" cy="0" rx="3" ry="2" fill="none" stroke="').concat(coreValueColor, '" stroke-width="1"/>\n          <!-- Center dot -->\n          <circle cx="0" cy="0" r="1" fill="').concat(coreValueColor, '"/>\n          <!-- Side ridges for fingerprint pattern -->\n          <path d="M -4,-3 Q -6,-1 -4,1" fill="none" stroke="').concat(coreValueColor, '" stroke-width="1"/>\n          <path d="M 4,-3 Q 6,-1 4,1" fill="none" stroke="').concat(coreValueColor, '" stroke-width="1"/>\n        </g>\n        \n        <!-- Urgency indicator -->\n        ').concat(urgencyLevel === 'critical' || urgencyLevel === 'high' ? '\n          <circle cx="20" cy="18" r="16" fill="none" stroke="'.concat(coreValueColor, '" stroke-width="2" opacity="0.5">\n            <animate attributeName="r" values="16;22;16" dur="2s" repeatCount="indefinite"/>\n            <animate attributeName="opacity" values="0.5;0;0.5" dur="2s" repeatCount="indefinite"/>\n          </circle>\n        ') : '', "\n      </svg>\n    ");
+        console.log("Creating simple green marker with color: ".concat(coreValueColor, " for values:"), coreValues);
+        // Create a simple, clean green pin marker
+        const svgMarker = '\n      <svg width="32" height="40" viewBox="0 0 32 40" xmlns="http://www.w3.org/2000/svg">\n        <defs>\n          <filter id="drop-shadow" x="-50%" y="-50%" width="200%" height="200%">\n            <feDropShadow dx="0" dy="2" stdDeviation="2" flood-opacity="0.3"/>\n          </filter>\n        </defs>\n        \n        <!-- Simple pin shape -->\n        <path d="M16 4 C22 4 27 9 27 16 C27 23 16 36 16 36 S5 23 5 16 C5 9 10 4 16 4 Z" \n              fill="'.concat(coreValueColor, '" \n              stroke="white" \n              stroke-width="2"\n              filter="url(#drop-shadow)"/>\n        \n        <!-- Inner circle -->\n        <circle cx="16" cy="16" r="6" fill="white" opacity="0.9"/>\n        \n        <!-- Center dot -->\n        <circle cx="16" cy="16" r="3" fill="').concat(coreValueColor, '"/>\n        \n        <!-- Urgency indicator -->\n        ').concat(urgencyLevel === 'critical' || urgencyLevel === 'high' ? '\n          <circle cx="16" cy="16" r="14" fill="none" stroke="'.concat(coreValueColor, '" stroke-width="2" opacity="0.6">\n            <animate attributeName="r" values="14;20;14" dur="2s" repeatCount="indefinite"/>\n            <animate attributeName="opacity" values="0.6;0;0.6" dur="2s" repeatCount="indefinite"/>\n          </circle>\n        ') : '', "\n      </svg>\n    ");
         return {
             url: "data:image/svg+xml,".concat(encodeURIComponent(svgMarker)),
-            scaledSize: new google.maps.Size(40, 48),
-            anchor: new google.maps.Point(20, 40),
+            scaledSize: new google.maps.Size(32, 40),
+            anchor: new google.maps.Point(16, 36),
             origin: new google.maps.Point(0, 0)
         };
     };
@@ -1074,26 +1073,27 @@ function CommunityMapMarkers(param) {
                     });
                     // Force marker refresh
                     marker.setIcon(markerIcon);
-                    // Add click listener to show info window
+                    // Add click listener to show community info below map
                     marker.addListener('click', {
                         "CommunityMapMarkers.useEffect": ()=>{
+                            console.log('📍 Marker clicked for community:', community.name);
                             // Close any existing info window
                             if (activeInfoWindow) {
                                 activeInfoWindow.close();
+                                setActiveInfoWindow(null);
                             }
-                            // Create info window content
+                            // Call the community selection callback to show info below map
+                            if (onCommunitySelect) {
+                                onCommunitySelect(community);
+                            }
+                            // Still show a simple info window on the map for immediate context
                             const infoWindow = new google.maps.InfoWindow({
-                                content: '<div id="community-info-'.concat(community.id, '"></div>'),
-                                maxWidth: 350
+                                content: '\n            <div style="padding: 8px; text-align: center; min-width: 120px;">\n              <h4 style="margin: 0 0 4px 0; font-weight: 600; color: #111827; font-size: 14px;">'.concat(community.name, '</h4>\n              <p style="color: #6b7280; margin: 0; font-size: 12px;">Click for details below ↓</p>\n            </div>\n          '),
+                                maxWidth: 200
                             });
                             // Open info window
                             infoWindow.open(googleMap, marker);
                             setActiveInfoWindow(infoWindow);
-                            // Render React component inside info window
-                            // Note: In a real implementation, you'd use ReactDOM.render or a portal
-                            // For now, we'll use a simplified HTML version
-                            const content = '\n          <div style="padding: 12px; min-width: 280px;">\n            <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 8px;">\n              <h3 style="margin: 0; font-weight: 600; color: #111827;">'.concat(community.name, "</h3>\n              ").concat(community.urgency_level === 'critical' || community.urgency_level === 'high' ? '<span style="color: #ef4444;">⚠️</span>' : '', '\n            </div>\n            \n            <p style="margin: 0 0 12px 0; color: #6b7280; font-size: 14px; line-height: 1.4;">\n              ').concat(community.description || 'No description available', '\n            </p>\n            \n            <div style="margin-bottom: 12px;">\n              <div style="display: flex; align-items: center; gap: 8px; font-size: 13px; color: #6b7280; margin-bottom: 4px;">\n                <span>📍</span>\n                <span>').concat(community.location_address, '</span>\n              </div>\n              <div style="display: flex; gap: 16px; font-size: 13px;">\n                <span style="color: #111827;">👥 ').concat(community.member_count, ' members</span>\n                <span style="color: #111827;">💰 ').concat(community.total_needs, " needs</span>\n              </div>\n            </div>\n            \n            ").concat(community.featured_need ? '\n              <div style="background: #f9fafb; padding: 8px; border-radius: 6px; margin-bottom: 12px;">\n                <div style="font-weight: 500; font-size: 14px; color: #111827; margin-bottom: 4px;">\n                  '.concat(community.featured_need.title, '\n                </div>\n                <div style="font-size: 12px; color: #6b7280; margin-bottom: 6px;">\n                  ').concat(community.featured_need.category, " • ").concat(community.featured_need.priority, ' priority\n                </div>\n                <div style="display: flex; justify-between; font-size: 12px; color: #6b7280; margin-bottom: 4px;">\n                  <span>$').concat(community.featured_need.current_funding.toLocaleString(), "</span>\n                  <span>$").concat(community.featured_need.funding_goal.toLocaleString(), '</span>\n                </div>\n                <div style="width: 100%; height: 4px; background: #e5e7eb; border-radius: 2px;">\n                  <div style="height: 100%; background: #2563eb; border-radius: 2px; width: ').concat(Math.min(community.featured_need.current_funding / community.featured_need.funding_goal * 100, 100), '%;"></div>\n                </div>\n              </div>\n            ') : '', '\n            \n            <div style="display: flex; gap: 8px;">\n              <a href="/communities/').concat(community.id, '" \n                 style="flex: 1; padding: 6px 12px; background: #f3f4f6; color: #374151; text-decoration: none; border-radius: 4px; font-size: 13px; text-align: center; border: 1px solid #d1d5db;">\n                View Community\n              </a>\n              ').concat(community.featured_need ? '\n                <a href="/communities/'.concat(community.id, "?tab=needs&need=").concat(community.featured_need.id, '" \n                   style="flex: 1; padding: 6px 12px; background: #2563eb; color: white; text-decoration: none; border-radius: 4px; font-size: 13px; text-align: center;">\n                  💰 Sponsor\n                </a>\n              ') : '', "\n            </div>\n            \n            ").concat(community.total_needs > 1 ? '\n              <div style="text-align: center; margin-top: 8px;">\n                <a href="/communities/'.concat(community.id, '?tab=needs" \n                   style="font-size: 12px; color: #2563eb; text-decoration: none;">\n                  +').concat(community.total_needs - 1, " more funding opportunities\n                </a>\n              </div>\n            ") : '', "\n          </div>\n        ");
-                            infoWindow.setContent(content);
                         }
                     }["CommunityMapMarkers.useEffect"]);
                     newMarkers.push(marker);
@@ -1707,6 +1707,7 @@ function CommunityMapClient(param) {
     const [isLoading, setIsLoading] = __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["default"].useState(false);
     const [communities, setCommunities] = __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["default"].useState([]);
     const [activeTab, setActiveTab] = __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["default"].useState('map');
+    const [selectedCommunity, setSelectedCommunity] = __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["default"].useState(null);
     const [filters, setFilters] = __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["default"].useState({
         core_values: [],
         need_category: null,
@@ -1747,13 +1748,13 @@ function CommunityMapClient(param) {
     const initializeMap = __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["default"].useCallback({
         "CommunityMapClient.useCallback[initializeMap]": ()=>{
             if (!mapRef.current) return;
-            // Center map on US (will auto-adjust to show communities)
+            // Center map on Mexico City (where the company operates)
             const center = {
-                lat: 39.8283,
-                lng: -98.5795
+                lat: 19.4326,
+                lng: -99.1332
             };
             const map = new google.maps.Map(mapRef.current, {
-                zoom: 4,
+                zoom: 11,
                 center,
                 styles: [
                     {
@@ -1895,7 +1896,7 @@ function CommunityMapClient(param) {
                 resultCount: communities.length
             }, void 0, false, {
                 fileName: "[project]/components/shared/map/CommunityMapClient.tsx",
-                lineNumber: 194,
+                lineNumber: 195,
                 columnNumber: 7
             }, this),
             userType === 'brand' && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1912,12 +1913,12 @@ function CommunityMapClient(param) {
                                         className: "h-5 w-5 text-blue-600 dark:text-blue-400"
                                     }, void 0, false, {
                                         fileName: "[project]/components/shared/map/CommunityMapClient.tsx",
-                                        lineNumber: 207,
+                                        lineNumber: 208,
                                         columnNumber: 17
                                     }, this)
                                 }, void 0, false, {
                                     fileName: "[project]/components/shared/map/CommunityMapClient.tsx",
-                                    lineNumber: 206,
+                                    lineNumber: 207,
                                     columnNumber: 15
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1927,7 +1928,7 @@ function CommunityMapClient(param) {
                                             children: communities.length
                                         }, void 0, false, {
                                             fileName: "[project]/components/shared/map/CommunityMapClient.tsx",
-                                            lineNumber: 210,
+                                            lineNumber: 211,
                                             columnNumber: 17
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1935,24 +1936,24 @@ function CommunityMapClient(param) {
                                             children: "Communities Found"
                                         }, void 0, false, {
                                             fileName: "[project]/components/shared/map/CommunityMapClient.tsx",
-                                            lineNumber: 211,
+                                            lineNumber: 212,
                                             columnNumber: 17
                                         }, this)
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/components/shared/map/CommunityMapClient.tsx",
-                                    lineNumber: 209,
+                                    lineNumber: 210,
                                     columnNumber: 15
                                 }, this)
                             ]
                         }, void 0, true, {
                             fileName: "[project]/components/shared/map/CommunityMapClient.tsx",
-                            lineNumber: 205,
+                            lineNumber: 206,
                             columnNumber: 13
                         }, this)
                     }, void 0, false, {
                         fileName: "[project]/components/shared/map/CommunityMapClient.tsx",
-                        lineNumber: 204,
+                        lineNumber: 205,
                         columnNumber: 11
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$components$2f$ui$2f$card$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Card"], {
@@ -1966,12 +1967,12 @@ function CommunityMapClient(param) {
                                         className: "h-5 w-5 text-red-600 dark:text-red-400"
                                     }, void 0, false, {
                                         fileName: "[project]/components/shared/map/CommunityMapClient.tsx",
-                                        lineNumber: 219,
+                                        lineNumber: 220,
                                         columnNumber: 17
                                     }, this)
                                 }, void 0, false, {
                                     fileName: "[project]/components/shared/map/CommunityMapClient.tsx",
-                                    lineNumber: 218,
+                                    lineNumber: 219,
                                     columnNumber: 15
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1981,7 +1982,7 @@ function CommunityMapClient(param) {
                                             children: urgentCommunities.length
                                         }, void 0, false, {
                                             fileName: "[project]/components/shared/map/CommunityMapClient.tsx",
-                                            lineNumber: 222,
+                                            lineNumber: 223,
                                             columnNumber: 17
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1989,24 +1990,24 @@ function CommunityMapClient(param) {
                                             children: "Urgent Needs"
                                         }, void 0, false, {
                                             fileName: "[project]/components/shared/map/CommunityMapClient.tsx",
-                                            lineNumber: 223,
+                                            lineNumber: 224,
                                             columnNumber: 17
                                         }, this)
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/components/shared/map/CommunityMapClient.tsx",
-                                    lineNumber: 221,
+                                    lineNumber: 222,
                                     columnNumber: 15
                                 }, this)
                             ]
                         }, void 0, true, {
                             fileName: "[project]/components/shared/map/CommunityMapClient.tsx",
-                            lineNumber: 217,
+                            lineNumber: 218,
                             columnNumber: 13
                         }, this)
                     }, void 0, false, {
                         fileName: "[project]/components/shared/map/CommunityMapClient.tsx",
-                        lineNumber: 216,
+                        lineNumber: 217,
                         columnNumber: 11
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$components$2f$ui$2f$card$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Card"], {
@@ -2020,12 +2021,12 @@ function CommunityMapClient(param) {
                                         className: "h-5 w-5 text-green-600 dark:text-green-400"
                                     }, void 0, false, {
                                         fileName: "[project]/components/shared/map/CommunityMapClient.tsx",
-                                        lineNumber: 231,
+                                        lineNumber: 232,
                                         columnNumber: 17
                                     }, this)
                                 }, void 0, false, {
                                     fileName: "[project]/components/shared/map/CommunityMapClient.tsx",
-                                    lineNumber: 230,
+                                    lineNumber: 231,
                                     columnNumber: 15
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -2038,7 +2039,7 @@ function CommunityMapClient(param) {
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/components/shared/map/CommunityMapClient.tsx",
-                                            lineNumber: 234,
+                                            lineNumber: 235,
                                             columnNumber: 17
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -2046,30 +2047,30 @@ function CommunityMapClient(param) {
                                             children: "Total Opportunities"
                                         }, void 0, false, {
                                             fileName: "[project]/components/shared/map/CommunityMapClient.tsx",
-                                            lineNumber: 237,
+                                            lineNumber: 238,
                                             columnNumber: 17
                                         }, this)
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/components/shared/map/CommunityMapClient.tsx",
-                                    lineNumber: 233,
+                                    lineNumber: 234,
                                     columnNumber: 15
                                 }, this)
                             ]
                         }, void 0, true, {
                             fileName: "[project]/components/shared/map/CommunityMapClient.tsx",
-                            lineNumber: 229,
+                            lineNumber: 230,
                             columnNumber: 13
                         }, this)
                     }, void 0, false, {
                         fileName: "[project]/components/shared/map/CommunityMapClient.tsx",
-                        lineNumber: 228,
+                        lineNumber: 229,
                         columnNumber: 11
                     }, this)
                 ]
             }, void 0, true, {
                 fileName: "[project]/components/shared/map/CommunityMapClient.tsx",
-                lineNumber: 203,
+                lineNumber: 204,
                 columnNumber: 9
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$components$2f$ui$2f$tabs$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Tabs"], {
@@ -2087,14 +2088,14 @@ function CommunityMapClient(param) {
                                         className: "h-4 w-4"
                                     }, void 0, false, {
                                         fileName: "[project]/components/shared/map/CommunityMapClient.tsx",
-                                        lineNumber: 248,
+                                        lineNumber: 249,
                                         columnNumber: 13
                                     }, this),
                                     "Map View"
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/components/shared/map/CommunityMapClient.tsx",
-                                lineNumber: 247,
+                                lineNumber: 248,
                                 columnNumber: 11
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$components$2f$ui$2f$tabs$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["TabsTrigger"], {
@@ -2105,20 +2106,20 @@ function CommunityMapClient(param) {
                                         className: "h-4 w-4"
                                     }, void 0, false, {
                                         fileName: "[project]/components/shared/map/CommunityMapClient.tsx",
-                                        lineNumber: 252,
+                                        lineNumber: 253,
                                         columnNumber: 13
                                     }, this),
                                     "List View"
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/components/shared/map/CommunityMapClient.tsx",
-                                lineNumber: 251,
+                                lineNumber: 252,
                                 columnNumber: 11
                             }, this)
                         ]
                     }, void 0, true, {
                         fileName: "[project]/components/shared/map/CommunityMapClient.tsx",
-                        lineNumber: 246,
+                        lineNumber: 247,
                         columnNumber: 9
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$components$2f$ui$2f$tabs$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["TabsContent"], {
@@ -2134,7 +2135,7 @@ function CommunityMapClient(param) {
                                         }
                                     }, void 0, false, {
                                         fileName: "[project]/components/shared/map/CommunityMapClient.tsx",
-                                        lineNumber: 260,
+                                        lineNumber: 261,
                                         columnNumber: 13
                                     }, this),
                                     isLoading && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -2146,7 +2147,7 @@ function CommunityMapClient(param) {
                                                     className: "animate-spin h-8 w-8 border-4 border-blue-600 border-t-transparent rounded-full mx-auto mb-2"
                                                 }, void 0, false, {
                                                     fileName: "[project]/components/shared/map/CommunityMapClient.tsx",
-                                                    lineNumber: 268,
+                                                    lineNumber: 269,
                                                     columnNumber: 19
                                                 }, this),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -2154,39 +2155,371 @@ function CommunityMapClient(param) {
                                                     children: "Loading communities..."
                                                 }, void 0, false, {
                                                     fileName: "[project]/components/shared/map/CommunityMapClient.tsx",
-                                                    lineNumber: 269,
+                                                    lineNumber: 270,
                                                     columnNumber: 19
                                                 }, this)
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/components/shared/map/CommunityMapClient.tsx",
-                                            lineNumber: 267,
+                                            lineNumber: 268,
                                             columnNumber: 17
                                         }, this)
                                     }, void 0, false, {
                                         fileName: "[project]/components/shared/map/CommunityMapClient.tsx",
-                                        lineNumber: 266,
+                                        lineNumber: 267,
                                         columnNumber: 15
                                     }, this)
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/components/shared/map/CommunityMapClient.tsx",
-                                lineNumber: 259,
+                                lineNumber: 260,
                                 columnNumber: 11
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$components$2f$shared$2f$map$2f$CommunityMapMarkers$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["default"], {
                                 communities: communities,
                                 googleMap: googleMapRef.current,
-                                isMapLoaded: isMapLoaded
+                                isMapLoaded: isMapLoaded,
+                                onCommunitySelect: setSelectedCommunity
                             }, void 0, false, {
                                 fileName: "[project]/components/shared/map/CommunityMapClient.tsx",
-                                lineNumber: 276,
+                                lineNumber: 277,
                                 columnNumber: 11
+                            }, this),
+                            selectedCommunity && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                className: "mt-6",
+                                children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$components$2f$ui$2f$card$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Card"], {
+                                    className: "p-6",
+                                    children: [
+                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                            className: "flex items-start justify-between mb-4",
+                                            children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                                className: "flex-1",
+                                                children: [
+                                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                                        className: "flex items-center gap-3 mb-2",
+                                                        children: [
+                                                            selectedCommunity.logo_url ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("img", {
+                                                                src: selectedCommunity.logo_url,
+                                                                alt: "".concat(selectedCommunity.name, " logo"),
+                                                                className: "w-12 h-12 rounded-full object-cover border-2 border-primary/20"
+                                                            }, void 0, false, {
+                                                                fileName: "[project]/components/shared/map/CommunityMapClient.tsx",
+                                                                lineNumber: 293,
+                                                                columnNumber: 25
+                                                            }, this) : /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                                                className: "w-12 h-12 rounded-full bg-gradient-to-br from-primary/20 to-primary/10 border-2 border-primary/20 flex items-center justify-center",
+                                                                children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f40$heroicons$2f$react$2f$24$2f$outline$2f$esm$2f$UsersIcon$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__UsersIcon$3e$__["UsersIcon"], {
+                                                                    className: "h-6 w-6 text-primary/70"
+                                                                }, void 0, false, {
+                                                                    fileName: "[project]/components/shared/map/CommunityMapClient.tsx",
+                                                                    lineNumber: 300,
+                                                                    columnNumber: 27
+                                                                }, this)
+                                                            }, void 0, false, {
+                                                                fileName: "[project]/components/shared/map/CommunityMapClient.tsx",
+                                                                lineNumber: 299,
+                                                                columnNumber: 25
+                                                            }, this),
+                                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                                                className: "flex-1",
+                                                                children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                                                    className: "flex items-center gap-2",
+                                                                    children: [
+                                                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("h3", {
+                                                                            className: "text-xl font-semibold text-high-contrast",
+                                                                            children: selectedCommunity.name
+                                                                        }, void 0, false, {
+                                                                            fileName: "[project]/components/shared/map/CommunityMapClient.tsx",
+                                                                            lineNumber: 305,
+                                                                            columnNumber: 27
+                                                                        }, this),
+                                                                        (selectedCommunity.urgency_level === 'critical' || selectedCommunity.urgency_level === 'high') && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f40$heroicons$2f$react$2f$24$2f$outline$2f$esm$2f$ExclamationTriangleIcon$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__ExclamationTriangleIcon$3e$__["ExclamationTriangleIcon"], {
+                                                                            className: "h-5 w-5 text-red-500"
+                                                                        }, void 0, false, {
+                                                                            fileName: "[project]/components/shared/map/CommunityMapClient.tsx",
+                                                                            lineNumber: 309,
+                                                                            columnNumber: 29
+                                                                        }, this)
+                                                                    ]
+                                                                }, void 0, true, {
+                                                                    fileName: "[project]/components/shared/map/CommunityMapClient.tsx",
+                                                                    lineNumber: 304,
+                                                                    columnNumber: 25
+                                                                }, this)
+                                                            }, void 0, false, {
+                                                                fileName: "[project]/components/shared/map/CommunityMapClient.tsx",
+                                                                lineNumber: 303,
+                                                                columnNumber: 23
+                                                            }, this)
+                                                        ]
+                                                    }, void 0, true, {
+                                                        fileName: "[project]/components/shared/map/CommunityMapClient.tsx",
+                                                        lineNumber: 290,
+                                                        columnNumber: 21
+                                                    }, this),
+                                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
+                                                        className: "text-medium-contrast mb-3 line-clamp-2",
+                                                        children: selectedCommunity.description
+                                                    }, void 0, false, {
+                                                        fileName: "[project]/components/shared/map/CommunityMapClient.tsx",
+                                                        lineNumber: 314,
+                                                        columnNumber: 21
+                                                    }, this),
+                                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                                        className: "flex flex-wrap gap-4 text-sm text-medium-contrast mb-3",
+                                                        children: [
+                                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                                                className: "flex items-center gap-1",
+                                                                children: [
+                                                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f40$heroicons$2f$react$2f$24$2f$outline$2f$esm$2f$MapPinIcon$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__MapPinIcon$3e$__["MapPinIcon"], {
+                                                                        className: "h-4 w-4"
+                                                                    }, void 0, false, {
+                                                                        fileName: "[project]/components/shared/map/CommunityMapClient.tsx",
+                                                                        lineNumber: 321,
+                                                                        columnNumber: 25
+                                                                    }, this),
+                                                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                                                                        children: selectedCommunity.location_address
+                                                                    }, void 0, false, {
+                                                                        fileName: "[project]/components/shared/map/CommunityMapClient.tsx",
+                                                                        lineNumber: 322,
+                                                                        columnNumber: 25
+                                                                    }, this)
+                                                                ]
+                                                            }, void 0, true, {
+                                                                fileName: "[project]/components/shared/map/CommunityMapClient.tsx",
+                                                                lineNumber: 320,
+                                                                columnNumber: 23
+                                                            }, this),
+                                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                                                className: "flex items-center gap-1",
+                                                                children: [
+                                                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f40$heroicons$2f$react$2f$24$2f$outline$2f$esm$2f$UsersIcon$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__UsersIcon$3e$__["UsersIcon"], {
+                                                                        className: "h-4 w-4"
+                                                                    }, void 0, false, {
+                                                                        fileName: "[project]/components/shared/map/CommunityMapClient.tsx",
+                                                                        lineNumber: 325,
+                                                                        columnNumber: 25
+                                                                    }, this),
+                                                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                                                                        children: [
+                                                                            selectedCommunity.member_count,
+                                                                            " members"
+                                                                        ]
+                                                                    }, void 0, true, {
+                                                                        fileName: "[project]/components/shared/map/CommunityMapClient.tsx",
+                                                                        lineNumber: 326,
+                                                                        columnNumber: 25
+                                                                    }, this)
+                                                                ]
+                                                            }, void 0, true, {
+                                                                fileName: "[project]/components/shared/map/CommunityMapClient.tsx",
+                                                                lineNumber: 324,
+                                                                columnNumber: 23
+                                                            }, this),
+                                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                                                className: "flex items-center gap-1",
+                                                                children: [
+                                                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f40$heroicons$2f$react$2f$24$2f$outline$2f$esm$2f$CurrencyDollarIcon$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__CurrencyDollarIcon$3e$__["CurrencyDollarIcon"], {
+                                                                        className: "h-4 w-4"
+                                                                    }, void 0, false, {
+                                                                        fileName: "[project]/components/shared/map/CommunityMapClient.tsx",
+                                                                        lineNumber: 329,
+                                                                        columnNumber: 25
+                                                                    }, this),
+                                                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                                                                        children: [
+                                                                            selectedCommunity.total_needs,
+                                                                            " funding needs"
+                                                                        ]
+                                                                    }, void 0, true, {
+                                                                        fileName: "[project]/components/shared/map/CommunityMapClient.tsx",
+                                                                        lineNumber: 330,
+                                                                        columnNumber: 25
+                                                                    }, this)
+                                                                ]
+                                                            }, void 0, true, {
+                                                                fileName: "[project]/components/shared/map/CommunityMapClient.tsx",
+                                                                lineNumber: 328,
+                                                                columnNumber: 23
+                                                            }, this)
+                                                        ]
+                                                    }, void 0, true, {
+                                                        fileName: "[project]/components/shared/map/CommunityMapClient.tsx",
+                                                        lineNumber: 319,
+                                                        columnNumber: 21
+                                                    }, this),
+                                                    selectedCommunity.featured_need && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                                        className: "card p-3 bg-muted mb-3",
+                                                        children: [
+                                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                                                className: "flex justify-between items-start mb-2",
+                                                                children: [
+                                                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("h4", {
+                                                                        className: "font-medium text-high-contrast",
+                                                                        children: selectedCommunity.featured_need.title
+                                                                    }, void 0, false, {
+                                                                        fileName: "[project]/components/shared/map/CommunityMapClient.tsx",
+                                                                        lineNumber: 338,
+                                                                        columnNumber: 27
+                                                                    }, this),
+                                                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                                                                        className: "text-xs px-2 py-1 rounded-full ".concat(selectedCommunity.featured_need.priority === 'critical' ? 'bg-red-100 text-red-800 dark:bg-red-900 dark:text-red-200' : selectedCommunity.featured_need.priority === 'high' ? 'bg-orange-100 text-orange-800 dark:bg-orange-900 dark:text-orange-200' : 'bg-yellow-100 text-yellow-800 dark:bg-yellow-900 dark:text-yellow-200'),
+                                                                        children: selectedCommunity.featured_need.priority
+                                                                    }, void 0, false, {
+                                                                        fileName: "[project]/components/shared/map/CommunityMapClient.tsx",
+                                                                        lineNumber: 341,
+                                                                        columnNumber: 27
+                                                                    }, this)
+                                                                ]
+                                                            }, void 0, true, {
+                                                                fileName: "[project]/components/shared/map/CommunityMapClient.tsx",
+                                                                lineNumber: 337,
+                                                                columnNumber: 25
+                                                            }, this),
+                                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                                                className: "text-sm text-medium-contrast mb-2",
+                                                                children: [
+                                                                    selectedCommunity.featured_need.category,
+                                                                    " • Goal: $",
+                                                                    selectedCommunity.featured_need.funding_goal.toLocaleString()
+                                                                ]
+                                                            }, void 0, true, {
+                                                                fileName: "[project]/components/shared/map/CommunityMapClient.tsx",
+                                                                lineNumber: 351,
+                                                                columnNumber: 25
+                                                            }, this),
+                                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                                                className: "w-full bg-gray-200 rounded-full h-2 dark:bg-gray-700",
+                                                                children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                                                    className: "bg-blue-600 h-2 rounded-full transition-all duration-300",
+                                                                    style: {
+                                                                        width: "".concat(Math.min(selectedCommunity.featured_need.current_funding / selectedCommunity.featured_need.funding_goal * 100, 100), "%")
+                                                                    }
+                                                                }, void 0, false, {
+                                                                    fileName: "[project]/components/shared/map/CommunityMapClient.tsx",
+                                                                    lineNumber: 355,
+                                                                    columnNumber: 27
+                                                                }, this)
+                                                            }, void 0, false, {
+                                                                fileName: "[project]/components/shared/map/CommunityMapClient.tsx",
+                                                                lineNumber: 354,
+                                                                columnNumber: 25
+                                                            }, this)
+                                                        ]
+                                                    }, void 0, true, {
+                                                        fileName: "[project]/components/shared/map/CommunityMapClient.tsx",
+                                                        lineNumber: 336,
+                                                        columnNumber: 23
+                                                    }, this)
+                                                ]
+                                            }, void 0, true, {
+                                                fileName: "[project]/components/shared/map/CommunityMapClient.tsx",
+                                                lineNumber: 289,
+                                                columnNumber: 19
+                                            }, this)
+                                        }, void 0, false, {
+                                            fileName: "[project]/components/shared/map/CommunityMapClient.tsx",
+                                            lineNumber: 288,
+                                            columnNumber: 17
+                                        }, this),
+                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                            className: "flex gap-3",
+                                            children: [
+                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$components$2f$ui$2f$button$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Button"], {
+                                                    asChild: true,
+                                                    variant: "outline",
+                                                    className: "flex-1",
+                                                    children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$client$2f$app$2d$dir$2f$link$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["default"], {
+                                                        href: "/communities/".concat(selectedCommunity.id),
+                                                        children: "View Community"
+                                                    }, void 0, false, {
+                                                        fileName: "[project]/components/shared/map/CommunityMapClient.tsx",
+                                                        lineNumber: 370,
+                                                        columnNumber: 21
+                                                    }, this)
+                                                }, void 0, false, {
+                                                    fileName: "[project]/components/shared/map/CommunityMapClient.tsx",
+                                                    lineNumber: 369,
+                                                    columnNumber: 19
+                                                }, this),
+                                                selectedCommunity.featured_need && userType === 'brand' && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$components$2f$ui$2f$button$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Button"], {
+                                                    asChild: true,
+                                                    className: "flex-1",
+                                                    children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$client$2f$app$2d$dir$2f$link$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["default"], {
+                                                        href: "/communities/".concat(selectedCommunity.id, "?tab=needs&need=").concat(selectedCommunity.featured_need.id),
+                                                        children: [
+                                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f40$heroicons$2f$react$2f$24$2f$outline$2f$esm$2f$CurrencyDollarIcon$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__CurrencyDollarIcon$3e$__["CurrencyDollarIcon"], {
+                                                                className: "h-4 w-4 mr-2"
+                                                            }, void 0, false, {
+                                                                fileName: "[project]/components/shared/map/CommunityMapClient.tsx",
+                                                                lineNumber: 378,
+                                                                columnNumber: 25
+                                                            }, this),
+                                                            "Sponsor Need"
+                                                        ]
+                                                    }, void 0, true, {
+                                                        fileName: "[project]/components/shared/map/CommunityMapClient.tsx",
+                                                        lineNumber: 377,
+                                                        columnNumber: 23
+                                                    }, this)
+                                                }, void 0, false, {
+                                                    fileName: "[project]/components/shared/map/CommunityMapClient.tsx",
+                                                    lineNumber: 376,
+                                                    columnNumber: 21
+                                                }, this),
+                                                selectedCommunity.total_needs > 1 && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$components$2f$ui$2f$button$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Button"], {
+                                                    asChild: true,
+                                                    variant: "outline",
+                                                    children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$client$2f$app$2d$dir$2f$link$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["default"], {
+                                                        href: "/communities/".concat(selectedCommunity.id, "?tab=needs"),
+                                                        children: [
+                                                            "View All Needs (",
+                                                            selectedCommunity.total_needs,
+                                                            ")"
+                                                        ]
+                                                    }, void 0, true, {
+                                                        fileName: "[project]/components/shared/map/CommunityMapClient.tsx",
+                                                        lineNumber: 386,
+                                                        columnNumber: 23
+                                                    }, this)
+                                                }, void 0, false, {
+                                                    fileName: "[project]/components/shared/map/CommunityMapClient.tsx",
+                                                    lineNumber: 385,
+                                                    columnNumber: 21
+                                                }, this),
+                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$components$2f$ui$2f$button$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Button"], {
+                                                    variant: "ghost",
+                                                    size: "sm",
+                                                    onClick: ()=>setSelectedCommunity(null),
+                                                    className: "px-3",
+                                                    children: "✕"
+                                                }, void 0, false, {
+                                                    fileName: "[project]/components/shared/map/CommunityMapClient.tsx",
+                                                    lineNumber: 393,
+                                                    columnNumber: 19
+                                                }, this)
+                                            ]
+                                        }, void 0, true, {
+                                            fileName: "[project]/components/shared/map/CommunityMapClient.tsx",
+                                            lineNumber: 368,
+                                            columnNumber: 17
+                                        }, this)
+                                    ]
+                                }, void 0, true, {
+                                    fileName: "[project]/components/shared/map/CommunityMapClient.tsx",
+                                    lineNumber: 287,
+                                    columnNumber: 15
+                                }, this)
+                            }, void 0, false, {
+                                fileName: "[project]/components/shared/map/CommunityMapClient.tsx",
+                                lineNumber: 286,
+                                columnNumber: 13
                             }, this)
                         ]
                     }, void 0, true, {
                         fileName: "[project]/components/shared/map/CommunityMapClient.tsx",
-                        lineNumber: 258,
+                        lineNumber: 259,
                         columnNumber: 9
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$components$2f$ui$2f$tabs$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["TabsContent"], {
@@ -2199,7 +2532,7 @@ function CommunityMapClient(param) {
                                     className: "animate-spin h-8 w-8 border-4 border-blue-600 border-t-transparent rounded-full mx-auto mb-4"
                                 }, void 0, false, {
                                     fileName: "[project]/components/shared/map/CommunityMapClient.tsx",
-                                    lineNumber: 287,
+                                    lineNumber: 411,
                                     columnNumber: 15
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -2207,13 +2540,13 @@ function CommunityMapClient(param) {
                                     children: "Loading communities..."
                                 }, void 0, false, {
                                     fileName: "[project]/components/shared/map/CommunityMapClient.tsx",
-                                    lineNumber: 288,
+                                    lineNumber: 412,
                                     columnNumber: 15
                                 }, this)
                             ]
                         }, void 0, true, {
                             fileName: "[project]/components/shared/map/CommunityMapClient.tsx",
-                            lineNumber: 286,
+                            lineNumber: 410,
                             columnNumber: 13
                         }, this) : communities.length === 0 ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$components$2f$ui$2f$card$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Card"], {
                             className: "p-8 text-center",
@@ -2222,7 +2555,7 @@ function CommunityMapClient(param) {
                                     className: "h-12 w-12 text-medium-contrast mx-auto mb-4"
                                 }, void 0, false, {
                                     fileName: "[project]/components/shared/map/CommunityMapClient.tsx",
-                                    lineNumber: 292,
+                                    lineNumber: 416,
                                     columnNumber: 15
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("h3", {
@@ -2230,7 +2563,7 @@ function CommunityMapClient(param) {
                                     children: "No communities found"
                                 }, void 0, false, {
                                     fileName: "[project]/components/shared/map/CommunityMapClient.tsx",
-                                    lineNumber: 293,
+                                    lineNumber: 417,
                                     columnNumber: 15
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -2238,7 +2571,7 @@ function CommunityMapClient(param) {
                                     children: "Try adjusting your filters to find communities in your area."
                                 }, void 0, false, {
                                     fileName: "[project]/components/shared/map/CommunityMapClient.tsx",
-                                    lineNumber: 294,
+                                    lineNumber: 418,
                                     columnNumber: 15
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$components$2f$ui$2f$button$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Button"], {
@@ -2252,13 +2585,13 @@ function CommunityMapClient(param) {
                                     children: "Clear All Filters"
                                 }, void 0, false, {
                                     fileName: "[project]/components/shared/map/CommunityMapClient.tsx",
-                                    lineNumber: 297,
+                                    lineNumber: 421,
                                     columnNumber: 15
                                 }, this)
                             ]
                         }, void 0, true, {
                             fileName: "[project]/components/shared/map/CommunityMapClient.tsx",
-                            lineNumber: 291,
+                            lineNumber: 415,
                             columnNumber: 13
                         }, this) : /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                             className: "grid gap-4",
@@ -2278,20 +2611,20 @@ function CommunityMapClient(param) {
                                                                 children: community.name
                                                             }, void 0, false, {
                                                                 fileName: "[project]/components/shared/map/CommunityMapClient.tsx",
-                                                                lineNumber: 314,
+                                                                lineNumber: 438,
                                                                 columnNumber: 25
                                                             }, this),
                                                             (community.urgency_level === 'critical' || community.urgency_level === 'high') && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f40$heroicons$2f$react$2f$24$2f$outline$2f$esm$2f$ExclamationTriangleIcon$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__ExclamationTriangleIcon$3e$__["ExclamationTriangleIcon"], {
                                                                 className: "h-5 w-5 text-red-500"
                                                             }, void 0, false, {
                                                                 fileName: "[project]/components/shared/map/CommunityMapClient.tsx",
-                                                                lineNumber: 318,
+                                                                lineNumber: 442,
                                                                 columnNumber: 27
                                                             }, this)
                                                         ]
                                                     }, void 0, true, {
                                                         fileName: "[project]/components/shared/map/CommunityMapClient.tsx",
-                                                        lineNumber: 313,
+                                                        lineNumber: 437,
                                                         columnNumber: 23
                                                     }, this),
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -2299,7 +2632,7 @@ function CommunityMapClient(param) {
                                                         children: community.description
                                                     }, void 0, false, {
                                                         fileName: "[project]/components/shared/map/CommunityMapClient.tsx",
-                                                        lineNumber: 321,
+                                                        lineNumber: 445,
                                                         columnNumber: 23
                                                     }, this),
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -2312,20 +2645,20 @@ function CommunityMapClient(param) {
                                                                         className: "h-4 w-4"
                                                                     }, void 0, false, {
                                                                         fileName: "[project]/components/shared/map/CommunityMapClient.tsx",
-                                                                        lineNumber: 328,
+                                                                        lineNumber: 452,
                                                                         columnNumber: 27
                                                                     }, this),
                                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
                                                                         children: community.location_address
                                                                     }, void 0, false, {
                                                                         fileName: "[project]/components/shared/map/CommunityMapClient.tsx",
-                                                                        lineNumber: 329,
+                                                                        lineNumber: 453,
                                                                         columnNumber: 27
                                                                     }, this)
                                                                 ]
                                                             }, void 0, true, {
                                                                 fileName: "[project]/components/shared/map/CommunityMapClient.tsx",
-                                                                lineNumber: 327,
+                                                                lineNumber: 451,
                                                                 columnNumber: 25
                                                             }, this),
                                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -2335,7 +2668,7 @@ function CommunityMapClient(param) {
                                                                         className: "h-4 w-4"
                                                                     }, void 0, false, {
                                                                         fileName: "[project]/components/shared/map/CommunityMapClient.tsx",
-                                                                        lineNumber: 332,
+                                                                        lineNumber: 456,
                                                                         columnNumber: 27
                                                                     }, this),
                                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -2345,13 +2678,13 @@ function CommunityMapClient(param) {
                                                                         ]
                                                                     }, void 0, true, {
                                                                         fileName: "[project]/components/shared/map/CommunityMapClient.tsx",
-                                                                        lineNumber: 333,
+                                                                        lineNumber: 457,
                                                                         columnNumber: 27
                                                                     }, this)
                                                                 ]
                                                             }, void 0, true, {
                                                                 fileName: "[project]/components/shared/map/CommunityMapClient.tsx",
-                                                                lineNumber: 331,
+                                                                lineNumber: 455,
                                                                 columnNumber: 25
                                                             }, this),
                                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -2361,7 +2694,7 @@ function CommunityMapClient(param) {
                                                                         className: "h-4 w-4"
                                                                     }, void 0, false, {
                                                                         fileName: "[project]/components/shared/map/CommunityMapClient.tsx",
-                                                                        lineNumber: 336,
+                                                                        lineNumber: 460,
                                                                         columnNumber: 27
                                                                     }, this),
                                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -2371,19 +2704,19 @@ function CommunityMapClient(param) {
                                                                         ]
                                                                     }, void 0, true, {
                                                                         fileName: "[project]/components/shared/map/CommunityMapClient.tsx",
-                                                                        lineNumber: 337,
+                                                                        lineNumber: 461,
                                                                         columnNumber: 27
                                                                     }, this)
                                                                 ]
                                                             }, void 0, true, {
                                                                 fileName: "[project]/components/shared/map/CommunityMapClient.tsx",
-                                                                lineNumber: 335,
+                                                                lineNumber: 459,
                                                                 columnNumber: 25
                                                             }, this)
                                                         ]
                                                     }, void 0, true, {
                                                         fileName: "[project]/components/shared/map/CommunityMapClient.tsx",
-                                                        lineNumber: 326,
+                                                        lineNumber: 450,
                                                         columnNumber: 23
                                                     }, this),
                                                     community.featured_need && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -2397,7 +2730,7 @@ function CommunityMapClient(param) {
                                                                         children: community.featured_need.title
                                                                     }, void 0, false, {
                                                                         fileName: "[project]/components/shared/map/CommunityMapClient.tsx",
-                                                                        lineNumber: 345,
+                                                                        lineNumber: 469,
                                                                         columnNumber: 29
                                                                     }, this),
                                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -2405,13 +2738,13 @@ function CommunityMapClient(param) {
                                                                         children: community.featured_need.priority
                                                                     }, void 0, false, {
                                                                         fileName: "[project]/components/shared/map/CommunityMapClient.tsx",
-                                                                        lineNumber: 348,
+                                                                        lineNumber: 472,
                                                                         columnNumber: 29
                                                                     }, this)
                                                                 ]
                                                             }, void 0, true, {
                                                                 fileName: "[project]/components/shared/map/CommunityMapClient.tsx",
-                                                                lineNumber: 344,
+                                                                lineNumber: 468,
                                                                 columnNumber: 27
                                                             }, this),
                                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -2423,7 +2756,7 @@ function CommunityMapClient(param) {
                                                                 ]
                                                             }, void 0, true, {
                                                                 fileName: "[project]/components/shared/map/CommunityMapClient.tsx",
-                                                                lineNumber: 358,
+                                                                lineNumber: 482,
                                                                 columnNumber: 27
                                                             }, this),
                                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -2435,29 +2768,29 @@ function CommunityMapClient(param) {
                                                                     }
                                                                 }, void 0, false, {
                                                                     fileName: "[project]/components/shared/map/CommunityMapClient.tsx",
-                                                                    lineNumber: 362,
+                                                                    lineNumber: 486,
                                                                     columnNumber: 29
                                                                 }, this)
                                                             }, void 0, false, {
                                                                 fileName: "[project]/components/shared/map/CommunityMapClient.tsx",
-                                                                lineNumber: 361,
+                                                                lineNumber: 485,
                                                                 columnNumber: 27
                                                             }, this)
                                                         ]
                                                     }, void 0, true, {
                                                         fileName: "[project]/components/shared/map/CommunityMapClient.tsx",
-                                                        lineNumber: 343,
+                                                        lineNumber: 467,
                                                         columnNumber: 25
                                                     }, this)
                                                 ]
                                             }, void 0, true, {
                                                 fileName: "[project]/components/shared/map/CommunityMapClient.tsx",
-                                                lineNumber: 312,
+                                                lineNumber: 436,
                                                 columnNumber: 21
                                             }, this)
                                         }, void 0, false, {
                                             fileName: "[project]/components/shared/map/CommunityMapClient.tsx",
-                                            lineNumber: 311,
+                                            lineNumber: 435,
                                             columnNumber: 19
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -2472,12 +2805,12 @@ function CommunityMapClient(param) {
                                                         children: "View Community"
                                                     }, void 0, false, {
                                                         fileName: "[project]/components/shared/map/CommunityMapClient.tsx",
-                                                        lineNumber: 377,
+                                                        lineNumber: 501,
                                                         columnNumber: 23
                                                     }, this)
                                                 }, void 0, false, {
                                                     fileName: "[project]/components/shared/map/CommunityMapClient.tsx",
-                                                    lineNumber: 376,
+                                                    lineNumber: 500,
                                                     columnNumber: 21
                                                 }, this),
                                                 community.featured_need && userType === 'brand' && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$components$2f$ui$2f$button$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Button"], {
@@ -2490,19 +2823,19 @@ function CommunityMapClient(param) {
                                                                 className: "h-4 w-4 mr-2"
                                                             }, void 0, false, {
                                                                 fileName: "[project]/components/shared/map/CommunityMapClient.tsx",
-                                                                lineNumber: 385,
+                                                                lineNumber: 509,
                                                                 columnNumber: 27
                                                             }, this),
                                                             "Sponsor Need"
                                                         ]
                                                     }, void 0, true, {
                                                         fileName: "[project]/components/shared/map/CommunityMapClient.tsx",
-                                                        lineNumber: 384,
+                                                        lineNumber: 508,
                                                         columnNumber: 25
                                                     }, this)
                                                 }, void 0, false, {
                                                     fileName: "[project]/components/shared/map/CommunityMapClient.tsx",
-                                                    lineNumber: 383,
+                                                    lineNumber: 507,
                                                     columnNumber: 23
                                                 }, this),
                                                 community.total_needs > 1 && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$components$2f$ui$2f$button$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Button"], {
@@ -2517,50 +2850,50 @@ function CommunityMapClient(param) {
                                                         ]
                                                     }, void 0, true, {
                                                         fileName: "[project]/components/shared/map/CommunityMapClient.tsx",
-                                                        lineNumber: 393,
+                                                        lineNumber: 517,
                                                         columnNumber: 25
                                                     }, this)
                                                 }, void 0, false, {
                                                     fileName: "[project]/components/shared/map/CommunityMapClient.tsx",
-                                                    lineNumber: 392,
+                                                    lineNumber: 516,
                                                     columnNumber: 23
                                                 }, this)
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/components/shared/map/CommunityMapClient.tsx",
-                                            lineNumber: 375,
+                                            lineNumber: 499,
                                             columnNumber: 19
                                         }, this)
                                     ]
                                 }, community.id, true, {
                                     fileName: "[project]/components/shared/map/CommunityMapClient.tsx",
-                                    lineNumber: 310,
+                                    lineNumber: 434,
                                     columnNumber: 17
                                 }, this))
                         }, void 0, false, {
                             fileName: "[project]/components/shared/map/CommunityMapClient.tsx",
-                            lineNumber: 308,
+                            lineNumber: 432,
                             columnNumber: 13
                         }, this)
                     }, void 0, false, {
                         fileName: "[project]/components/shared/map/CommunityMapClient.tsx",
-                        lineNumber: 284,
+                        lineNumber: 408,
                         columnNumber: 9
                     }, this)
                 ]
             }, void 0, true, {
                 fileName: "[project]/components/shared/map/CommunityMapClient.tsx",
-                lineNumber: 245,
+                lineNumber: 246,
                 columnNumber: 7
             }, this)
         ]
     }, void 0, true, {
         fileName: "[project]/components/shared/map/CommunityMapClient.tsx",
-        lineNumber: 192,
+        lineNumber: 193,
         columnNumber: 5
     }, this);
 }
-_s(CommunityMapClient, "JK9iUUZ3XmAqoZLIuuhzTT1vu+Q=", false, function() {
+_s(CommunityMapClient, "46mKNZpAMXrKQ1AgsCiZtlYZ3ew=", false, function() {
     return [
         __TURBOPACK__imported__module__$5b$project$5d2f$hooks$2f$use$2d$toast$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useToast"]
     ];

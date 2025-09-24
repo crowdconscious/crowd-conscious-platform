@@ -2,7 +2,7 @@ import React from 'react';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { MessageCircle, Award, Users, Calendar, ExternalLink } from 'lucide-react';
-import { useNavigate } from 'react-router-dom';
+import { useRouter } from 'next/navigation';
 
 interface Activity {
   id: string;
@@ -21,7 +21,7 @@ interface CommunityActivityProps {
 }
 
 const CommunityActivity: React.FC<CommunityActivityProps> = ({ activities }) => {
-  const navigate = useNavigate();
+  const router = useRouter();
 
   const getActivityIcon = (type: Activity['type']) => {
     switch (type) {
@@ -58,7 +58,7 @@ const CommunityActivity: React.FC<CommunityActivityProps> = ({ activities }) => 
           Join communities to see their latest updates and activities
         </p>
         <Button 
-          onClick={() => navigate('/certifications')}
+          onClick={() => router.push('/certifications')}
           className="bg-teal-600 hover:bg-teal-700"
         >
           Find Communities
@@ -108,7 +108,7 @@ const CommunityActivity: React.FC<CommunityActivityProps> = ({ activities }) => 
                 <Button
                   size="sm"
                   variant="outline"
-                  onClick={() => navigate(`/certifications/${activity.communityId}`)}
+                  onClick={() => router.push(`/certifications/${activity.communityId}`)}
                   className="bg-transparent border-gray-600 hover:bg-gray-600 text-gray-300 hover:text-white"
                 >
                   <ExternalLink className="w-3 h-3" />
@@ -123,7 +123,7 @@ const CommunityActivity: React.FC<CommunityActivityProps> = ({ activities }) => 
         <div className="text-center pt-2">
           <Button
             variant="ghost"
-            onClick={() => navigate('/?tab=community')}
+            onClick={() => router.push('/?tab=community')}
             className="text-teal-400 hover:text-teal-300"
           >
             View all activity →

@@ -11,6 +11,7 @@ import CommunityChallengesPanel from '@/components/community/CommunityChallenges
 import CommunityMembersPanel from '@/components/community/CommunityMembersPanel'
 import CommunityNeedsPanel from '@/components/community/CommunityNeedsPanel'
 import SponsorshipRequestsTab from '@/components/community/SponsorshipRequestsTab'
+import CommunityProfilePanel from '@/components/community/CommunityProfilePanel'
 
 type Community = {
   id: string
@@ -26,7 +27,7 @@ type UserRole = {
   voting_power: number
 }
 
-const tabs = [
+const tabs: Array<{ key: string; label: string; adminOnly?: boolean }> = [
   { key: 'overview', label: 'Overview' },
   { key: 'needs', label: 'Needs' },
   { key: 'sponsorship-requests', label: 'Sponsorship Requests' },
@@ -36,12 +37,13 @@ const tabs = [
   { key: 'challenges', label: 'Challenges' },
   { key: 'members', label: 'Members' },
   { key: 'sponsors', label: 'Sponsors' },
+  { key: 'settings', label: 'Settings', adminOnly: true },
 ]
 
 export default function CommunityTabs({ community }: { community: Community }) {
   const searchParams = useSearchParams()
-  const defaultTab = searchParams.get('tab') as 'overview'|'needs'|'sponsorship-requests'|'media'|'polls'|'events'|'challenges'|'members'|'sponsors' || 'overview'
-  const [active, setActive] = useState<'overview'|'needs'|'sponsorship-requests'|'media'|'polls'|'events'|'challenges'|'members'|'sponsors'>(defaultTab)
+  const defaultTab = searchParams.get('tab') as 'overview'|'needs'|'sponsorship-requests'|'media'|'polls'|'events'|'challenges'|'members'|'sponsors'|'settings' || 'overview'
+  const [active, setActive] = useState<'overview'|'needs'|'sponsorship-requests'|'media'|'polls'|'events'|'challenges'|'members'|'sponsors'|'settings'>(defaultTab)
   const [isMember, setIsMember] = useState<boolean | null>(null)
   const [userRole, setUserRole] = useState<UserRole | null>(null)
 
@@ -90,15 +92,17 @@ export default function CommunityTabs({ community }: { community: Community }) {
       {/* Tabs */}
       <div className="px-6 pt-4">
         <div className="flex gap-2 overflow-x-auto">
-          {tabs.map(t => (
-            <button
-              key={t.key}
-              className={`btn ${active===t.key ? 'btn-primary' : 'btn-outline'}`}
-              onClick={() => setActive(t.key as any)}
-            >
-              {t.label}
-            </button>
-          ))}
+          {tabs
+            .filter(t => !t.adminOnly || (t.adminOnly && (userRole?.role === 'founder' || userRole?.role === 'admin')))
+            .map(t => (
+              <button
+                key={t.key}
+                className={`btn ${active===t.key ? 'btn-primary' : 'btn-outline'}`}
+                onClick={() => setActive(t.key as any)}
+              >
+                {t.label}
+              </button>
+            ))}
         </div>
       </div>
 
@@ -115,6 +119,7 @@ export default function CommunityTabs({ community }: { community: Community }) {
         {active === 'challenges' && <CommunityChallengesPanel communityId={community.id} isMember={!!isMember} />}
         {active === 'members' && <CommunityMembersPanel communityId={community.id} userRole={userRole} />}
         {active === 'sponsors' && <SponsorsPanel communityId={community.id} isMember={!!isMember} />}
+        {active === 'settings' && <CommunityProfilePanel communityId={community.id} userRole={userRole} />}
       </div>
     </div>
   )

@@ -34,12 +34,12 @@ export async function POST(request: Request) {
     }
 
     if (membershipType === 'open') {
-      const { error } = await supabase.from('community_members').insert({
+      const { error } = await supabase.from('community_stakeholders').insert({
         community_id: cid as string,
         user_id: user.id,
         role: 'member',
         voting_power: 1,
-        contributions_count: 0,
+        is_active: true,
         joined_at: new Date().toISOString()
       })
       if (error) {

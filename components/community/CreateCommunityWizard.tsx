@@ -7,6 +7,7 @@ import { supabase } from '@/integrations/supabase/client';
 import { toast } from 'sonner';
 import CommunityBasicInfo from './CommunityBasicInfo';
 import CommunityValuesSelection from './CommunityValuesSelection';
+import CommunityLocationStep from './CommunityLocationStep';
 import CommunityMembershipRules from './CommunityMembershipRules';
 import CommunityReviewStep from './CommunityReviewStep';
 
@@ -20,6 +21,7 @@ export interface CommunityFormData {
   description: string;
   imageFile: File | null;
   imageUrl: string;
+  logoUrl: string; // New field for logo
   coreValues: string[];
   membershipType: 'open' | 'application' | 'invite';
   questionnaire: Array<{
@@ -29,6 +31,10 @@ export interface CommunityFormData {
     required: boolean;
   }>;
   passingScore: number;
+  // Location data
+  locationAddress: string;
+  locationLatitude: number | null;
+  locationLongitude: number | null;
 }
 
 const CreateCommunityWizard: React.FC<CreateCommunityWizardProps> = ({ onComplete, onCancel }) => {
@@ -39,17 +45,23 @@ const CreateCommunityWizard: React.FC<CreateCommunityWizardProps> = ({ onComplet
     description: '',
     imageFile: null,
     imageUrl: '',
+    logoUrl: '', // Initialize logo URL
     coreValues: [],
     membershipType: 'open',
     questionnaire: [],
-    passingScore: 70
+    passingScore: 70,
+    // Location defaults
+    locationAddress: '',
+    locationLatitude: null,
+    locationLongitude: null
   });
 
   const steps = [
     { id: 1, title: 'Basic Information', component: CommunityBasicInfo },
     { id: 2, title: 'Core Values', component: CommunityValuesSelection },
-    { id: 3, title: 'Membership Rules', component: CommunityMembershipRules },
-    { id: 4, title: 'Review & Create', component: CommunityReviewStep }
+    { id: 3, title: 'Location', component: CommunityLocationStep },
+    { id: 4, title: 'Membership Rules', component: CommunityMembershipRules },
+    { id: 5, title: 'Review & Create', component: CommunityReviewStep }
   ];
 
   const currentStepData = steps.find(step => step.id === currentStep);
@@ -86,6 +98,16 @@ const CreateCommunityWizard: React.FC<CreateCommunityWizardProps> = ({ onComplet
         }
         return true;
       case 3:
+        if (!formData.locationAddress.trim()) {
+          toast.error('Please select a location for your community');
+          return false;
+        }
+        if (!formData.locationLatitude || !formData.locationLongitude) {
+          toast.error('Please select a valid location from the dropdown');
+          return false;
+        }
+        return true;
+      case 4:
         if (formData.membershipType === 'application' && formData.questionnaire.length === 0) {
           toast.error('Please add at least one question for applications');
           return false;
@@ -139,11 +161,15 @@ const CreateCommunityWizard: React.FC<CreateCommunityWizardProps> = ({ onComplet
         p_creator_id: user.id,
         p_core_values: formData.coreValues,
         p_image_url: imageUrl,
+        p_logo_url: formData.logoUrl || null,
         p_invitation_rules: {
           type: formData.membershipType,
           requires_approval: formData.membershipType !== 'open'
         },
-        p_questionnaire: questionnaireData
+        p_questionnaire: questionnaireData,
+        p_location_address: formData.locationAddress || null,
+        p_location_latitude: formData.locationLatitude || null,
+        p_location_longitude: formData.locationLongitude || null
       });
 
       if (error) throw error;

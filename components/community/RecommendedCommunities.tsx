@@ -2,7 +2,7 @@ import React from 'react';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Users, MapPin, Plus } from 'lucide-react';
-import { useNavigate } from 'react-router-dom';
+import { useRouter } from 'next/navigation';
 
 interface RecommendedCommunity {
   id: string;
@@ -20,7 +20,7 @@ interface RecommendedCommunitiesProps {
 }
 
 const RecommendedCommunities: React.FC<RecommendedCommunitiesProps> = ({ communities }) => {
-  const navigate = useNavigate();
+  const router = useRouter();
 
   if (communities.length === 0) {
     return (
@@ -31,7 +31,7 @@ const RecommendedCommunities: React.FC<RecommendedCommunitiesProps> = ({ communi
           Complete your profile to get personalized community recommendations
         </p>
         <Button 
-          onClick={() => navigate('/profile')}
+          onClick={() => router.push('/profile')}
           className="bg-teal-600 hover:bg-teal-700"
         >
           Update Profile
@@ -94,7 +94,7 @@ const RecommendedCommunities: React.FC<RecommendedCommunitiesProps> = ({ communi
             <div className="flex flex-col space-y-2">
               <Button
                 size="sm"
-                onClick={() => navigate(`/certifications/${community.id}`)}
+                onClick={() => router.push('/certifications/${community.id}')}
                 className="bg-teal-600 hover:bg-teal-700 text-white"
               >
                 <Plus className="w-3 h-3 mr-1" />
@@ -103,7 +103,7 @@ const RecommendedCommunities: React.FC<RecommendedCommunitiesProps> = ({ communi
               <Button
                 size="sm"
                 variant="outline"
-                onClick={() => navigate(`/certifications/${community.id}`)}
+                onClick={() => router.push('/certifications/${community.id}')}
                 className="bg-transparent border-gray-600 hover:bg-gray-600 text-gray-300 hover:text-white"
               >
                 View Details
@@ -117,7 +117,7 @@ const RecommendedCommunities: React.FC<RecommendedCommunitiesProps> = ({ communi
         <div className="text-center pt-2">
           <Button
             variant="ghost"
-            onClick={() => navigate('/certifications')}
+            onClick={() => router.push('/certifications')}
             className="text-teal-400 hover:text-teal-300"
           >
             View more recommendations →

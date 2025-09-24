@@ -18,6 +18,10 @@ type CommunityRow = {
   description: string | null;
   membership_type: 'open' | 'application' | 'invite';
   core_values: string[];
+  logo_url: string | null;
+  image_url: string | null;
+  website_url: string | null;
+  location_address: string | null;
 };
 
 const coreValueColors = {
@@ -51,7 +55,7 @@ export default function CommunitiesPage() {
     setLoading(true);
     const query = supabase
       .from('communities')
-      .select('id, name, description, membership_type, core_values')
+      .select('id, name, description, membership_type, core_values, image_url')
       .limit(50);
 
     if (search) {

@@ -14,6 +14,9 @@ type Community = {
   core_values: string[];
   member_count: number;
   image_url: string | null;
+  logo_url: string | null;
+  website_url: string | null;
+  location_address: string | null;
   invitation_rules: any;
   created_at: string;
   creator_id: string | null;

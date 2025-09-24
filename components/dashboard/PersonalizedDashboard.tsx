@@ -9,7 +9,7 @@ import DashboardChart from './DashboardChart';
 import MobileOptimizedCard from '../mobile/MobileOptimizedCard';
 import SwipeableActionCard from '../mobile/SwipeableActionCard';
 import { useIsMobile } from '@/hooks/use-mobile';
-import { useNavigate } from 'react-router-dom';
+import { useRouter } from 'next/navigation';
 
 interface PersonalizedDashboardProps {
   onQuickAction: (action: string) => void;
@@ -19,7 +19,7 @@ const PersonalizedDashboard: React.FC<PersonalizedDashboardProps> = ({
   onQuickAction
 }) => {
   const { user } = useAuth();
-  const navigate = useNavigate();
+  const router = useRouter();
   const { dashboardStats } = useDashboard();
   const { data: brandData } = useBrandMembers();
   const isMobile = useIsMobile();
@@ -74,7 +74,7 @@ const PersonalizedDashboard: React.FC<PersonalizedDashboardProps> = ({
       description: 'Find conscious brandes',
       icon: MapPin,
       color: 'bg-purple-500',
-      action: () => navigate('/?tab=map')
+      action: () => router.push('/?tab=map')
     }
   ];
 
@@ -83,7 +83,7 @@ const PersonalizedDashboard: React.FC<PersonalizedDashboardProps> = ({
       title: 'New Poll Created',
       subtitle: 'Community engagement poll',
       actions: [
-        { label: 'View', action: () => navigate('/?tab=community') },
+        { label: 'View', action: () => router.push('/?tab=community') },
         { label: 'Share', action: () => {} }
       ]
     },
@@ -91,7 +91,7 @@ const PersonalizedDashboard: React.FC<PersonalizedDashboardProps> = ({
       title: 'Brand Approved',
       subtitle: 'Your location is now live',
       actions: [
-        { label: 'View', action: () => navigate('/?tab=map') },
+        { label: 'View', action: () => router.push('/?tab=map') },
         { label: 'Edit', action: () => {} }
       ]
     }

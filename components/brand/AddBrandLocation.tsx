@@ -1,50 +1,27 @@
-
 import React from 'react';
 import { MapPin } from 'lucide-react';
-import BrandLocationForm from './forms/BrandLocationForm';
-import { useBrandLocationForm } from '@/hooks/useBrandLocationForm';
+import { Button } from '@/components/ui/button';
 
 interface AddBrandLocationProps {
   onClose?: () => void;
 }
 
 const AddBrandLocation: React.FC<AddBrandLocationProps> = ({ onClose }) => {
-  const { locationData, isSubmitting, handleInputChange, handleSubmit } = useBrandLocationForm();
-
-  const handleFormSubmit = async (e: React.FormEvent) => {
-    try {
-      const success = await handleSubmit(e);
-      // Close modal only on successful submission
-      if (success && onClose) {
-        onClose();
-      }
-    } catch (error) {
-      console.error('Error submitting brand location:', error);
-      // Don't close modal on error so user can retry
-    }
-  };
-
   return (
-    <div className="bg-white rounded-xl shadow-lg p-6 border border-green-200">
-      <div className="flex items-center mb-6">
-        <MapPin className="w-6 h-6 text-green-600 mr-3" />
-        <h3 className="text-xl font-bold text-gray-800">Add Your Brand Location</h3>
-        {onClose && (
-          <button
-            onClick={onClose}
-            className="ml-auto text-gray-500 hover:text-gray-700"
-          >
-            ✕
-          </button>
-        )}
+    <div className="p-6 space-y-4">
+      <div className="flex items-center gap-2 text-xl font-semibold">
+        <MapPin className="h-5 w-5" />
+        Add Brand Location
       </div>
-
-      <BrandLocationForm
-        locationData={locationData}
-        isSubmitting={isSubmitting}
-        onInputChange={handleInputChange}
-        onSubmit={handleFormSubmit}
-      />
+      
+      <div className="text-center py-8">
+        <p className="text-gray-500 mb-4">
+          Brand registration is currently under development.
+        </p>
+        <Button onClick={onClose} variant="outline">
+          Close
+        </Button>
+      </div>
     </div>
   );
 };

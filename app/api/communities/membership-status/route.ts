@@ -26,10 +26,11 @@ export async function GET(request: Request) {
     if (!cid) return NextResponse.json({ status: 'not_member', isMember: false })
 
     const { data } = await supabase
-      .from('community_members')
-      .select('id, role, voting_power, contributions_count, joined_at')
+      .from('community_stakeholders')
+      .select('id, role, voting_power, joined_at')
       .eq('community_id', cid)
       .eq('user_id', user.id)
+      .eq('is_active', true)
       .limit(1)
       .maybeSingle()
 
@@ -39,7 +40,6 @@ export async function GET(request: Request) {
         isMember: true,
         role: data.role,
         voting_power: data.voting_power,
-        contributions_count: data.contributions_count,
         joined_at: data.joined_at
       })
     }

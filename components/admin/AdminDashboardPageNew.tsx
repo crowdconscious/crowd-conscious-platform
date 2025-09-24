@@ -161,7 +161,7 @@ const AdminDashboardPageNew = () => {
 
             {/* Tab Components */}
             {activeTab === 'users' && <AdminUserManagementNew />}
-            {activeTab === 'communities' && <AdminCommunityManagement />}
+            {activeTab === 'communities' && <AdminCommunityManagement communities={[]} deletionRequests={[]} />}
             {activeTab === 'brandes' && <AdminBrandManagement />}
             {activeTab === 'content' && <AdminContentModeration />}
             {activeTab === 'analytics' && <AdminPlatformAnalytics />}

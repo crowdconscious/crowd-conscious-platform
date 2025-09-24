@@ -5,6 +5,7 @@ import { Textarea } from '@/components/ui/textarea';
 import { Button } from '@/components/ui/button';
 import { Upload, X } from 'lucide-react';
 import { CommunityFormData } from './CreateCommunityWizard';
+import CommunityLogoUpload from './CommunityLogoUpload';
 
 interface CommunityBasicInfoProps {
   formData: CommunityFormData;
@@ -90,18 +91,27 @@ const CommunityBasicInfo: React.FC<CommunityBasicInfoProps> = ({ formData, setFo
           </p>
         </div>
 
+        {/* Community Logo */}
+        <CommunityLogoUpload
+          currentLogoUrl={formData.logoUrl}
+          onLogoChange={(logoUrl) => setFormData(prev => ({ ...prev, logoUrl: logoUrl || '' }))}
+          size="lg"
+          className="mb-6"
+        />
+
+        {/* Cover Image (optional) */}
         <div>
-          <Label className="text-sm font-medium">Community Image</Label>
+          <Label className="text-sm font-medium">Cover Image (Optional)</Label>
           <p className="text-xs text-muted-foreground mb-3">
-            Upload a logo or image that represents your community (optional)
+            Upload a banner image for your community page
           </p>
           
           {formData.imageUrl ? (
             <div className="relative inline-block">
               <img
                 src={formData.imageUrl}
-                alt="Community preview"
-                className="w-32 h-32 object-cover rounded-lg border"
+                alt="Community cover preview"
+                className="w-full max-w-md h-32 object-cover rounded-lg border"
               />
               <Button
                 type="button"
@@ -114,17 +124,17 @@ const CommunityBasicInfo: React.FC<CommunityBasicInfoProps> = ({ formData, setFo
               </Button>
             </div>
           ) : (
-            <div className="border-2 border-dashed border-muted-foreground/25 rounded-lg p-8 text-center">
+            <div className="border-2 border-dashed border-muted-foreground/25 rounded-lg p-8 text-center max-w-md">
               <Upload className="mx-auto h-12 w-12 text-muted-foreground/50 mb-4" />
               <p className="text-sm text-muted-foreground mb-2">
-                Drag and drop an image, or click to browse
+                Drag and drop a cover image, or click to browse
               </p>
               <Button
                 type="button"
                 variant="outline"
                 onClick={() => fileInputRef.current?.click()}
               >
-                Choose Image
+                Choose Cover Image
               </Button>
             </div>
           )}

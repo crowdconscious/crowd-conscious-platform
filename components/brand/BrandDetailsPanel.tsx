@@ -2,13 +2,13 @@
 import React, { useEffect, useState } from 'react';
 import { BrandLocation } from '@/types/brand';
 import { supabase } from '@/integrations/supabase/client';
-import BrandHeader from './brand/BrandHeader';
-import BrandOwnerInfo from './brand/BrandOwnerInfo';
-import BrandCertifications from './brand/BrandCertifications';
-import BrandOffers from './brand/BrandOffers';
-import BrandEvents from './brand/BrandEvents';
-import BrandContact from './brand/BrandContact';
-import EmptyBrandState from './brand/EmptyBrandState';
+import BrandHeader from './BrandHeader';
+import BrandOwnerInfo from './BrandOwnerInfo';
+import BrandCertifications from './BrandCertifications';
+import BrandOffers from './BrandOffers';
+import BrandEvents from './BrandEvents';
+import BrandContact from './BrandContact';
+import EmptyBrandState from './EmptyBrandState';
 
 interface BrandDetailsPanelProps {
   selectedLocation: BrandLocation | null;
@@ -59,7 +59,7 @@ const BrandDetailsPanel: React.FC<BrandDetailsPanelProps> = ({
       if (profile) {
         setOwnerProfile({
           name: profile.full_name || 'Brand Owner',
-          avatar_url: profile.avatar_url
+          avatar_url: profile.avatar_url || undefined
         });
       }
     } catch (error) {
@@ -96,11 +96,11 @@ const BrandDetailsPanel: React.FC<BrandDetailsPanelProps> = ({
         const transformedEvents: BrandEvent[] = events.map(event => ({
           id: event.id,
           title: event.title,
-          description: event.description,
+          description: event.description || undefined,
           event_date: event.event_date,
-          location: event.location,
-          organizer_name: event.profiles?.full_name,
-          organizer_avatar: event.profiles?.avatar_url
+          location: event.location || undefined,
+          organizer_name: event.profiles?.full_name || undefined,
+          organizer_avatar: event.profiles?.avatar_url || undefined
         }));
         setBrandEvents(transformedEvents);
       }

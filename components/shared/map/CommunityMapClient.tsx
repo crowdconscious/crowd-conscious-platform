@@ -32,6 +32,7 @@ export default function CommunityMapClient({ user, userType }: CommunityMapClien
   const [isLoading, setIsLoading] = React.useState(false)
   const [communities, setCommunities] = React.useState<CommunityMapData[]>([])
   const [activeTab, setActiveTab] = React.useState<'map' | 'list'>('map')
+  const [selectedCommunity, setSelectedCommunity] = React.useState<CommunityMapData | null>(null)
   
   const [filters, setFilters] = React.useState<MapFilters>({
     core_values: [],
@@ -78,11 +79,11 @@ export default function CommunityMapClient({ user, userType }: CommunityMapClien
   const initializeMap = React.useCallback(() => {
     if (!mapRef.current) return
 
-    // Center map on US (will auto-adjust to show communities)
-    const center = { lat: 39.8283, lng: -98.5795 }
+    // Center map on Mexico City (where the company operates)
+    const center = { lat: 19.4326, lng: -99.1332 }
     
     const map = new google.maps.Map(mapRef.current, {
-      zoom: 4,
+      zoom: 11,
       center,
       styles: [
         {
@@ -277,7 +278,130 @@ export default function CommunityMapClient({ user, userType }: CommunityMapClien
             communities={communities}
             googleMap={googleMapRef.current}
             isMapLoaded={isMapLoaded}
+            onCommunitySelect={setSelectedCommunity}
           />
+
+          {/* Selected Community Info Display */}
+          {selectedCommunity && (
+            <div className="mt-6">
+              <Card className="p-6">
+                <div className="flex items-start justify-between mb-4">
+                  <div className="flex-1">
+                    <div className="flex items-center gap-3 mb-2">
+                      {/* Community Logo */}
+                      {selectedCommunity.logo_url ? (
+                        <img
+                          src={selectedCommunity.logo_url}
+                          alt={`${selectedCommunity.name} logo`}
+                          className="w-12 h-12 rounded-full object-cover border-2 border-primary/20"
+                        />
+                      ) : (
+                        <div className="w-12 h-12 rounded-full bg-gradient-to-br from-primary/20 to-primary/10 border-2 border-primary/20 flex items-center justify-center">
+                          <UsersIcon className="h-6 w-6 text-primary/70" />
+                        </div>
+                      )}
+                      <div className="flex-1">
+                        <div className="flex items-center gap-2">
+                          <h3 className="text-xl font-semibold text-high-contrast">
+                            {selectedCommunity.name}
+                          </h3>
+                          {(selectedCommunity.urgency_level === 'critical' || selectedCommunity.urgency_level === 'high') && (
+                            <ExclamationTriangleIcon className="h-5 w-5 text-red-500" />
+                          )}
+                        </div>
+                      </div>
+                    </div>
+                    <p className="text-medium-contrast mb-3 line-clamp-2">
+                      {selectedCommunity.description}
+                    </p>
+                    
+                    {/* Location & Stats */}
+                    <div className="flex flex-wrap gap-4 text-sm text-medium-contrast mb-3">
+                      <div className="flex items-center gap-1">
+                        <MapPinIcon className="h-4 w-4" />
+                        <span>{selectedCommunity.location_address}</span>
+                      </div>
+                      <div className="flex items-center gap-1">
+                        <UsersIcon className="h-4 w-4" />
+                        <span>{selectedCommunity.member_count} members</span>
+                      </div>
+                      <div className="flex items-center gap-1">
+                        <CurrencyDollarIcon className="h-4 w-4" />
+                        <span>{selectedCommunity.total_needs} funding needs</span>
+                      </div>
+                    </div>
+
+                    {/* Featured Need */}
+                    {selectedCommunity.featured_need && (
+                      <div className="card p-3 bg-muted mb-3">
+                        <div className="flex justify-between items-start mb-2">
+                          <h4 className="font-medium text-high-contrast">
+                            {selectedCommunity.featured_need.title}
+                          </h4>
+                          <span className={`text-xs px-2 py-1 rounded-full ${
+                            selectedCommunity.featured_need.priority === 'critical' 
+                              ? 'bg-red-100 text-red-800 dark:bg-red-900 dark:text-red-200'
+                              : selectedCommunity.featured_need.priority === 'high'
+                              ? 'bg-orange-100 text-orange-800 dark:bg-orange-900 dark:text-orange-200'
+                              : 'bg-yellow-100 text-yellow-800 dark:bg-yellow-900 dark:text-yellow-200'
+                          }`}>
+                            {selectedCommunity.featured_need.priority}
+                          </span>
+                        </div>
+                        <div className="text-sm text-medium-contrast mb-2">
+                          {selectedCommunity.featured_need.category} • Goal: ${selectedCommunity.featured_need.funding_goal.toLocaleString()}
+                        </div>
+                        <div className="w-full bg-gray-200 rounded-full h-2 dark:bg-gray-700">
+                          <div 
+                            className="bg-blue-600 h-2 rounded-full transition-all duration-300" 
+                            style={{ 
+                              width: `${Math.min((selectedCommunity.featured_need.current_funding / selectedCommunity.featured_need.funding_goal) * 100, 100)}%` 
+                            }}
+                          ></div>
+                        </div>
+                      </div>
+                    )}
+                  </div>
+                </div>
+
+                {/* Action Buttons */}
+                <div className="flex gap-3">
+                  <Button asChild variant="outline" className="flex-1">
+                    <Link href={`/communities/${selectedCommunity.id}`}>
+                      View Community
+                    </Link>
+                  </Button>
+                  
+                  {selectedCommunity.featured_need && userType === 'brand' && (
+                    <Button asChild className="flex-1">
+                      <Link href={`/communities/${selectedCommunity.id}?tab=needs&need=${selectedCommunity.featured_need.id}`}>
+                        <CurrencyDollarIcon className="h-4 w-4 mr-2" />
+                        Sponsor Need
+                      </Link>
+                    </Button>
+                  )}
+                  
+                  {selectedCommunity.total_needs > 1 && (
+                    <Button asChild variant="outline">
+                      <Link href={`/communities/${selectedCommunity.id}?tab=needs`}>
+                        View All Needs ({selectedCommunity.total_needs})
+                      </Link>
+                    </Button>
+                  )}
+
+                  {/* Close button */}
+                  <Button 
+                    variant="ghost" 
+                    size="sm"
+                    onClick={() => setSelectedCommunity(null)}
+                    className="px-3"
+                  >
+                    ✕
+                  </Button>
+                </div>
+              </Card>
+            </div>
+          )}
         </TabsContent>
 
         {/* List Tab */}
